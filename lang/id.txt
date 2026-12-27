@@ -1,0 +1,359 @@
+L'app Claude n'a pas affiché cette session.	Aplikasi Claude tidak menampilkan sesi ini.
+L'appel vocal n'est pas disponible sur cette session.	Panggilan suara tidak tersedia di sesi ini.
+L'appel n'a pas démarré. Réessaie depuis l'app Claude.	Panggilan tidak dimulai. Coba lagi dari aplikasi Claude.
+Raccroche d'abord : tu es en appel avec une autre session.	Tutup dulu: kamu sedang menelepon sesi lain.
+Cette session attend un choix : réponds-lui par la voix ou ouvre-la.	Sesi ini menunggu pilihan: jawab dengan suara atau buka sesinya.
+Un brouillon est déjà écrit dans cette session. Envoie-le ou efface-le d'abord.	Sesi ini sudah punya draf. Kirim atau hapus dulu.
+Le message n'est pas parti : l'app n'a pas proposé de l'envoyer.	Pesan tidak terkirim: aplikasi tidak menawarkan pengiriman.
+Le message n'est pas parti. Réessaie.	Pesan tidak terkirim. Coba lagi.
+Capture d'écran	Tangkapan layar
+Entrée pour envoyer	Tekan Enter untuk mengirim
+J'envoie…	Mengirim…
+Envoyé	Terkirim
+L'app Claude n'est pas ouverte.	Aplikasi Claude tidak terbuka.
+Argile	Tanah liat
+Orange	Oranye
+Pêche	Persik
+Rouge	Merah
+Bordeaux	Merah anggur
+Framboise	Rasberi
+Rose	Merah muda
+Lavande	Lavender
+Violet	Ungu
+Bleu nuit	Biru malam
+Bleu	Biru
+Bleu ciel	Biru langit
+Turquoise	Pirus
+Menthe	Mint
+Vert	Hijau
+Vert sapin	Hijau hutan
+Citron vert	Hijau limau
+Jaune	Kuning
+Or	Emas
+Sable	Pasir
+Chocolat	Cokelat
+Blanc	Putih
+Gris	Abu-abu
+Anthracite	Arang
+Arc-en-ciel	Pelangi
+Ta couleur	Warnamu
+Aucun	Tidak ada
+Couronne	Mahkota
+Casquette	Topi
+Haut-de-forme	Topi tinggi
+Bonnet de Noël	Topi Natal
+Bonnet à pompon	Kupluk
+Cow-boy	Koboi
+Sorcier	Penyihir
+Viking	Viking
+Oreilles de chat	Telinga kucing
+Auréole	Lingkaran cahaya
+Lunettes	Kacamata
+Moustache	Kumis
+Pirate	Bajak laut
+Nez de clown	Hidung badut
+Nœud papillon	Dasi kupu-kupu
+Écharpe	Syal
+Cape	Jubah
+Accessoires	Aksesori
+Tête	Kepala
+Visage	Wajah
+Corps	Badan
+Lancer la démo	Putar demo
+Désinstaller…	Copot pemasangan…
+Quitter	Keluar
+Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou sudah berjalan. Ganti dengan versi ini?
+Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	Copot Klaybou? Pengaturanmu juga akan dihapus.
+L'installation n'a pas marché : 	Pemasangan gagal: 
+Il attend ta réponse.	Menunggu jawabanmu.
+Son plan est prêt, il attend ton accord.	Rencananya siap dan menunggu persetujuanmu.
+Il a une question pour toi.	Ada pertanyaan untukmu.
+Autorisation demandée : 	Perlu izin: 
+Site vitrine	Halaman arahan
+Bot Discord	Bot Discord
+Serveur Minecraft	Server Minecraft
+Notes de version	Catatan rilis
+Le plugin est installé et les 14 tests passent.	Plugin terpasang dan semua 14 tes lulus.
+Je garde l'ancienne commande /help ou je la remplace par le nouveau menu ?	Pertahankan perintah /help lama atau ganti dengan menu baru?
+J'ouvre l'appel…	Memulai panggilan…
+Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	Aku mendengarkan. Bilang “itu saja” untuk menutup, atau diam saja.
+Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	Tanya sampai mana aku. Bilang “itu saja” untuk menutup, atau diam saja.
+Dis « c'est bon » pour fermer, ou « raccroche ».	Bilang “sudah bagus” untuk menutup ini, atau “tutup telepon”.
+Je t'écoute. Clique sur Raccrocher quand tu as fini.	Aku mendengarkan. Klik Tutup telepon kalau sudah selesai.
+C'est noté, je raccroche.	Oke, aku tutup.
+Appel terminé.	Panggilan berakhir.
+Je change d'appel…	Berpindah panggilan…
+Un appel est déjà ouvert et je n'arrive pas à le couper.	Sudah ada panggilan dan aku tidak bisa mengakhirinya.
+Annulé.	Dibatalkan.
+Je raccroche…	Menutup telepon…
+Je n'ai pas pu raccrocher : fais-le dans l'app Claude.	Aku tidak bisa menutupnya: lakukan di aplikasi Claude.
+L'appel n'a pas pu s'ouvrir. Ouvre la session dans l'app Claude.	Panggilan tidak bisa dimulai. Buka sesinya di aplikasi Claude.
+Plus personne ? Je raccroche dans {0} s.	Masih di sana? Kututup dalam {0} dtk.
+t'attendent	menunggumu
+t'attend	menunggumu
+en cours	berjalan
+finies	selesai
+finie	selesai
+A besoin de toi	Butuh kamu
+Te montre quelque chose	Mau menunjukkan sesuatu
+Vient de finir	Baru selesai
+Répondre	Jawab
+Écrire	Tulis
+Ouvrir	Buka
+Voir le résultat	Lihat hasilnya
+Fermer	Tutup
+Raccrocher	Tutup telepon
+Écrire à 	Tulis ke 
+Envoyer	Kirim
+Copier	Salin
+Voir dans le dossier	Lihat di folder
+Suivant	Berikutnya
+Précédent	Sebelumnya
+ autres sessions au repos	 sesi istirahat lainnya
+ autre session au repos	 sesi istirahat lainnya
+Couleur	Warna
+Style	Gaya
+Dessin simple, presque sans animation	Gambar sederhana, hampir tanpa animasi
+Animations 3D	Animasi 3D
+3D animé	3D bergerak
+Léger	Ringan
+Terminé	Selesai
+T'attend	Menunggumu
+En cours	Berjalan
+Finie	Selesai
+Au repos	Istirahat
+Parler à Claude	Bicara dengan Claude
+Écrire à Claude	Tulis ke Claude
+à l'instant	baru saja
+{0} dort	{0} tidur
+Personnaliser	Sesuaikan
+Personnaliser {0}	Sesuaikan {0}
+Personnage	Karakter
+Affichage	Tampilan
+Démarrage	Mulai
+Comportement	Perilaku
+Nom	Nama
+Thème	Tema
+Noir	Gelap
+Taille	Ukuran
+Petit	Kecil
+Normal	Normal
+Grand	Besar
+Position	Posisi
+Fais-le glisser où tu veux	Seret ke mana saja
+En liberté sur l'écran	Bebas di layar
+Sur la barre des tâches	Di bilah tugas
+Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	Kalau tidak, ia duduk tepat di atasnya. Di tengah, ia bisa menutupi ikon.
+En haut à gauche	Kiri atas
+En haut au milieu	Tengah atas
+En haut à droite	Kanan atas
+À gauche	Kiri
+À droite	Kanan
+En bas à gauche	Kiri bawah
+En bas au milieu	Tengah bawah
+En bas à droite	Kanan bawah
+Quand le lancer ?	Kapan dijalankan?
+Quand j'allume mon ordinateur	Saat komputer dinyalakan
+Il est là dès que ta session s'ouvre.	Ia muncul begitu kamu masuk.
+Quand j'ouvre Claude	Saat Claude dibuka
+Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Ia muncul bersama aplikasi Claude dan pergi saat kamu menutupnya.
+Seulement quand je l'ouvre	Hanya saat kubuka
+Il ne se lance jamais tout seul.	Ia tidak pernah berjalan sendiri.
+Danser avec la musique	Menari mengikuti musik
+Quand il travaille et qu'une appli joue de la musique.	Saat bekerja dan ada aplikasi memutar musik.
+Mode Sigma	Mode Sigma
+De temps en temps, pendant qu'il travaille.	Sesekali, saat bekerja.
+Annoncer les tâches finies	Umumkan tugas selesai
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	Kartu terbuka beberapa detik saat tugas selesai.
+Tout remettre par défaut	Atur ulang semua
+{0} tokens aujourd'hui, dont {1} écrits par Claude	{0} token hari ini, {1} ditulis Claude
+Sans compter {0} relus depuis le cache.	Tidak termasuk {0} yang dibaca ulang dari cache.
+Petite pousse	Tunas kecil
+Bien réveillé	Segar bugar
+À fond dedans	Tancap gas
+Gros appétit	Lahap sekali
+Roi des tokens	Raja token
+Grand luxe	Hidup mewah
+Force de la nature	Kekuatan alam
+Monument historique	Monumen hidup
+Légende galactique	Legenda galaksi
+Maître de l'univers	Penguasa semesta
+Niveau {0} sur {1}	Level {0} dari {1}
+{0} tokens au total	{0} token secara total
+Débloqué à {0}	Terbuka di {0}
+Niveau maximum	Level tertinggi
+{0} à {1}	{0} di {1}
+Clique pour changer de style	Klik untuk gaya lain
+Micro pour les appels	Mikrofon untuk panggilan
+Celui de Windows	Bawaan Windows
+Le tien est débranché : celui de Windows prend le relais	Mikrofonmu tidak terpasang: memakai bawaan Windows
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	Klaybou dan aplikasi Claude mendengarmu lewat mikrofon ini mulai panggilan berikutnya.
+Que lui demander ?	Bisa minta apa saja?
+Pendant un appel, dis par exemple	Saat menelepon, coba bilang
+Dans la liste des sessions	Di daftar sesi
+« Tu en es où ? »	“Sudah sampai mana?”
+Il te raconte ce qu'il a fait et ce qu'il lui reste.	Ia bercerita apa yang sudah dan belum selesai.
+« Montre-moi une image du résultat »	“Tunjukkan gambar hasilnya”
+Elle s'ouvre en grand dans Klaybou, sans quitter ton jeu.	Terbuka besar di Klaybou, tanpa keluar dari gim.
+« Montre-moi le code »	“Tunjukkan kodenya”
+Tu le lis sans quitter ton jeu, puis tu dis à Claude quoi en faire.	Kamu membacanya tanpa keluar dari game, lalu bilang ke Claude mau diapakan.
+« Ajoute un bouton pour partager »	“Tambahkan tombol bagikan”
+Demande ce que tu veux : il s'y met, et continue une fois l'appel fini.	Minta apa saja: ia langsung bekerja dan lanjut setelah panggilan.
+« L'image est bonne »	“Sudah bagus”
+Ça ferme l'image, et l'appel continue.	Menutup gambar, panggilan tetap berjalan.
+« C'est bon »	“Itu saja”
+Ça raccroche. Sinon, 30 secondes de silence suffisent.	Menutup telepon. Atau cukup diam 30 detik.
+Le micro	Mikrofon
+Appelle une session et parle-lui.	Telepon sebuah sesi dan bicaralah.
+Le crayon	Pensil
+Écris-lui, sa réponse arrive au même endroit.	Tulis pesan, jawabannya muncul di tempat yang sama.
+Clique sur une session	Klik sebuah sesi
+Elle s'ouvre dans l'app Claude.	Terbuka di aplikasi Claude.
+Le graphique	Grafik
+Tes tokens, et le Klaybou qui va avec.	Tokenmu, dan Klaybou yang cocok.
+La palette, ou un clic droit	Palet, atau klik kanan
+Nom, couleur, accessoires, position et lancement.	Nama, warna, aksesori, posisi, dan mulai.
+Voir mes tokens	Lihat tokenku
+Tes tokens	Tokenmu
+tokens depuis le {0}	token sejak {0}
+Je compte tes tokens…	Menghitung tokenmu…
+Aucun token compté pour l'instant.	Belum ada token terhitung.
+Écrits par Claude	Ditulis Claude
+Lus par Claude	Dibaca Claude
+Relus depuis le cache	Dibaca ulang dari cache
+Aujourd'hui	Hari ini
+7 jours	7 hari
+30 jours	30 hari
+dont {0} hors cache	{0} tanpa cache
+Par jour	Per hari
+Record : {1} le {0}	Rekor: {1} pada {0}
+{0} : {1}	{0}: {1}
+Par modèle	Per model
+{0} autres	{0} lainnya
+Sessions de cet ordinateur, cache compris.	Sesi di komputer ini, termasuk cache.
+Afficher les tokens	Tampilkan token
+La consommation du jour, par session et au total, dans la liste.	Pemakaian hari ini, per sesi dan total, di daftar.
+Guide	Panduan
+Langue	Bahasa
+Automatique	Otomatis
+Équilibriste	Ahli keseimbangan
+Lancé	Lari kencang
+En surchauffe	Kepanasan
+Gros biscoteaux	Berotot
+Grand patron	Bos besar
+Bain d'or	Mandi emas
+Pharaon	Firaun
+Dragon	Naga
+En orbite	Di orbit
+Zen absolu	Zen sejati
+Depuis le début	Sejak awal
+Par session	Per sesi
+Par mois	Per bulan
+Record : {1} en {0}	Rekor: {1} pada {0}
+Je lis tes sessions… {0} %	Membaca sesimu… {0}%
+Les sessions effacées ne sont pas dans ce classement.	Sesi yang dihapus tidak ada di peringkat ini.
+Session sans nom	Sesi tanpa nama
+Partager	Bagikan
+Retour	Kembali
+Partager mes tokens	Bagikan tokenku
+Copier l'image	Salin gambar
+Enregistrer	Simpan
+Copiée. Colle-la où tu veux.	Tersalin. Tempel di mana saja.
+La copie n'a pas marché. Réessaie.	Gagal menyalin. Coba lagi.
+Enregistrée dans tes images.	Tersimpan di folder gambarmu.
+L'enregistrement n'a pas marché. Réessaie.	Gagal menyimpan. Coba lagi.
+Le nom de tes sessions n'apparaît pas dessus.	Nama sesimu tidak tercantum.
+Mes tokens Claude Code	Token Claude Code-ku
+tokens en {0} jours	token dalam {0} hari
+Dos	Punggung
+Main	Tangan
+Tenues complètes	Kostum lengkap
+Au hasard	Acak
+Tout enlever	Lepas semua
+Toque	Topi koki
+Chapeau de diplômé	Topi wisuda
+Oreilles de lapin	Telinga kelinci
+Licorne	Unicorn
+Casquette à hélice	Topi baling-baling
+Casque de chantier	Helm proyek
+Couronne de fleurs	Mahkota bunga
+Béret	Baret
+Crête	Mohawk
+Cornes	Tanduk
+Sombrero	Sombrero
+Casque gamer	Headset gaming
+Lunettes de soleil	Kacamata hitam
+Lunettes cœur	Kacamata hati
+Lunettes 3D	Kacamata 3D
+Monocle	Monokel
+Barbe	Janggut
+Masque de ninja	Topeng ninja
+Casque VR	Headset VR
+Cravate	Dasi
+Chaîne en or	Kalung emas
+Médaille	Medali
+Collier de fleurs	Kalung bunga
+Ceinture de champion	Sabuk juara
+Tutu	Tutu
+Bouée canard	Pelampung bebek
+Sac à dos	Ransel
+Jetpack	Jetpack
+Ailes d'ange	Sayap malaikat
+Ailes de chauve-souris	Sayap kelelawar
+Ailes de papillon	Sayap kupu-kupu
+Épée	Pedang
+Sabre laser	Pedang laser
+Baguette magique	Tongkat sihir
+Pioche	Beliung
+Manette	Stik gim
+Ballon	Balon
+Glace	Es krim
+Café	Kopi
+Gamer	Gamer
+Magicien	Penyihir
+Guerrier viking	Prajurit Viking
+Mineur	Penambang
+Vacances	Liburan
+Grand chef	Koki hebat
+Diplômé	Sarjana
+Champion	Juara
+Fiesta	Fiesta
+Ange	Malaikat
+Diable	Iblis
+Fée licorne	Peri unicorn
+Ninja	Ninja
+Pilote du futur	Pilot masa depan
+Rappeur	Rapper
+Père Noël	Sinterklas
+Coût estimé	Perkiraan biaya
+Masqué	Sembunyikan
+Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Biaya tokenmu dengan harga publik API Claude. Jika berlangganan, bukan ini yang kamu bayar.
+{0} au prix de l'API	{0} dengan harga API
+Taux utilisé : 1 $ = {0} €	Kurs yang dipakai: $1 = €{0}
+J'envoie ta réponse…	Mengirim jawabanmu…
+Ta réponse n'est pas partie. Réessaie ou ouvre la session.	Jawabanmu tidak terkirim. Coba lagi atau buka sesinya.
+La question n'est plus affichée dans l'app Claude.	Pertanyaannya tidak lagi tampil di aplikasi Claude.
+Valider	Konfirmasi
+GIF animé	GIF animasi
+Je prépare le GIF…	Menyiapkan GIF…
+GIF copié et enregistré dans tes images. Colle-le où tu veux.	GIF tersalin dan tersimpan di folder gambarmu. Tempel di mana saja.
+Voyageur du temps	Penjelajah waktu
+Roi des abysses	Raja laut dalam
+Savant fou	Ilmuwan gila
+Colosse	Kolosus
+Maître des tempêtes	Penguasa badai
+Phénix	Feniks
+Cœur de diamant	Hati berlian
+Gardien des portails	Penjaga portal
+Créateur de mondes	Pencipta dunia
+Dieu des tokens	Dewa token
+Tout voir ({0})	Lihat semua ({0})
+Toutes les sessions	Semua sesi
+Tous les modèles	Semua model
+Installer Klaybou	Pasang Klaybou
+Tes sessions Claude Code, sans quitter ton jeu.	Sesi Claude Code-mu, tanpa keluar dari game.
+Installer	Pasang
+Juste l'essayer	Coba dulu
+Remplacer	Ganti
+Désinstaller	Copot
+Annuler	Batal

@@ -1,0 +1,359 @@
+L'app Claude n'a pas affiché cette session.	La app de Claude no ha mostrado esta sesión.
+L'appel vocal n'est pas disponible sur cette session.	Las llamadas de voz no están disponibles en esta sesión.
+L'appel n'a pas démarré. Réessaie depuis l'app Claude.	La llamada no ha empezado. Prueba otra vez desde la app de Claude.
+Raccroche d'abord : tu es en appel avec une autre session.	Cuelga primero: estás en llamada con otra sesión.
+Cette session attend un choix : réponds-lui par la voix ou ouvre-la.	Esta sesión espera una elección: responde por voz o ábrela.
+Un brouillon est déjà écrit dans cette session. Envoie-le ou efface-le d'abord.	Esta sesión ya tiene un borrador. Envíalo o bórralo primero.
+Le message n'est pas parti : l'app n'a pas proposé de l'envoyer.	Mensaje no enviado: la app no ofreció enviarlo.
+Le message n'est pas parti. Réessaie.	Mensaje no enviado. Prueba otra vez.
+Capture d'écran	Captura de pantalla
+Entrée pour envoyer	Pulsa Intro para enviar
+J'envoie…	Enviando…
+Envoyé	Enviado
+L'app Claude n'est pas ouverte.	La app de Claude no está abierta.
+Argile	Arcilla
+Orange	Naranja
+Pêche	Melocotón
+Rouge	Rojo
+Bordeaux	Burdeos
+Framboise	Frambuesa
+Rose	Rosa
+Lavande	Lavanda
+Violet	Morado
+Bleu nuit	Azul noche
+Bleu	Azul
+Bleu ciel	Azul cielo
+Turquoise	Turquesa
+Menthe	Menta
+Vert	Verde
+Vert sapin	Verde bosque
+Citron vert	Lima
+Jaune	Amarillo
+Or	Oro
+Sable	Arena
+Chocolat	Chocolate
+Blanc	Blanco
+Gris	Gris
+Anthracite	Antracita
+Arc-en-ciel	Arcoíris
+Ta couleur	Tu color
+Aucun	Nada
+Couronne	Corona
+Casquette	Gorra
+Haut-de-forme	Chistera
+Bonnet de Noël	Gorro de Navidad
+Bonnet à pompon	Gorro con pompón
+Cow-boy	Vaquero
+Sorcier	Mago
+Viking	Vikingo
+Oreilles de chat	Orejas de gato
+Auréole	Aureola
+Lunettes	Gafas
+Moustache	Bigote
+Pirate	Pirata
+Nez de clown	Nariz de payaso
+Nœud papillon	Pajarita
+Écharpe	Bufanda
+Cape	Capa
+Accessoires	Accesorios
+Tête	Cabeza
+Visage	Cara
+Corps	Cuerpo
+Lancer la démo	Ver la demo
+Désinstaller…	Desinstalar…
+Quitter	Salir
+Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou ya está abierto. ¿Sustituirlo por esta versión?
+Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	¿Desinstalar Klaybou? También se borrarán tus ajustes.
+L'installation n'a pas marché : 	La instalación ha fallado: 
+Il attend ta réponse.	Espera tu respuesta.
+Son plan est prêt, il attend ton accord.	Su plan está listo y espera tu visto bueno.
+Il a une question pour toi.	Tiene una pregunta para ti.
+Autorisation demandée : 	Permiso necesario: 
+Site vitrine	Página de inicio
+Bot Discord	Bot de Discord
+Serveur Minecraft	Servidor de Minecraft
+Notes de version	Notas de la versión
+Le plugin est installé et les 14 tests passent.	El plugin está instalado y pasan las 14 pruebas.
+Je garde l'ancienne commande /help ou je la remplace par le nouveau menu ?	¿Conservo el antiguo comando /help o lo cambio por el nuevo menú?
+J'ouvre l'appel…	Iniciando la llamada…
+Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	Te escucho. Di «eso es todo» para colgar, o deja de hablar.
+Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	Pregúntame cómo voy. Di «eso es todo» para colgar, o deja de hablar.
+Dis « c'est bon » pour fermer, ou « raccroche ».	Di «está bien» para cerrar esto, o «cuelga».
+Je t'écoute. Clique sur Raccrocher quand tu as fini.	Te escucho. Haz clic en Colgar cuando termines.
+C'est noté, je raccroche.	Entendido, cuelgo.
+Appel terminé.	Llamada terminada.
+Je change d'appel…	Cambiando de llamada…
+Un appel est déjà ouvert et je n'arrive pas à le couper.	Ya hay una llamada abierta y no puedo terminarla.
+Annulé.	Cancelado.
+Je raccroche…	Colgando…
+Je n'ai pas pu raccrocher : fais-le dans l'app Claude.	No he podido colgar: hazlo en la app de Claude.
+L'appel n'a pas pu s'ouvrir. Ouvre la session dans l'app Claude.	No se ha podido iniciar la llamada. Abre la sesión en la app de Claude.
+Plus personne ? Je raccroche dans {0} s.	¿Sigues ahí? Cuelgo en {0} s.
+t'attendent	te esperan
+t'attend	te espera
+en cours	en curso
+finies	listas
+finie	lista
+A besoin de toi	Te necesita
+Te montre quelque chose	Quiere enseñarte algo
+Vient de finir	Acaba de terminar
+Répondre	Responder
+Écrire	Escribir
+Ouvrir	Abrir
+Voir le résultat	Ver el resultado
+Fermer	Cerrar
+Raccrocher	Colgar
+Écrire à 	Escribir a 
+Envoyer	Enviar
+Copier	Copiar
+Voir dans le dossier	Ver en la carpeta
+Suivant	Siguiente
+Précédent	Anterior
+ autres sessions au repos	 sesiones más en reposo
+ autre session au repos	 sesión más en reposo
+Couleur	Color
+Style	Estilo
+Dessin simple, presque sans animation	Dibujo sencillo, casi sin animación
+Animations 3D	Animaciones 3D
+3D animé	3D animado
+Léger	Ligero
+Terminé	Listo
+T'attend	Te espera
+En cours	En curso
+Finie	Lista
+Au repos	En reposo
+Parler à Claude	Hablar con Claude
+Écrire à Claude	Escribir a Claude
+à l'instant	ahora mismo
+{0} dort	{0} duerme
+Personnaliser	Personalizar
+Personnaliser {0}	Personalizar {0}
+Personnage	Personaje
+Affichage	Pantalla
+Démarrage	Inicio
+Comportement	Conducta
+Nom	Nombre
+Thème	Tema
+Noir	Oscuro
+Taille	Tamaño
+Petit	Pequeño
+Normal	Normal
+Grand	Grande
+Position	Posición
+Fais-le glisser où tu veux	Arrástralo adonde quieras
+En liberté sur l'écran	Libre por la pantalla
+Sur la barre des tâches	En la barra de tareas
+Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	Si no, se coloca justo encima. En el centro puede tapar iconos.
+En haut à gauche	Arriba a la izquierda
+En haut au milieu	Arriba en el centro
+En haut à droite	Arriba a la derecha
+À gauche	Izquierda
+À droite	Derecha
+En bas à gauche	Abajo a la izquierda
+En bas au milieu	Abajo en el centro
+En bas à droite	Abajo a la derecha
+Quand le lancer ?	¿Cuándo se abre?
+Quand j'allume mon ordinateur	Cuando enciendo el ordenador
+Il est là dès que ta session s'ouvre.	Está ahí en cuanto inicias sesión.
+Quand j'ouvre Claude	Cuando abro Claude
+Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Aparece con la app de Claude y se va cuando la cierras.
+Seulement quand je l'ouvre	Solo cuando lo abro yo
+Il ne se lance jamais tout seul.	Nunca se abre solo.
+Danser avec la musique	Bailar con la música
+Quand il travaille et qu'une appli joue de la musique.	Cuando trabaja y una app pone música.
+Mode Sigma	Modo Sigma
+De temps en temps, pendant qu'il travaille.	De vez en cuando, mientras trabaja.
+Annoncer les tâches finies	Anunciar las tareas terminadas
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	Se abre una tarjeta unos segundos al terminar cada tarea.
+Tout remettre par défaut	Restablecer todo
+{0} tokens aujourd'hui, dont {1} écrits par Claude	{0} tokens hoy, {1} escritos por Claude
+Sans compter {0} relus depuis le cache.	Sin contar {0} releídos de la caché.
+Petite pousse	Pequeño brote
+Bien réveillé	Bien despierto
+À fond dedans	A tope
+Gros appétit	Gran apetito
+Roi des tokens	Rey de los tokens
+Grand luxe	Gran lujo
+Force de la nature	Fuerza de la naturaleza
+Monument historique	Monumento viviente
+Légende galactique	Leyenda galáctica
+Maître de l'univers	Amo del universo
+Niveau {0} sur {1}	Nivel {0} de {1}
+{0} tokens au total	{0} tokens en total
+Débloqué à {0}	Desbloqueado con {0}
+Niveau maximum	Nivel máximo
+{0} à {1}	{0} con {1}
+Clique pour changer de style	Haz clic para ver otro estilo
+Micro pour les appels	Micrófono para llamadas
+Celui de Windows	El de Windows
+Le tien est débranché : celui de Windows prend le relais	El tuyo está desconectado: se usa el de Windows
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	Klaybou y la app de Claude te escuchan con este micrófono desde la próxima llamada.
+Que lui demander ?	¿Qué puedo pedirle?
+Pendant un appel, dis par exemple	En una llamada, di por ejemplo
+Dans la liste des sessions	En la lista de sesiones
+« Tu en es où ? »	«¿Cómo vas?»
+Il te raconte ce qu'il a fait et ce qu'il lui reste.	Te cuenta lo que ha hecho y lo que le queda.
+« Montre-moi une image du résultat »	«Enséñame una imagen del resultado»
+Elle s'ouvre en grand dans Klaybou, sans quitter ton jeu.	Se abre en grande en Klaybou, sin salir de tu juego.
+« Montre-moi le code »	«Enséñame el código»
+Tu le lis sans quitter ton jeu, puis tu dis à Claude quoi en faire.	Lo lees sin salir del juego y luego le dices a Claude qué hacer con él.
+« Ajoute un bouton pour partager »	«Añade un botón para compartir»
+Demande ce que tu veux : il s'y met, et continue une fois l'appel fini.	Pide lo que quieras: se pone a ello y sigue después de la llamada.
+« L'image est bonne »	«Está bien»
+Ça ferme l'image, et l'appel continue.	Cierra la imagen y la llamada continúa.
+« C'est bon »	«Eso es todo»
+Ça raccroche. Sinon, 30 secondes de silence suffisent.	Cuelga. Si no, bastan 30 segundos de silencio.
+Le micro	El micrófono
+Appelle une session et parle-lui.	Llama a una sesión y háblale.
+Le crayon	El lápiz
+Écris-lui, sa réponse arrive au même endroit.	Escríbele: su respuesta llega al mismo sitio.
+Clique sur une session	Haz clic en una sesión
+Elle s'ouvre dans l'app Claude.	Se abre en la app de Claude.
+Le graphique	El gráfico
+Tes tokens, et le Klaybou qui va avec.	Tus tokens y el Klaybou que les corresponde.
+La palette, ou un clic droit	La paleta, o un clic derecho
+Nom, couleur, accessoires, position et lancement.	Nombre, color, accesorios, posición e inicio.
+Voir mes tokens	Ver mis tokens
+Tes tokens	Tus tokens
+tokens depuis le {0}	tokens desde el {0}
+Je compte tes tokens…	Contando tus tokens…
+Aucun token compté pour l'instant.	Aún no hay tokens contados.
+Écrits par Claude	Escritos por Claude
+Lus par Claude	Leídos por Claude
+Relus depuis le cache	Releídos de la caché
+Aujourd'hui	Hoy
+7 jours	7 días
+30 jours	30 días
+dont {0} hors cache	{0} sin caché
+Par jour	Por día
+Record : {1} le {0}	Récord: {1} el {0}
+{0} : {1}	{0}: {1}
+Par modèle	Por modelo
+{0} autres	{0} más
+Sessions de cet ordinateur, cache compris.	Sesiones de este ordenador, caché incluida.
+Afficher les tokens	Mostrar los tokens
+La consommation du jour, par session et au total, dans la liste.	El consumo de hoy, por sesión y en total, en la lista.
+Guide	Guía
+Langue	Idioma
+Automatique	Automático
+Équilibriste	Equilibrista
+Lancé	A la carrera
+En surchauffe	Al rojo vivo
+Gros biscoteaux	Puro músculo
+Grand patron	El gran jefe
+Bain d'or	Baño de oro
+Pharaon	Faraón
+Dragon	Dragón
+En orbite	En órbita
+Zen absolu	Zen absoluto
+Depuis le début	Desde el inicio
+Par session	Por sesión
+Par mois	Por mes
+Record : {1} en {0}	Récord: {1} en {0}
+Je lis tes sessions… {0} %	Leyendo tus sesiones… {0} %
+Les sessions effacées ne sont pas dans ce classement.	Las sesiones borradas no están en esta lista.
+Session sans nom	Sesión sin nombre
+Partager	Compartir
+Retour	Volver
+Partager mes tokens	Compartir mis tokens
+Copier l'image	Copiar imagen
+Enregistrer	Guardar
+Copiée. Colle-la où tu veux.	Copiada. Pégala donde quieras.
+La copie n'a pas marché. Réessaie.	No se pudo copiar. Inténtalo de nuevo.
+Enregistrée dans tes images.	Guardada en tus imágenes.
+L'enregistrement n'a pas marché. Réessaie.	No se pudo guardar. Inténtalo de nuevo.
+Le nom de tes sessions n'apparaît pas dessus.	Los nombres de tus sesiones no aparecen.
+Mes tokens Claude Code	Mis tokens de Claude Code
+tokens en {0} jours	tokens en {0} días
+Dos	Espalda
+Main	Mano
+Tenues complètes	Conjuntos completos
+Au hasard	Al azar
+Tout enlever	Quitar todo
+Toque	Gorro de chef
+Chapeau de diplômé	Birrete
+Oreilles de lapin	Orejas de conejo
+Licorne	Unicornio
+Casquette à hélice	Gorra con hélice
+Casque de chantier	Casco de obra
+Couronne de fleurs	Corona de flores
+Béret	Boina
+Crête	Cresta
+Cornes	Cuernos
+Sombrero	Sombrero mexicano
+Casque gamer	Cascos gamer
+Lunettes de soleil	Gafas de sol
+Lunettes cœur	Gafas de corazón
+Lunettes 3D	Gafas 3D
+Monocle	Monóculo
+Barbe	Barba
+Masque de ninja	Máscara ninja
+Casque VR	Visor VR
+Cravate	Corbata
+Chaîne en or	Cadena de oro
+Médaille	Medalla
+Collier de fleurs	Collar de flores
+Ceinture de champion	Cinturón de campeón
+Tutu	Tutú
+Bouée canard	Flotador de pato
+Sac à dos	Mochila
+Jetpack	Jetpack
+Ailes d'ange	Alas de ángel
+Ailes de chauve-souris	Alas de murciélago
+Ailes de papillon	Alas de mariposa
+Épée	Espada
+Sabre laser	Espada láser
+Baguette magique	Varita mágica
+Pioche	Pico
+Manette	Mando
+Ballon	Globo
+Glace	Helado
+Café	Café
+Gamer	Gamer
+Magicien	Mago
+Guerrier viking	Guerrero vikingo
+Mineur	Minero
+Vacances	Vacaciones
+Grand chef	Gran chef
+Diplômé	Graduado
+Champion	Campeón
+Fiesta	Fiesta
+Ange	Ángel
+Diable	Diablo
+Fée licorne	Hada unicornio
+Ninja	Ninja
+Pilote du futur	Piloto del futuro
+Rappeur	Rapero
+Père Noël	Papá Noel
+Coût estimé	Coste estimado
+Masqué	Oculto
+Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Lo que costarían tus tokens al precio público de la API de Claude. Con una suscripción, no es lo que pagas.
+{0} au prix de l'API	{0} a precio de API
+Taux utilisé : 1 $ = {0} €	Cambio usado: 1 $ = {0} €
+J'envoie ta réponse…	Enviando tu respuesta…
+Ta réponse n'est pas partie. Réessaie ou ouvre la session.	Tu respuesta no se envió. Inténtalo de nuevo o abre la sesión.
+La question n'est plus affichée dans l'app Claude.	La pregunta ya no aparece en la app de Claude.
+Valider	Confirmar
+GIF animé	GIF animado
+Je prépare le GIF…	Preparando el GIF…
+GIF copié et enregistré dans tes images. Colle-le où tu veux.	GIF copiado y guardado en tus imágenes. Pégalo donde quieras.
+Voyageur du temps	Viajero del tiempo
+Roi des abysses	Rey de los abismos
+Savant fou	Científico loco
+Colosse	Coloso
+Maître des tempêtes	Señor de las tormentas
+Phénix	Fénix
+Cœur de diamant	Corazón de diamante
+Gardien des portails	Guardián de los portales
+Créateur de mondes	Creador de mundos
+Dieu des tokens	Dios de los tokens
+Tout voir ({0})	Ver todo ({0})
+Toutes les sessions	Todas las sesiones
+Tous les modèles	Todos los modelos
+Installer Klaybou	Instalar Klaybou
+Tes sessions Claude Code, sans quitter ton jeu.	Tus sesiones de Claude Code, sin salir de tu juego.
+Installer	Instalar
+Juste l'essayer	Solo probarlo
+Remplacer	Sustituir
+Désinstaller	Desinstalar
+Annuler	Cancelar

@@ -1,0 +1,359 @@
+L'app Claude n'a pas affiché cette session.	Claude 应用没有显示这个会话。
+L'appel vocal n'est pas disponible sur cette session.	这个会话不能使用语音通话。
+L'appel n'a pas démarré. Réessaie depuis l'app Claude.	通话没有开始。请在 Claude 应用里重试。
+Raccroche d'abord : tu es en appel avec une autre session.	请先挂断：你正在和另一个会话通话。
+Cette session attend un choix : réponds-lui par la voix ou ouvre-la.	这个会话在等你选择：用语音回答，或打开它。
+Un brouillon est déjà écrit dans cette session. Envoie-le ou efface-le d'abord.	这个会话里已有草稿。请先发送或清除。
+Le message n'est pas parti : l'app n'a pas proposé de l'envoyer.	消息没有发出：应用没有提供发送按钮。
+Le message n'est pas parti. Réessaie.	消息没有发出。请重试。
+Capture d'écran	屏幕截图
+Entrée pour envoyer	按 Enter 发送
+J'envoie…	正在发送…
+Envoyé	已发送
+L'app Claude n'est pas ouverte.	Claude 应用没有打开。
+Argile	陶土
+Orange	橙色
+Pêche	蜜桃
+Rouge	红色
+Bordeaux	酒红
+Framboise	树莓
+Rose	粉色
+Lavande	薰衣草
+Violet	紫色
+Bleu nuit	午夜蓝
+Bleu	蓝色
+Bleu ciel	天蓝
+Turquoise	绿松石
+Menthe	薄荷
+Vert	绿色
+Vert sapin	墨绿
+Citron vert	青柠
+Jaune	黄色
+Or	金色
+Sable	沙色
+Chocolat	巧克力
+Blanc	白色
+Gris	灰色
+Anthracite	炭灰
+Arc-en-ciel	彩虹
+Ta couleur	自选颜色
+Aucun	无
+Couronne	皇冠
+Casquette	鸭舌帽
+Haut-de-forme	高礼帽
+Bonnet de Noël	圣诞帽
+Bonnet à pompon	毛线帽
+Cow-boy	牛仔
+Sorcier	巫师
+Viking	维京
+Oreilles de chat	猫耳
+Auréole	光环
+Lunettes	眼镜
+Moustache	小胡子
+Pirate	海盗
+Nez de clown	小丑鼻
+Nœud papillon	领结
+Écharpe	围巾
+Cape	披风
+Accessoires	配饰
+Tête	头部
+Visage	脸部
+Corps	身体
+Lancer la démo	播放演示
+Désinstaller…	卸载…
+Quitter	退出
+Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou 已在运行。替换成这个版本？
+Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	卸载 Klaybou？你的设置也会被删除。
+L'installation n'a pas marché : 	安装失败：
+Il attend ta réponse.	在等你回复。
+Son plan est prêt, il attend ton accord.	计划已就绪，等你批准。
+Il a une question pour toi.	有个问题要问你。
+Autorisation demandée : 	需要权限：
+Site vitrine	落地页
+Bot Discord	Discord 机器人
+Serveur Minecraft	Minecraft 服务器
+Notes de version	版本说明
+Le plugin est installé et les 14 tests passent.	插件已安装，14 项测试全部通过。
+Je garde l'ancienne commande /help ou je la remplace par le nouveau menu ?	保留旧的 /help 命令，还是换成新菜单？
+J'ouvre l'appel…	正在接通…
+Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	我在听。说“就这样”或不再说话，就会挂断。
+Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	问问我进展如何。说“就这样”或不再说话，就会挂断。
+Dis « c'est bon » pour fermer, ou « raccroche ».	说“没问题”关闭，或说“挂断”。
+Je t'écoute. Clique sur Raccrocher quand tu as fini.	我在听。说完后点击“挂断”。
+C'est noté, je raccroche.	好的，我挂了。
+Appel terminé.	通话已结束。
+Je change d'appel…	正在切换通话…
+Un appel est déjà ouvert et je n'arrive pas à le couper.	已有通话在进行，我无法结束它。
+Annulé.	已取消。
+Je raccroche…	正在挂断…
+Je n'ai pas pu raccrocher : fais-le dans l'app Claude.	没能挂断：请在 Claude 应用里操作。
+L'appel n'a pas pu s'ouvrir. Ouvre la session dans l'app Claude.	通话无法开始。请在 Claude 应用里打开会话。
+Plus personne ? Je raccroche dans {0} s.	还在吗？{0} 秒后挂断。
+t'attendent	个等你
+t'attend	个等你
+en cours	个进行中
+finies	个已完成
+finie	个已完成
+A besoin de toi	需要你
+Te montre quelque chose	有东西给你看
+Vient de finir	刚刚完成
+Répondre	回答
+Écrire	写消息
+Ouvrir	打开
+Voir le résultat	查看结果
+Fermer	关闭
+Raccrocher	挂断
+Écrire à 	写给 
+Envoyer	发送
+Copier	复制
+Voir dans le dossier	在文件夹中显示
+Suivant	下一个
+Précédent	上一个
+ autres sessions au repos	 个其他空闲会话
+ autre session au repos	 个其他空闲会话
+Couleur	颜色
+Style	风格
+Dessin simple, presque sans animation	简单图画，几乎没有动画
+Animations 3D	3D 动画
+3D animé	3D 动态
+Léger	轻量
+Terminé	完成
+T'attend	等你
+En cours	进行中
+Finie	已完成
+Au repos	空闲
+Parler à Claude	和 Claude 说话
+Écrire à Claude	给 Claude 写消息
+à l'instant	刚刚
+{0} dort	{0} 睡着了
+Personnaliser	个性化
+Personnaliser {0}	个性化 {0}
+Personnage	角色
+Affichage	显示
+Démarrage	启动
+Comportement	行为
+Nom	名字
+Thème	主题
+Noir	深色
+Taille	大小
+Petit	小
+Normal	标准
+Grand	大
+Position	位置
+Fais-le glisser où tu veux	拖到任何地方
+En liberté sur l'écran	在屏幕上自由活动
+Sur la barre des tâches	放在任务栏上
+Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	否则它会坐在任务栏上方。在中间时可能挡住图标。
+En haut à gauche	左上
+En haut au milieu	顶部居中
+En haut à droite	右上
+À gauche	左侧
+À droite	右侧
+En bas à gauche	左下
+En bas au milieu	底部居中
+En bas à droite	右下
+Quand le lancer ?	什么时候启动？
+Quand j'allume mon ordinateur	打开电脑时
+Il est là dès que ta session s'ouvre.	登录后马上出现。
+Quand j'ouvre Claude	打开 Claude 时
+Il apparaît avec l'app Claude et disparaît quand tu la quittes.	随 Claude 应用出现，退出时消失。
+Seulement quand je l'ouvre	只在我打开时
+Il ne se lance jamais tout seul.	它从不自己启动。
+Danser avec la musique	随音乐跳舞
+Quand il travaille et qu'une appli joue de la musique.	工作时有应用在播放音乐。
+Mode Sigma	西格玛模式
+De temps en temps, pendant qu'il travaille.	工作时偶尔出现。
+Annoncer les tâches finies	提醒已完成的任务
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	每个任务结束时，卡片会打开几秒。
+Tout remettre par défaut	全部重置
+{0} tokens aujourd'hui, dont {1} écrits par Claude	今天 {0} 词元，其中 {1} 由 Claude 写出
+Sans compter {0} relus depuis le cache.	不含从缓存重读的 {0}。
+Petite pousse	小嫩芽
+Bien réveillé	精神饱满
+À fond dedans	全力以赴
+Gros appétit	胃口大开
+Roi des tokens	词元之王
+Grand luxe	奢华生活
+Force de la nature	自然之力
+Monument historique	活的丰碑
+Légende galactique	银河传奇
+Maître de l'univers	宇宙主宰
+Niveau {0} sur {1}	第 {0} 级，共 {1} 级
+{0} tokens au total	共 {0} 词元
+Débloqué à {0}	{0} 时解锁
+Niveau maximum	最高等级
+{0} à {1}	{1} 时：{0}
+Clique pour changer de style	点击换一种风格
+Micro pour les appels	通话麦克风
+Celui de Windows	Windows 默认
+Le tien est débranché : celui de Windows prend le relais	你选的麦克风未连接，改用 Windows 默认
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	从下次通话起，Klaybou 和 Claude 应用都用这个麦克风。
+Que lui demander ?	可以让它做什么？
+Pendant un appel, dis par exemple	通话时可以这样说
+Dans la liste des sessions	在会话列表里
+« Tu en es où ? »	“进展如何？”
+Il te raconte ce qu'il a fait et ce qu'il lui reste.	它会告诉你做完了什么、还剩什么。
+« Montre-moi une image du résultat »	“给我看看结果的图片”
+Elle s'ouvre en grand dans Klaybou, sans quitter ton jeu.	在 Klaybou 里放大打开，不用离开游戏。
+« Montre-moi le code »	“给我看代码”
+Tu le lis sans quitter ton jeu, puis tu dis à Claude quoi en faire.	不用离开游戏就能看代码，然后告诉 Claude 怎么处理。
+« Ajoute un bouton pour partager »	“加一个分享按钮”
+Demande ce que tu veux : il s'y met, et continue une fois l'appel fini.	想要什么就说：它马上开工，通话结束后继续做。
+« L'image est bonne »	“没问题”
+Ça ferme l'image, et l'appel continue.	关闭图片，通话继续。
+« C'est bon »	“就这样”
+Ça raccroche. Sinon, 30 secondes de silence suffisent.	挂断。或者安静 30 秒也会挂断。
+Le micro	麦克风
+Appelle une session et parle-lui.	呼叫一个会话，和它说话。
+Le crayon	铅笔
+Écris-lui, sa réponse arrive au même endroit.	写消息给它，回复会出现在同一处。
+Clique sur une session	点击一个会话
+Elle s'ouvre dans l'app Claude.	它会在 Claude 应用里打开。
+Le graphique	图表
+Tes tokens, et le Klaybou qui va avec.	你的词元，还有相配的 Klaybou。
+La palette, ou un clic droit	调色板，或右键点击
+Nom, couleur, accessoires, position et lancement.	名字、颜色、配饰、位置和启动。
+Voir mes tokens	查看我的词元
+Tes tokens	你的词元
+tokens depuis le {0}	词元，自 {0} 起
+Je compte tes tokens…	正在统计你的词元…
+Aucun token compté pour l'instant.	还没有词元记录。
+Écrits par Claude	Claude 写出
+Lus par Claude	Claude 读取
+Relus depuis le cache	从缓存重读
+Aujourd'hui	今天
+7 jours	7 天
+30 jours	30 天
+dont {0} hors cache	不含缓存 {0}
+Par jour	每天
+Record : {1} le {0}	最高：{0} {1}
+{0} : {1}	{0}：{1}
+Par modèle	按模型
+{0} autres	其他 {0} 个
+Sessions de cet ordinateur, cache compris.	本机的会话，含缓存。
+Afficher les tokens	显示词元
+La consommation du jour, par session et au total, dans la liste.	今天的用量，按会话和总计，显示在列表里。
+Guide	指南
+Langue	语言
+Automatique	自动
+Équilibriste	平衡大师
+Lancé	飞奔中
+En surchauffe	过热中
+Gros biscoteaux	肌肉猛男
+Grand patron	大老板
+Bain d'or	黄金浴
+Pharaon	法老
+Dragon	巨龙
+En orbite	环绕太空
+Zen absolu	禅意圆满
+Depuis le début	全部时间
+Par session	按会话
+Par mois	每月
+Record : {1} en {0}	最高：{0} {1}
+Je lis tes sessions… {0} %	正在读取你的会话… {0}%
+Les sessions effacées ne sont pas dans ce classement.	已删除的会话不在此排名中。
+Session sans nom	未命名会话
+Partager	分享
+Retour	返回
+Partager mes tokens	分享我的词元
+Copier l'image	复制图片
+Enregistrer	保存
+Copiée. Colle-la où tu veux.	已复制，可粘贴到任何地方。
+La copie n'a pas marché. Réessaie.	复制失败，请重试。
+Enregistrée dans tes images.	已保存到你的图片文件夹。
+L'enregistrement n'a pas marché. Réessaie.	保存失败，请重试。
+Le nom de tes sessions n'apparaît pas dessus.	图片上不会显示会话名称。
+Mes tokens Claude Code	我的 Claude Code 词元
+tokens en {0} jours	{0} 天内的词元
+Dos	背部
+Main	手持
+Tenues complètes	整套造型
+Au hasard	随机
+Tout enlever	全部脱下
+Toque	厨师帽
+Chapeau de diplômé	学士帽
+Oreilles de lapin	兔耳朵
+Licorne	独角兽
+Casquette à hélice	螺旋桨帽
+Casque de chantier	安全帽
+Couronne de fleurs	花环
+Béret	贝雷帽
+Crête	莫霍克头
+Cornes	犄角
+Sombrero	墨西哥草帽
+Casque gamer	电竞耳机
+Lunettes de soleil	墨镜
+Lunettes cœur	爱心眼镜
+Lunettes 3D	3D 眼镜
+Monocle	单片眼镜
+Barbe	胡子
+Masque de ninja	忍者面罩
+Casque VR	VR 头显
+Cravate	领带
+Chaîne en or	金链子
+Médaille	奖牌
+Collier de fleurs	花项链
+Ceinture de champion	冠军腰带
+Tutu	芭蕾裙
+Bouée canard	小鸭泳圈
+Sac à dos	背包
+Jetpack	喷气背包
+Ailes d'ange	天使翅膀
+Ailes de chauve-souris	蝙蝠翅膀
+Ailes de papillon	蝴蝶翅膀
+Épée	剑
+Sabre laser	激光剑
+Baguette magique	魔法棒
+Pioche	镐子
+Manette	游戏手柄
+Ballon	气球
+Glace	冰淇淋
+Café	咖啡
+Gamer	玩家
+Magicien	魔法师
+Guerrier viking	维京战士
+Mineur	矿工
+Vacances	度假
+Grand chef	大厨
+Diplômé	毕业生
+Champion	冠军
+Fiesta	嘉年华
+Ange	天使
+Diable	恶魔
+Fée licorne	独角兽仙子
+Ninja	忍者
+Pilote du futur	未来飞行员
+Rappeur	说唱歌手
+Père Noël	圣诞老人
+Coût estimé	预估费用
+Masqué	隐藏
+Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	按 Claude API 公开价格计算的费用。如果你是订阅用户，这不是你实际支付的金额。
+{0} au prix de l'API	按 API 价格 {0}
+Taux utilisé : 1 $ = {0} €	使用汇率：1 美元 = {0} 欧元
+J'envoie ta réponse…	正在发送你的回答…
+Ta réponse n'est pas partie. Réessaie ou ouvre la session.	回答未发送。请重试或打开会话。
+La question n'est plus affichée dans l'app Claude.	Claude 应用中已不再显示该问题。
+Valider	确认
+GIF animé	GIF 动图
+Je prépare le GIF…	正在生成 GIF…
+GIF copié et enregistré dans tes images. Colle-le où tu veux.	GIF 已复制并保存到图片文件夹，可粘贴到任何地方。
+Voyageur du temps	时间旅行者
+Roi des abysses	深海之王
+Savant fou	疯狂科学家
+Colosse	巨人
+Maître des tempêtes	风暴之主
+Phénix	凤凰
+Cœur de diamant	钻石之心
+Gardien des portails	传送门守护者
+Créateur de mondes	造世者
+Dieu des tokens	词元之神
+Tout voir ({0})	查看全部 ({0})
+Toutes les sessions	所有会话
+Tous les modèles	所有模型
+Installer Klaybou	安装 Klaybou
+Tes sessions Claude Code, sans quitter ton jeu.	不离开游戏，也能查看 Claude Code 会话。
+Installer	安装
+Juste l'essayer	先试试
+Remplacer	替换
+Désinstaller	卸载
+Annuler	取消

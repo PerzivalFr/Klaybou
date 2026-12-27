@@ -1,0 +1,359 @@
+L'app Claude n'a pas affiché cette session.	Claudeアプリにこのセッションが表示されませんでした。
+L'appel vocal n'est pas disponible sur cette session.	このセッションでは音声通話を使えません。
+L'appel n'a pas démarré. Réessaie depuis l'app Claude.	通話が始まりませんでした。Claudeアプリからもう一度お試しください。
+Raccroche d'abord : tu es en appel avec une autre session.	先に通話を切ってください。別のセッションと通話中です。
+Cette session attend un choix : réponds-lui par la voix ou ouvre-la.	このセッションは選択を待っています。声で答えるか、開いてください。
+Un brouillon est déjà écrit dans cette session. Envoie-le ou efface-le d'abord.	このセッションには下書きがあります。先に送信するか消してください。
+Le message n'est pas parti : l'app n'a pas proposé de l'envoyer.	送信できませんでした。アプリに送信ボタンが出ませんでした。
+Le message n'est pas parti. Réessaie.	送信できませんでした。もう一度お試しください。
+Capture d'écran	スクリーンショット
+Entrée pour envoyer	Enterで送信
+J'envoie…	送信中…
+Envoyé	送信しました
+L'app Claude n'est pas ouverte.	Claudeアプリが開いていません。
+Argile	粘土
+Orange	オレンジ
+Pêche	ピーチ
+Rouge	赤
+Bordeaux	ワインレッド
+Framboise	ラズベリー
+Rose	ピンク
+Lavande	ラベンダー
+Violet	紫
+Bleu nuit	ミッドナイトブルー
+Bleu	青
+Bleu ciel	空色
+Turquoise	ターコイズ
+Menthe	ミント
+Vert	緑
+Vert sapin	深緑
+Citron vert	ライム
+Jaune	黄色
+Or	ゴールド
+Sable	砂色
+Chocolat	チョコレート
+Blanc	白
+Gris	グレー
+Anthracite	チャコール
+Arc-en-ciel	虹色
+Ta couleur	好きな色
+Aucun	なし
+Couronne	王冠
+Casquette	キャップ
+Haut-de-forme	シルクハット
+Bonnet de Noël	サンタ帽
+Bonnet à pompon	ニット帽
+Cow-boy	カウボーイ
+Sorcier	魔法使い
+Viking	バイキング
+Oreilles de chat	ネコ耳
+Auréole	天使の輪
+Lunettes	メガネ
+Moustache	口ひげ
+Pirate	海賊
+Nez de clown	ピエロの鼻
+Nœud papillon	蝶ネクタイ
+Écharpe	マフラー
+Cape	マント
+Accessoires	アクセサリー
+Tête	頭
+Visage	顔
+Corps	体
+Lancer la démo	デモを再生
+Désinstaller…	アンインストール…
+Quitter	終了
+Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybouはすでに起動しています。このバージョンに置き換えますか?
+Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	Klaybouをアンインストールしますか? 設定も削除されます。
+L'installation n'a pas marché : 	インストールできませんでした: 
+Il attend ta réponse.	返事を待っています。
+Son plan est prêt, il attend ton accord.	計画ができました。承認を待っています。
+Il a une question pour toi.	質問があります。
+Autorisation demandée : 	許可が必要: 
+Site vitrine	ランディングページ
+Bot Discord	Discordボット
+Serveur Minecraft	Minecraftサーバー
+Notes de version	リリースノート
+Le plugin est installé et les 14 tests passent.	プラグインを導入し、14件のテストがすべて通りました。
+Je garde l'ancienne commande /help ou je la remplace par le nouveau menu ?	古い/helpコマンドを残しますか? それとも新しいメニューに置き換えますか?
+J'ouvre l'appel…	通話を開始しています…
+Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	聞いています。「以上です」と言うか、黙っていると通話が切れます。
+Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	進み具合を聞いてください。「以上です」と言うか、黙っていると通話が切れます。
+Dis « c'est bon » pour fermer, ou « raccroche ».	「大丈夫です」で閉じます。「電話を切って」で切ります。
+Je t'écoute. Clique sur Raccrocher quand tu as fini.	聞いています。終わったら「通話を切る」を押してください。
+C'est noté, je raccroche.	わかりました。通話を切ります。
+Appel terminé.	通話が終了しました。
+Je change d'appel…	通話を切り替えています…
+Un appel est déjà ouvert et je n'arrive pas à le couper.	すでに通話中で、終了できません。
+Annulé.	キャンセルしました。
+Je raccroche…	通話を切っています…
+Je n'ai pas pu raccrocher : fais-le dans l'app Claude.	切れませんでした。Claudeアプリで切ってください。
+L'appel n'a pas pu s'ouvrir. Ouvre la session dans l'app Claude.	通話を開始できませんでした。Claudeアプリでセッションを開いてください。
+Plus personne ? Je raccroche dans {0} s.	まだいますか? あと{0}秒で切ります。
+t'attendent	件が待機中
+t'attend	件が待機中
+en cours	件が作業中
+finies	件が完了
+finie	件が完了
+A besoin de toi	あなたの返事が必要です
+Te montre quelque chose	見せたいものがあります
+Vient de finir	完了しました
+Répondre	答える
+Écrire	書く
+Ouvrir	開く
+Voir le résultat	結果を見る
+Fermer	閉じる
+Raccrocher	通話を切る
+Écrire à 	宛先: 
+Envoyer	送信
+Copier	コピー
+Voir dans le dossier	フォルダーで表示
+Suivant	次へ
+Précédent	前へ
+ autres sessions au repos	件の休止中セッション
+ autre session au repos	件の休止中セッション
+Couleur	色
+Style	スタイル
+Dessin simple, presque sans animation	シンプルな絵、動きはほぼなし
+Animations 3D	3Dアニメーション
+3D animé	動く3D
+Léger	軽量
+Terminé	完了
+T'attend	待機中
+En cours	作業中
+Finie	完了
+Au repos	休止中
+Parler à Claude	Claudeと話す
+Écrire à Claude	Claudeに書く
+à l'instant	たった今
+{0} dort	{0}は睡眠中
+Personnaliser	カスタマイズ
+Personnaliser {0}	{0}をカスタマイズ
+Personnage	キャラクター
+Affichage	表示
+Démarrage	起動
+Comportement	動作
+Nom	名前
+Thème	テーマ
+Noir	ダーク
+Taille	サイズ
+Petit	小
+Normal	標準
+Grand	大
+Position	位置
+Fais-le glisser où tu veux	好きな場所へドラッグ
+En liberté sur l'écran	画面上で自由に
+Sur la barre des tâches	タスクバーの上に重ねる
+Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	オフにするとすぐ上に座ります。中央ではアイコンを隠すことがあります。
+En haut à gauche	左上
+En haut au milieu	中央上
+En haut à droite	右上
+À gauche	左
+À droite	右
+En bas à gauche	左下
+En bas au milieu	中央下
+En bas à droite	右下
+Quand le lancer ?	いつ起動しますか?
+Quand j'allume mon ordinateur	パソコンを起動したとき
+Il est là dès que ta session s'ouvre.	サインインするとすぐに現れます。
+Quand j'ouvre Claude	Claudeを開いたとき
+Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Claudeアプリと一緒に現れ、終了すると消えます。
+Seulement quand je l'ouvre	自分で開いたときだけ
+Il ne se lance jamais tout seul.	勝手に起動することはありません。
+Danser avec la musique	音楽に合わせて踊る
+Quand il travaille et qu'une appli joue de la musique.	作業中に音楽が流れているとき。
+Mode Sigma	シグマモード
+De temps en temps, pendant qu'il travaille.	作業中、たまに。
+Annoncer les tâches finies	完了したタスクを知らせる
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	タスクが終わるとカードが数秒開きます。
+Tout remettre par défaut	すべて初期設定に戻す
+{0} tokens aujourd'hui, dont {1} écrits par Claude	今日は{0}トークン、うち{1}はClaudeが書いたもの
+Sans compter {0} relus depuis le cache.	キャッシュからの再読み込み{0}は含みません。
+Petite pousse	小さな芽
+Bien réveillé	ばっちり目覚め
+À fond dedans	全力疾走
+Gros appétit	食いしんぼう
+Roi des tokens	トークン王
+Grand luxe	ぜいたく三昧
+Force de la nature	自然の猛威
+Monument historique	生ける記念碑
+Légende galactique	銀河の伝説
+Maître de l'univers	宇宙の支配者
+Niveau {0} sur {1}	レベル{0} / {1}
+{0} tokens au total	合計{0}トークン
+Débloqué à {0}	{0}で解放
+Niveau maximum	最高レベル
+{0} à {1}	{0}: {1}で到達
+Clique pour changer de style	クリックで別のスタイル
+Micro pour les appels	通話用のマイク
+Celui de Windows	Windowsの設定
+Le tien est débranché : celui de Windows prend le relais	選んだマイクが未接続のため、Windowsの設定を使います
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	次の通話から、KlaybouとClaudeアプリがこのマイクで聞きます。
+Que lui demander ?	何を頼めるの?
+Pendant un appel, dis par exemple	通話中はこう言ってみて
+Dans la liste des sessions	セッション一覧で
+« Tu en es où ? »	「どこまで進んだ?」
+Il te raconte ce qu'il a fait et ce qu'il lui reste.	終わったことと残りを教えてくれます。
+« Montre-moi une image du résultat »	「結果の画像を見せて」
+Elle s'ouvre en grand dans Klaybou, sans quitter ton jeu.	ゲームを離れずに、Klaybouで大きく開きます。
+« Montre-moi le code »	「コードを見せて」
+Tu le lis sans quitter ton jeu, puis tu dis à Claude quoi en faire.	ゲームを離れずに読んで、どうするかをClaudeに伝えます。
+« Ajoute un bouton pour partager »	「共有ボタンを追加して」
+Demande ce que tu veux : il s'y met, et continue une fois l'appel fini.	何でも頼めます。すぐ始めて、通話後も続けます。
+« L'image est bonne »	「大丈夫です」
+Ça ferme l'image, et l'appel continue.	画像を閉じます。通話は続きます。
+« C'est bon »	「以上です」
+Ça raccroche. Sinon, 30 secondes de silence suffisent.	通話を切ります。30秒黙っていても切れます。
+Le micro	マイク
+Appelle une session et parle-lui.	セッションに電話して話します。
+Le crayon	鉛筆
+Écris-lui, sa réponse arrive au même endroit.	メッセージを書くと、同じ場所に返事が届きます。
+Clique sur une session	セッションをクリック
+Elle s'ouvre dans l'app Claude.	Claudeアプリで開きます。
+Le graphique	グラフ
+Tes tokens, et le Klaybou qui va avec.	トークンと、それに見合うKlaybou。
+La palette, ou un clic droit	パレット、または右クリック
+Nom, couleur, accessoires, position et lancement.	名前、色、アクセサリー、位置、起動。
+Voir mes tokens	トークンを見る
+Tes tokens	あなたのトークン
+tokens depuis le {0}	{0}からのトークン
+Je compte tes tokens…	トークンを数えています…
+Aucun token compté pour l'instant.	まだトークンはありません。
+Écrits par Claude	Claudeが書いた分
+Lus par Claude	Claudeが読んだ分
+Relus depuis le cache	キャッシュからの再読
+Aujourd'hui	今日
+7 jours	7日間
+30 jours	30日間
+dont {0} hors cache	キャッシュ除く{0}
+Par jour	1日ごと
+Record : {1} le {0}	最高: {0}に{1}
+{0} : {1}	{0}: {1}
+Par modèle	モデル別
+{0} autres	ほか{0}件
+Sessions de cet ordinateur, cache compris.	このパソコンのセッション。キャッシュを含みます。
+Afficher les tokens	トークンを表示
+La consommation du jour, par session et au total, dans la liste.	今日の使用量を、セッション別と合計で一覧に表示します。
+Guide	ガイド
+Langue	言語
+Automatique	自動
+Équilibriste	玉乗り名人
+Lancé	絶好調ランナー
+En surchauffe	オーバーヒート
+Gros biscoteaux	ムキムキ
+Grand patron	大物ボス
+Bain d'or	黄金風呂
+Pharaon	ファラオ
+Dragon	ドラゴン
+En orbite	軌道上
+Zen absolu	究極の禅
+Depuis le début	全期間
+Par session	セッション別
+Par mois	1か月ごと
+Record : {1} en {0}	最高: {0}に{1}
+Je lis tes sessions… {0} %	セッションを読み込み中… {0}%
+Les sessions effacées ne sont pas dans ce classement.	削除したセッションはこの順位に含まれません。
+Session sans nom	名前のないセッション
+Partager	共有
+Retour	戻る
+Partager mes tokens	トークンを共有
+Copier l'image	画像をコピー
+Enregistrer	保存
+Copiée. Colle-la où tu veux.	コピーしました。好きな場所に貼り付けてください。
+La copie n'a pas marché. Réessaie.	コピーできませんでした。もう一度お試しください。
+Enregistrée dans tes images.	ピクチャに保存しました。
+L'enregistrement n'a pas marché. Réessaie.	保存できませんでした。もう一度お試しください。
+Le nom de tes sessions n'apparaît pas dessus.	セッション名は画像に入りません。
+Mes tokens Claude Code	Claude Codeのトークン
+tokens en {0} jours	{0}日間のトークン
+Dos	背中
+Main	手
+Tenues complètes	コーディネート
+Au hasard	おまかせ
+Tout enlever	全部はずす
+Toque	コック帽
+Chapeau de diplômé	角帽
+Oreilles de lapin	うさ耳
+Licorne	ユニコーン
+Casquette à hélice	プロペラ帽
+Casque de chantier	ヘルメット
+Couronne de fleurs	花かんむり
+Béret	ベレー帽
+Crête	モヒカン
+Cornes	ツノ
+Sombrero	ソンブレロ
+Casque gamer	ゲーミングヘッドセット
+Lunettes de soleil	サングラス
+Lunettes cœur	ハートのメガネ
+Lunettes 3D	3Dメガネ
+Monocle	片メガネ
+Barbe	あごひげ
+Masque de ninja	忍者マスク
+Casque VR	VRゴーグル
+Cravate	ネクタイ
+Chaîne en or	金のチェーン
+Médaille	メダル
+Collier de fleurs	花の首飾り
+Ceinture de champion	チャンピオンベルト
+Tutu	チュチュ
+Bouée canard	アヒルの浮き輪
+Sac à dos	リュック
+Jetpack	ジェットパック
+Ailes d'ange	天使の羽
+Ailes de chauve-souris	コウモリの羽
+Ailes de papillon	ちょうの羽
+Épée	剣
+Sabre laser	レーザーソード
+Baguette magique	魔法の杖
+Pioche	つるはし
+Manette	コントローラー
+Ballon	風船
+Glace	アイス
+Café	コーヒー
+Gamer	ゲーマー
+Magicien	魔法使い
+Guerrier viking	バイキング戦士
+Mineur	鉱夫
+Vacances	バカンス
+Grand chef	料理長
+Diplômé	卒業生
+Champion	チャンピオン
+Fiesta	フィエスタ
+Ange	天使
+Diable	悪魔
+Fée licorne	ユニコーンの妖精
+Ninja	忍者
+Pilote du futur	未来のパイロット
+Rappeur	ラッパー
+Père Noël	サンタクロース
+Coût estimé	推定コスト
+Masqué	表示しない
+Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude APIの公開価格で計算した場合の金額です。サブスクリプションの場合、実際の支払額ではありません。
+{0} au prix de l'API	API価格で{0}
+Taux utilisé : 1 $ = {0} €	使用レート: 1ドル = {0}ユーロ
+J'envoie ta réponse…	回答を送信しています…
+Ta réponse n'est pas partie. Réessaie ou ouvre la session.	回答を送信できませんでした。もう一度試すか、セッションを開いてください。
+La question n'est plus affichée dans l'app Claude.	質問はClaudeアプリに表示されていません。
+Valider	決定
+GIF animé	アニメGIF
+Je prépare le GIF…	GIFを作成しています…
+GIF copié et enregistré dans tes images. Colle-le où tu veux.	GIFをコピーしてピクチャに保存しました。好きな場所に貼り付けてください。
+Voyageur du temps	時の旅人
+Roi des abysses	深海の王
+Savant fou	マッドサイエンティスト
+Colosse	巨人
+Maître des tempêtes	嵐の支配者
+Phénix	不死鳥
+Cœur de diamant	ダイヤの心
+Gardien des portails	ポータルの番人
+Créateur de mondes	世界の創造主
+Dieu des tokens	トークンの神
+Tout voir ({0})	すべて見る ({0})
+Toutes les sessions	すべてのセッション
+Tous les modèles	すべてのモデル
+Installer Klaybou	Klaybou をインストール
+Tes sessions Claude Code, sans quitter ton jeu.	ゲームをしたまま、Claude Code のセッションを確認。
+Installer	インストール
+Juste l'essayer	試すだけ
+Remplacer	置き換える
+Désinstaller	アンインストール
+Annuler	キャンセル

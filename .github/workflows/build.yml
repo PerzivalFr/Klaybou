@@ -1,0 +1,42 @@
+name: build
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File build.ps1
+      - uses: actions/upload-artifact@v4
+        with: { name: Klaybou-windows, path: Klaybou.exe }
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: python3 cross/package.py dotnet dist linux-x64 linux-arm64
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libice6 libsm6 libfontconfig1
+      - run: |
+          tar xzf dist/Klaybou-linux-x64.tar.gz
+          xvfb-run -a klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/data" | tee check.txt
+          grep -q "^ok bar=True" check.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: Klaybou-linux, path: dist/*.tar.gz }
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: python3 cross/package.py dotnet dist osx-arm64 osx-x64
+      - run: |
+          ditto -xk dist/Klaybou-macos-arm64.zip .
+          codesign --verify Klaybou.app/Contents/MacOS/Klaybou
+          Klaybou.app/Contents/MacOS/Klaybou --check --home . --data "$RUNNER_TEMP/data" | tee check.txt
+          grep -q "^ok bar=True" check.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: Klaybou-macos, path: dist/*.zip }

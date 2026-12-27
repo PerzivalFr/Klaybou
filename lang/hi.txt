@@ -1,0 +1,359 @@
+L'app Claude n'a pas affiché cette session.	Claude ऐप ने यह सेशन नहीं दिखाया।
+L'appel vocal n'est pas disponible sur cette session.	इस सेशन में वॉइस कॉल उपलब्ध नहीं है।
+L'appel n'a pas démarré. Réessaie depuis l'app Claude.	कॉल शुरू नहीं हुई। Claude ऐप से फिर कोशिश करें।
+Raccroche d'abord : tu es en appel avec une autre session.	पहले कॉल काटें: आप दूसरे सेशन से कॉल पर हैं।
+Cette session attend un choix : réponds-lui par la voix ou ouvre-la.	यह सेशन आपके चुनाव का इंतज़ार कर रहा है: बोलकर जवाब दें या इसे खोलें।
+Un brouillon est déjà écrit dans cette session. Envoie-le ou efface-le d'abord.	इस सेशन में पहले से ड्राफ़्ट है। पहले उसे भेजें या मिटाएँ।
+Le message n'est pas parti : l'app n'a pas proposé de l'envoyer.	संदेश नहीं गया: ऐप ने भेजने का विकल्प नहीं दिया।
+Le message n'est pas parti. Réessaie.	संदेश नहीं गया। फिर कोशिश करें।
+Capture d'écran	स्क्रीनशॉट
+Entrée pour envoyer	भेजने के लिए Enter दबाएँ
+J'envoie…	भेज रहे हैं…
+Envoyé	भेज दिया
+L'app Claude n'est pas ouverte.	Claude ऐप खुला नहीं है।
+Argile	मिट्टी
+Orange	नारंगी
+Pêche	आड़ू
+Rouge	लाल
+Bordeaux	गहरा लाल
+Framboise	रास्पबेरी
+Rose	गुलाबी
+Lavande	लैवेंडर
+Violet	बैंगनी
+Bleu nuit	गहरा नीला
+Bleu	नीला
+Bleu ciel	आसमानी
+Turquoise	फ़िरोज़ी
+Menthe	पुदीना
+Vert	हरा
+Vert sapin	जंगली हरा
+Citron vert	नींबू हरा
+Jaune	पीला
+Or	सुनहरा
+Sable	रेत
+Chocolat	चॉकलेट
+Blanc	सफ़ेद
+Gris	धूसर
+Anthracite	कोयला
+Arc-en-ciel	इंद्रधनुष
+Ta couleur	आपका रंग
+Aucun	कुछ नहीं
+Couronne	ताज
+Casquette	टोपी
+Haut-de-forme	लंबी टोपी
+Bonnet de Noël	क्रिसमस टोपी
+Bonnet à pompon	ऊनी टोपी
+Cow-boy	काउबॉय
+Sorcier	जादूगर
+Viking	वाइकिंग
+Oreilles de chat	बिल्ली के कान
+Auréole	प्रभामंडल
+Lunettes	चश्मा
+Moustache	मूँछ
+Pirate	समुद्री डाकू
+Nez de clown	जोकर की नाक
+Nœud papillon	बो टाई
+Écharpe	मफ़लर
+Cape	लबादा
+Accessoires	एक्सेसरी
+Tête	सिर
+Visage	चेहरा
+Corps	शरीर
+Lancer la démo	डेमो चलाएँ
+Désinstaller…	अनइंस्टॉल करें…
+Quitter	बंद करें
+Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou पहले से चल रहा है। इस वर्शन से बदलें?
+Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	Klaybou अनइंस्टॉल करें? आपकी सेटिंग भी मिट जाएँगी।
+L'installation n'a pas marché : 	इंस्टॉल नहीं हो सका: 
+Il attend ta réponse.	आपके जवाब का इंतज़ार है।
+Son plan est prêt, il attend ton accord.	योजना तैयार है, आपकी मंज़ूरी चाहिए।
+Il a une question pour toi.	आपके लिए एक सवाल है।
+Autorisation demandée : 	अनुमति चाहिए: 
+Site vitrine	लैंडिंग पेज
+Bot Discord	Discord बॉट
+Serveur Minecraft	Minecraft सर्वर
+Notes de version	रिलीज़ नोट्स
+Le plugin est installé et les 14 tests passent.	प्लगइन इंस्टॉल है और सभी 14 टेस्ट पास हैं।
+Je garde l'ancienne commande /help ou je la remplace par le nouveau menu ?	पुराना /help कमांड रखूँ या उसे नए मेन्यू से बदल दूँ?
+J'ouvre l'appel…	कॉल शुरू हो रही है…
+Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	मैं सुन रहा हूँ। कॉल काटने के लिए “बस इतना ही” कहें, या चुप रहें।
+Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.	पूछें कि काम कहाँ तक पहुँचा। काटने के लिए “बस इतना ही” कहें, या चुप रहें।
+Dis « c'est bon » pour fermer, ou « raccroche ».	इसे बंद करने के लिए “ठीक है” कहें, या “फोन रख दो”।
+Je t'écoute. Clique sur Raccrocher quand tu as fini.	मैं सुन रहा हूँ। हो जाए तो कॉल काटें दबाएँ।
+C'est noté, je raccroche.	ठीक है, कॉल काट रहा हूँ।
+Appel terminé.	कॉल समाप्त।
+Je change d'appel…	कॉल बदल रहे हैं…
+Un appel est déjà ouvert et je n'arrive pas à le couper.	एक कॉल पहले से चल रही है और मैं उसे काट नहीं पा रहा।
+Annulé.	रद्द किया गया।
+Je raccroche…	कॉल काट रहे हैं…
+Je n'ai pas pu raccrocher : fais-le dans l'app Claude.	कॉल नहीं कटी: कृपया Claude ऐप में काटें।
+L'appel n'a pas pu s'ouvrir. Ouvre la session dans l'app Claude.	कॉल शुरू नहीं हो सकी। सेशन को Claude ऐप में खोलें।
+Plus personne ? Je raccroche dans {0} s.	कोई है? {0} सेकंड में कॉल कटेगी।
+t'attendent	को आप चाहिए
+t'attend	को आप चाहिए
+en cours	जारी
+finies	पूरे
+finie	पूरा
+A besoin de toi	आपकी ज़रूरत है
+Te montre quelque chose	कुछ दिखाना है
+Vient de finir	अभी पूरा हुआ
+Répondre	जवाब दें
+Écrire	लिखें
+Ouvrir	खोलें
+Voir le résultat	नतीजा देखें
+Fermer	बंद करें
+Raccrocher	कॉल काटें
+Écrire à 	संदेश: 
+Envoyer	भेजें
+Copier	कॉपी करें
+Voir dans le dossier	फ़ोल्डर में देखें
+Suivant	अगला
+Précédent	पिछला
+ autres sessions au repos	 और सेशन आराम पर
+ autre session au repos	 और सेशन आराम पर
+Couleur	रंग
+Style	शैली
+Dessin simple, presque sans animation	सादी ड्रॉइंग, लगभग बिना ऐनिमेशन
+Animations 3D	3D ऐनिमेशन
+3D animé	3D ऐनिमेटेड
+Léger	हल्का
+Terminé	हो गया
+T'attend	इंतज़ार में
+En cours	जारी
+Finie	पूरा
+Au repos	आराम पर
+Parler à Claude	Claude से बात करें
+Écrire à Claude	Claude को लिखें
+à l'instant	अभी-अभी
+{0} dort	{0} सो रहा है
+Personnaliser	कस्टमाइज़ करें
+Personnaliser {0}	{0} को कस्टमाइज़ करें
+Personnage	किरदार
+Affichage	डिस्प्ले
+Démarrage	शुरुआत
+Comportement	व्यवहार
+Nom	नाम
+Thème	थीम
+Noir	गहरा
+Taille	आकार
+Petit	छोटा
+Normal	सामान्य
+Grand	बड़ा
+Position	जगह
+Fais-le glisser où tu veux	जहाँ चाहें खींचकर रखें
+En liberté sur l'écran	स्क्रीन पर आज़ाद
+Sur la barre des tâches	टास्कबार पर
+Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	वरना यह उसके ठीक ऊपर रहता है। बीच में यह आइकन ढक सकता है।
+En haut à gauche	ऊपर बाएँ
+En haut au milieu	ऊपर बीच में
+En haut à droite	ऊपर दाएँ
+À gauche	बाएँ
+À droite	दाएँ
+En bas à gauche	नीचे बाएँ
+En bas au milieu	नीचे बीच में
+En bas à droite	नीचे दाएँ
+Quand le lancer ?	इसे कब शुरू करें?
+Quand j'allume mon ordinateur	जब मैं कंप्यूटर चालू करूँ
+Il est là dès que ta session s'ouvre.	लॉग इन करते ही यह मौजूद रहेगा।
+Quand j'ouvre Claude	जब मैं Claude खोलूँ
+Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Claude ऐप के साथ आता है और उसे बंद करने पर चला जाता है।
+Seulement quand je l'ouvre	सिर्फ़ जब मैं इसे खोलूँ
+Il ne se lance jamais tout seul.	यह कभी अपने आप शुरू नहीं होता।
+Danser avec la musique	संगीत पर नाचे
+Quand il travaille et qu'une appli joue de la musique.	जब यह काम कर रहा हो और कोई ऐप संगीत बजा रहा हो।
+Mode Sigma	सिग्मा मोड
+De temps en temps, pendant qu'il travaille.	कभी-कभी, काम करते हुए।
+Annoncer les tâches finies	पूरे हुए काम बताए
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	हर काम पूरा होने पर कुछ सेकंड के लिए कार्ड खुलता है।
+Tout remettre par défaut	सब रीसेट करें
+{0} tokens aujourd'hui, dont {1} écrits par Claude	आज {0} टोकन, जिनमें {1} Claude ने लिखे
+Sans compter {0} relus depuis le cache.	कैश से दोबारा पढ़े {0} छोड़कर।
+Petite pousse	नन्हा अंकुर
+Bien réveillé	पूरी तरह जागा
+À fond dedans	पूरे ज़ोर पर
+Gros appétit	बड़ी भूख
+Roi des tokens	टोकन का राजा
+Grand luxe	शाही ज़िंदगी
+Force de la nature	प्रकृति की ताकत
+Monument historique	जीता-जागता स्मारक
+Légende galactique	आकाशगंगा की दास्तान
+Maître de l'univers	ब्रह्मांड का स्वामी
+Niveau {0} sur {1}	स्तर {0} / {1}
+{0} tokens au total	कुल {0} टोकन
+Débloqué à {0}	{0} पर खुला
+Niveau maximum	सबसे ऊँचा स्तर
+{0} à {1}	{0}: {1} पर
+Clique pour changer de style	दूसरी शैली के लिए क्लिक करें
+Micro pour les appels	कॉल के लिए माइक
+Celui de Windows	Windows वाला
+Le tien est débranché : celui de Windows prend le relais	आपका माइक जुड़ा नहीं है: Windows वाला चल रहा है
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	अगली कॉल से Klaybou और Claude ऐप इसी माइक से सुनेंगे।
+Que lui demander ?	क्या-क्या कह सकते हैं?
+Pendant un appel, dis par exemple	कॉल के दौरान ऐसे कहें
+Dans la liste des sessions	सेशन की सूची में
+« Tu en es où ? »	“काम कहाँ तक पहुँचा?”
+Il te raconte ce qu'il a fait et ce qu'il lui reste.	यह बताता है कि क्या हुआ और क्या बाकी है।
+« Montre-moi une image du résultat »	“नतीजे की तस्वीर दिखाओ”
+Elle s'ouvre en grand dans Klaybou, sans quitter ton jeu.	गेम छोड़े बिना Klaybou में बड़ी खुलती है।
+« Montre-moi le code »	“कोड दिखाओ”
+Tu le lis sans quitter ton jeu, puis tu dis à Claude quoi en faire.	गेम छोड़े बिना पढ़ें, फिर Claude को बताएँ कि इसका क्या करना है।
+« Ajoute un bouton pour partager »	“शेयर बटन जोड़ दो”
+Demande ce que tu veux : il s'y met, et continue une fois l'appel fini.	जो चाहें कहें: यह काम शुरू करता है और कॉल के बाद भी जारी रखता है।
+« L'image est bonne »	“ठीक है”
+Ça ferme l'image, et l'appel continue.	तस्वीर बंद होती है, कॉल चलती रहती है।
+« C'est bon »	“बस इतना ही”
+Ça raccroche. Sinon, 30 secondes de silence suffisent.	कॉल कट जाती है। वरना 30 सेकंड की चुप्पी काफ़ी है।
+Le micro	माइक
+Appelle une session et parle-lui.	किसी सेशन को कॉल करें और बात करें।
+Le crayon	पेंसिल
+Écris-lui, sa réponse arrive au même endroit.	उसे लिखें, जवाब वहीं आता है।
+Clique sur une session	किसी सेशन पर क्लिक करें
+Elle s'ouvre dans l'app Claude.	यह Claude ऐप में खुलता है।
+Le graphique	चार्ट
+Tes tokens, et le Klaybou qui va avec.	आपके टोकन, और उनसे मेल खाता Klaybou।
+La palette, ou un clic droit	पैलेट, या राइट-क्लिक
+Nom, couleur, accessoires, position et lancement.	नाम, रंग, एक्सेसरी, जगह और शुरुआत।
+Voir mes tokens	मेरे टोकन देखें
+Tes tokens	आपके टोकन
+tokens depuis le {0}	{0} से अब तक के टोकन
+Je compte tes tokens…	आपके टोकन गिने जा रहे हैं…
+Aucun token compté pour l'instant.	अभी कोई टोकन नहीं गिना गया।
+Écrits par Claude	Claude ने लिखे
+Lus par Claude	Claude ने पढ़े
+Relus depuis le cache	कैश से दोबारा पढ़े
+Aujourd'hui	आज
+7 jours	7 दिन
+30 jours	30 दिन
+dont {0} hors cache	कैश के बिना {0}
+Par jour	हर दिन
+Record : {1} le {0}	रिकॉर्ड: {0} को {1}
+{0} : {1}	{0}: {1}
+Par modèle	मॉडल के हिसाब से
+{0} autres	{0} और
+Sessions de cet ordinateur, cache compris.	इस कंप्यूटर के सेशन, कैश सहित।
+Afficher les tokens	टोकन दिखाएँ
+La consommation du jour, par session et au total, dans la liste.	आज की खपत, हर सेशन की और कुल, सूची में।
+Guide	गाइड
+Langue	भाषा
+Automatique	अपने आप
+Équilibriste	संतुलन का उस्ताद
+Lancé	दौड़ में
+En surchauffe	दिमाग गरम
+Gros biscoteaux	बाहुबली
+Grand patron	बड़ा बॉस
+Bain d'or	सोने में स्नान
+Pharaon	फ़राओ
+Dragon	ड्रैगन
+En orbite	कक्षा में
+Zen absolu	परम शांति
+Depuis le début	शुरू से अब तक
+Par session	सेशन के हिसाब से
+Par mois	हर महीने
+Record : {1} en {0}	रिकॉर्ड: {0} में {1}
+Je lis tes sessions… {0} %	आपके सेशन पढ़े जा रहे हैं… {0}%
+Les sessions effacées ne sont pas dans ce classement.	मिटाए गए सेशन इस सूची में नहीं हैं।
+Session sans nom	बिना नाम का सेशन
+Partager	शेयर करें
+Retour	वापस
+Partager mes tokens	मेरे टोकन शेयर करें
+Copier l'image	तस्वीर कॉपी करें
+Enregistrer	सेव करें
+Copiée. Colle-la où tu veux.	कॉपी हो गई। जहाँ चाहें पेस्ट करें।
+La copie n'a pas marché. Réessaie.	कॉपी नहीं हो पाई। फिर कोशिश करें।
+Enregistrée dans tes images.	आपकी तस्वीरों में सेव हो गई।
+L'enregistrement n'a pas marché. Réessaie.	सेव नहीं हो पाई। फिर कोशिश करें।
+Le nom de tes sessions n'apparaît pas dessus.	इस पर आपके सेशन के नाम नहीं हैं।
+Mes tokens Claude Code	मेरे Claude Code टोकन
+tokens en {0} jours	{0} दिनों के टोकन
+Dos	पीठ
+Main	हाथ
+Tenues complètes	पूरी पोशाकें
+Au hasard	कुछ भी
+Tout enlever	सब उतारें
+Toque	शेफ़ की टोपी
+Chapeau de diplômé	दीक्षांत टोपी
+Oreilles de lapin	खरगोश के कान
+Licorne	यूनिकॉर्न
+Casquette à hélice	पंखे वाली टोपी
+Casque de chantier	हेलमेट
+Couronne de fleurs	फूलों का ताज
+Béret	बेरे
+Crête	मोहॉक
+Cornes	सींग
+Sombrero	सोम्ब्रेरो
+Casque gamer	गेमिंग हेडसेट
+Lunettes de soleil	धूप का चश्मा
+Lunettes cœur	दिल वाला चश्मा
+Lunettes 3D	3D चश्मा
+Monocle	मोनोकल
+Barbe	दाढ़ी
+Masque de ninja	निंजा मास्क
+Casque VR	VR हेडसेट
+Cravate	टाई
+Chaîne en or	सोने की चेन
+Médaille	मेडल
+Collier de fleurs	फूलों की माला
+Ceinture de champion	चैंपियन बेल्ट
+Tutu	टूटू
+Bouée canard	बत्तख ट्यूब
+Sac à dos	बैकपैक
+Jetpack	जेटपैक
+Ailes d'ange	परी के पंख
+Ailes de chauve-souris	चमगादड़ के पंख
+Ailes de papillon	तितली के पंख
+Épée	तलवार
+Sabre laser	लेज़र तलवार
+Baguette magique	जादू की छड़ी
+Pioche	कुदाल
+Manette	गेम कंट्रोलर
+Ballon	गुब्बारा
+Glace	आइसक्रीम
+Café	कॉफ़ी
+Gamer	गेमर
+Magicien	जादूगर
+Guerrier viking	वाइकिंग योद्धा
+Mineur	खनिक
+Vacances	छुट्टियाँ
+Grand chef	बड़ा शेफ़
+Diplômé	ग्रैजुएट
+Champion	चैंपियन
+Fiesta	फ़िएस्टा
+Ange	फ़रिश्ता
+Diable	शैतान
+Fée licorne	यूनिकॉर्न परी
+Ninja	निंजा
+Pilote du futur	भविष्य का पायलट
+Rappeur	रैपर
+Père Noël	सांता क्लॉज़
+Coût estimé	अनुमानित खर्च
+Masqué	छिपाएँ
+Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude API की सार्वजनिक कीमत पर आपके टोकन का खर्च। सब्सक्रिप्शन में आप यह रकम नहीं देते।
+{0} au prix de l'API	API कीमत पर {0}
+Taux utilisé : 1 $ = {0} €	इस्तेमाल की गई दर: $1 = €{0}
+J'envoie ta réponse…	आपका जवाब भेजा जा रहा है…
+Ta réponse n'est pas partie. Réessaie ou ouvre la session.	जवाब नहीं भेजा गया। फिर कोशिश करें या सेशन खोलें।
+La question n'est plus affichée dans l'app Claude.	सवाल अब Claude ऐप में नहीं दिख रहा।
+Valider	पुष्टि करें
+GIF animé	एनिमेटेड GIF
+Je prépare le GIF…	GIF बन रही है…
+GIF copié et enregistré dans tes images. Colle-le où tu veux.	GIF कॉपी और सेव हो गई। जहाँ चाहें पेस्ट करें।
+Voyageur du temps	समय यात्री
+Roi des abysses	गहराइयों का राजा
+Savant fou	सनकी वैज्ञानिक
+Colosse	महाकाय
+Maître des tempêtes	तूफ़ानों का स्वामी
+Phénix	फ़ीनिक्स
+Cœur de diamant	हीरे का दिल
+Gardien des portails	पोर्टल का रखवाला
+Créateur de mondes	दुनियाओं का रचयिता
+Dieu des tokens	टोकन का देवता
+Tout voir ({0})	सब देखें ({0})
+Toutes les sessions	सभी सेशन
+Tous les modèles	सभी मॉडल
+Installer Klaybou	Klaybou इंस्टॉल करें
+Tes sessions Claude Code, sans quitter ton jeu.	आपके Claude Code सेशन, गेम छोड़े बिना।
+Installer	इंस्टॉल करें
+Juste l'essayer	बस आज़माएँ
+Remplacer	बदलें
+Désinstaller	अनइंस्टॉल करें
+Annuler	रद्द करें

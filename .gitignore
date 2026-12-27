@@ -1,0 +1,5 @@
+Klaybou.exe
+__pycache__/
+dist/
+bin/
+obj/
