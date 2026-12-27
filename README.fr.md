@@ -150,7 +150,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 | Répondre d'un clic, appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
 | Danser avec la musique | Oui | Linux : avec `playerctl`. macOS : Spotify et Musique |
 
-La version macOS et Linux est récente. Ses écrans et ses commandes sont testés, mais elle n'a pas encore été essayée sur un vrai Mac ou un vrai bureau Linux : les retours sont les bienvenus.
+La version macOS et Linux est récente. Elle démarre et passe ses tests automatiques sur de vraies machines macOS et Linux, mais personne ne l'a encore utilisée au quotidien : les retours sont les bienvenus.
 
 ## Installation
 

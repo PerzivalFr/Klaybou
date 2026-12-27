@@ -150,7 +150,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 | Answering with a click, voice calls, microphone choice, messages, shared pictures and code | Yes | Not yet |
 | Dancing to music | Yes | Linux: with `playerctl`. macOS: Spotify and Music |
 
-The macOS and Linux version is new. Its screens and controls are tested, but it has not been tried on a real Mac or Linux desktop yet: reports are welcome.
+The macOS and Linux version is new. It starts and passes its automated tests on real macOS and Linux machines, but nobody has used it day to day yet: reports are welcome.
 
 ## Install
 
