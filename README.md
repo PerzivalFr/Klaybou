@@ -223,7 +223,7 @@ Settings and a short log are stored in `%LOCALAPPDATA%\Klaybou` on Windows, `~/L
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-**macOS and Linux** packages can be built from any system with the .NET 10 SDK and Python 3:
+**macOS and Linux** packages can be built from any system with the .NET 10 SDK and Python 3. Build the macOS app on a Mac, which is needed to sign it.
 
 ```sh
 python cross/package.py dotnet dist

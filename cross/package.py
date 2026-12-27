@@ -34,6 +34,18 @@ def icon(kind):
     return open(os.path.join(HERE, "..", "art", "icon", "klaybou." + kind), "rb").read()
 
 
+# Sans signature de toute l'app, macOS la dit endommagée et refuse de l'ouvrir.
+def sign(parts, app, archive):
+    for part, data, mode in parts:
+        path = os.path.join(app, "Contents", part)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as file:
+            file.write(data)
+        os.chmod(path, mode)
+    subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
+    subprocess.run(["ditto", "-c", "-k", "--keepParent", app, archive], check=True)
+
+
 LICENSES = [(name, open(os.path.join(HERE, path), "rb").read()) for name, path in (("LICENSE", "../LICENSE"), ("THIRD-PARTY-NOTICES.txt", "THIRD-PARTY-NOTICES.txt"))]
 
 for target in targets:
@@ -49,9 +61,15 @@ for target in targets:
                 archive.addfile(entry, io.BytesIO(data))
     else:
         name = f"Klaybou-{target.replace('osx', 'macos')}.zip"
-        with zipfile.ZipFile(os.path.join(out, name), "w", zipfile.ZIP_DEFLATED) as archive:
-            for path, data, mode in (("Info.plist", plistlib.dumps(PLIST), 0o644), ("MacOS/Klaybou", program, 0o755), ("Resources/klaybou.icns", icon("icns"), 0o644), *((f"Resources/{name}", text, 0o644) for name, text in LICENSES)):
-                entry = zipfile.ZipInfo(f"Klaybou.app/Contents/{path}")
-                entry.create_system, entry.external_attr, entry.compress_type = 3, (0o100000 | mode) << 16, zipfile.ZIP_DEFLATED
-                archive.writestr(entry, data)
+        path = os.path.join(out, name)
+        parts = [("Info.plist", plistlib.dumps(PLIST), 0o644), ("MacOS/Klaybou", program, 0o755), ("Resources/klaybou.icns", icon("icns"), 0o644)]
+        parts += [(f"Resources/{file}", text, 0o644) for file, text in LICENSES]
+        if sys.platform == "darwin":
+            sign(parts, os.path.join(folder, "Klaybou.app"), path)
+        else:
+            with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+                for part, data, mode in parts:
+                    entry = zipfile.ZipInfo(f"Klaybou.app/Contents/{part}")
+                    entry.create_system, entry.external_attr, entry.compress_type = 3, (0o100000 | mode) << 16, zipfile.ZIP_DEFLATED
+                    archive.writestr(entry, data)
     print(name, round(os.path.getsize(os.path.join(out, name)) / 1e6, 1), "Mo", sorted(os.listdir(folder)))

@@ -34,9 +34,11 @@ jobs:
         with: { dotnet-version: 10.0.x }
       - run: python3 cross/package.py dotnet dist osx-arm64 osx-x64
       - run: |
-          ditto -xk dist/Klaybou-macos-arm64.zip .
-          codesign --verify Klaybou.app/Contents/MacOS/Klaybou
-          Klaybou.app/Contents/MacOS/Klaybou --check --home . --data "$RUNNER_TEMP/data" | tee check.txt
-          grep -q "^ok bar=True" check.txt
+          for chip in arm64 x64; do
+            ditto -xk dist/Klaybou-macos-$chip.zip $chip
+            codesign --verify --deep --strict --verbose=2 $chip/Klaybou.app
+            $chip/Klaybou.app/Contents/MacOS/Klaybou --check --home . --data "$RUNNER_TEMP/$chip" | tee check.txt
+            grep -q "^ok bar=True" check.txt
+          done
       - uses: actions/upload-artifact@v4
         with: { name: Klaybou-macos, path: dist/*.zip }

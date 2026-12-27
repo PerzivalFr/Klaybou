@@ -222,7 +222,7 @@ Les réglages et un petit journal sont dans `%LOCALAPPDATA%\Klaybou` sous Window
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-**macOS et Linux** : les paquets se construisent depuis n'importe quel système avec le SDK .NET 10 et Python 3.
+**macOS et Linux** : les paquets se construisent depuis n'importe quel système avec le SDK .NET 10 et Python 3. L'app macOS se construit sur un Mac, nécessaire pour la signer.
 
 ```sh
 python cross/package.py dotnet dist
