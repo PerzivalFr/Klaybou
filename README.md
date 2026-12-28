@@ -7,7 +7,7 @@ See who is working, who is done and who needs you, then answer by voice or text.
 
 <p align="center">
 <b>Windows · macOS · Linux</b><br>
-<a href="#install">Install</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#make-it-yours">Make it yours</a> · <a href="#everything-it-does">Everything it does</a> · <a href="#privacy">Privacy</a> · <a href="README.fr.md">Français</a>
+<a href="https://klaybou.wh-web.fr/en/"><b>Website</b></a> · <a href="#install">Install</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#make-it-yours">Make it yours</a> · <a href="#everything-it-does">Everything it does</a> · <a href="#privacy">Privacy</a> · <a href="README.fr.md">Français</a>
 </p>
 
 <p align="center">

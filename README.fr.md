@@ -7,7 +7,7 @@ Tu vois qui travaille, qui a fini et qui a besoin de toi, et tu réponds à la v
 
 <p align="center">
 <b>Windows · macOS · Linux</b><br>
-<a href="#installation">Installation</a> · <a href="#ce-que-tu-peux-faire">Ce que tu peux faire</a> · <a href="#à-ton-goût">À ton goût</a> · <a href="#tout-ce-quil-fait">Tout ce qu'il fait</a> · <a href="#vie-privée">Vie privée</a> · <a href="README.md">English</a>
+<a href="https://klaybou.wh-web.fr/"><b>Site web</b></a> · <a href="#installation">Installation</a> · <a href="#ce-que-tu-peux-faire">Ce que tu peux faire</a> · <a href="#à-ton-goût">À ton goût</a> · <a href="#tout-ce-quil-fait">Tout ce qu'il fait</a> · <a href="#vie-privée">Vie privée</a> · <a href="README.md">English</a>
 </p>
 
 <p align="center">
