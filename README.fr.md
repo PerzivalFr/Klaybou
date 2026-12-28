@@ -157,6 +157,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 | Sessions, tokens, mascotte, positions, personnalisation | Oui | Oui |
 | Ouvrir une session dans Claude | Oui | Oui |
 | Voir les questions et les demandes d'autorisation de Claude | Oui | Oui |
+| Autoriser ou refuser une demande | Oui | Linux : avec [l'accessibilité](#linux). macOS : pas encore |
 | Répondre d'un clic, appels, choix du micro, raccourcis clavier, messages, images et code partagés | Oui | Pas encore |
 | Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
 
@@ -190,6 +191,14 @@ tar xzf Klaybou-linux-x64.tar.gz
 ```
 
 Les fenêtres sont placées avec X11 : sous Wayland, il faut XWayland.
+
+Pour autoriser ou refuser les demandes de Claude depuis Klaybou, quitte l'app Claude et lance-la avec l'accessibilité :
+
+```sh
+env ACCESSIBILITY_ENABLED=1 claude-desktop --force-renderer-accessibility
+```
+
+Klaybou presse alors le bouton à ta place, comme un lecteur d'écran, et seulement sur une carte qui montre la commande que tu as lue. Avec l'accessibilité, les autres programmes de ta session peuvent aussi lire et presser les boutons de Claude.
 
 ### Ensuite
 

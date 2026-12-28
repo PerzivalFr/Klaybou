@@ -157,6 +157,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 | Sessions, tokens, mascot, positions, customization | Yes | Yes |
 | Opening a session in Claude | Yes | Yes |
 | Seeing Claude's questions and permission requests | Yes | Yes |
+| Allowing or denying a permission request | Yes | Linux: with [accessibility on](#linux). macOS: not yet |
 | Answering with a click, voice calls, microphone choice, keyboard shortcuts, messages, shared pictures and code | Yes | Not yet |
 | Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
 
@@ -190,6 +191,14 @@ tar xzf Klaybou-linux-x64.tar.gz
 ```
 
 It places windows through X11, so on Wayland it needs XWayland.
+
+To allow or deny Claude's requests from Klaybou, quit the Claude app and start it with accessibility on:
+
+```sh
+env ACCESSIBILITY_ENABLED=1 claude-desktop --force-renderer-accessibility
+```
+
+Klaybou then presses the button for you, as a screen reader would, and only on a card that shows the command you read. With accessibility on, other programs in your session can read and press Claude's buttons too.
 
 ### Then
 

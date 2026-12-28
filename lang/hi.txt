@@ -403,3 +403,4 @@ Notifications	सूचनाएँ
 Appels	कॉल
 Tokens	टोकन
 Pour le plaisir	मज़े के लिए
+J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	मैं सेशन खोल रहा हूँ: वहीं जवाब दो। यहाँ से जवाब देने के लिए Claude ऐप बंद करके एक्सेसिबिलिटी के साथ फिर खोलो (README देखो)।

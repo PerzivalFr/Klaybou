@@ -83,6 +83,8 @@ public static class Ui
 
     public const bool Calls = false;
 
+    public static readonly bool DecidesByPage = OperatingSystem.IsLinux();
+
     public static List<KeyValuePair<string, string>> Mics => new();
 
     public static readonly KeyValuePair<string, string>[] Shortcuts = Array.Empty<KeyValuePair<string, string>>();

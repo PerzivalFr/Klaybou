@@ -15,6 +15,8 @@ namespace Klaybou
     {
         public string Id;
         public string Link;
+        // Une session lancée hors de l'app s'y ouvre aussi, mais sans appel ni message.
+        public string Page;
         public string Name;
         public State State;
         public DateTime Since;
@@ -90,6 +92,7 @@ namespace Klaybou
             if (id == "") return null;
 
             var host = Json.Text(data, "hostSessionId");
+            var remote = Json.Text(data, "bridgeSessionId");
             var status = Json.Text(data, "status");
             var name = Json.Text(data, "name");
             var session = new Session
@@ -99,6 +102,7 @@ namespace Klaybou
                 Name = name != "" ? name : Path.GetFileName(Json.Text(data, "cwd")),
                 Since = Moment(data, "statusUpdatedAt")
             };
+            session.Page = session.Link ?? (Regex.IsMatch(remote, "^(session|cse)_[A-Za-z0-9]+$") ? "claude://code/" + remote : null);
 
             var transcript = TranscriptFor(id);
             if (status == "idle" || status == "")

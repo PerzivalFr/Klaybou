@@ -79,6 +79,7 @@ namespace Klaybou
             { "J'envoie…", "Sending…" },
             { "Envoyé", "Sent" },
             { "L'app Claude n'est pas ouverte.", "The Claude app isn't open." },
+            { "J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).", "Opening the session: answer there. To answer from here, quit the Claude app and start it with accessibility on (see the README)." },
             { "Argile", "Clay" }, { "Orange", "Orange" }, { "Pêche", "Peach" }, { "Rouge", "Red" }, { "Bordeaux", "Burgundy" }, { "Framboise", "Raspberry" }, { "Rose", "Pink" }, { "Lavande", "Lavender" }, { "Violet", "Purple" }, { "Bleu nuit", "Midnight blue" }, { "Bleu", "Blue" }, { "Bleu ciel", "Sky blue" }, { "Turquoise", "Turquoise" }, { "Menthe", "Mint" }, { "Vert", "Green" }, { "Vert sapin", "Forest green" }, { "Citron vert", "Lime" }, { "Jaune", "Yellow" }, { "Or", "Gold" }, { "Sable", "Sand" }, { "Chocolat", "Chocolate" }, { "Blanc", "White" }, { "Gris", "Gray" }, { "Anthracite", "Charcoal" }, { "Arc-en-ciel", "Rainbow" }, { "Ta couleur", "Your color" },
             { "Aucun", "None" }, { "Couronne", "Crown" }, { "Casquette", "Cap" }, { "Haut-de-forme", "Top hat" }, { "Bonnet de Noël", "Santa hat" }, { "Bonnet à pompon", "Beanie" }, { "Cow-boy", "Cowboy" },
             { "Sorcier", "Wizard" }, { "Viking", "Viking" }, { "Oreilles de chat", "Cat ears" }, { "Auréole", "Halo" }, { "Lunettes", "Glasses" }, { "Moustache", "Moustache" }, { "Pirate", "Pirate" },

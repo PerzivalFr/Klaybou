@@ -27,6 +27,7 @@ public class OverlayWindow : Pane
     readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew(), demo = new();
     List<Session> live = new();
     Session toast;
+    Permit permit;
     DateTime toastEnd;
     static readonly TimeSpan ShortestFrame = TimeSpan.FromMilliseconds(7);
     TimeSpan lastMove;
@@ -53,7 +54,7 @@ public class OverlayWindow : Pane
         view.Clicked += c => Open(c.Session);
         view.Opened += Open;
         view.Picked += (ask, _) => Open(ask.Session);
-        view.Decided += (permit, _) => Open(permit.Session);
+        view.Decided += (p, allow) => { if (p.Ready) Answer.Decide(p, allow); Draw(); };
         view.Skipped += ask => Open(ask.Session);
         view.Chosen += Open;
         view.Dismissed += c => Dismiss(c.Session);
@@ -312,12 +313,27 @@ public class OverlayWindow : Pane
         if (toast != null && DateTime.UtcNow > toastEnd) toast = null;
         var waiting = sessions.LastOrDefault(s => s.State == State.Waiting && !hidden.Contains(AlertKey(s)));
         var card = waiting != null ? new Card { Kind = CardKind.Waiting, Session = waiting, Ask = waiting.Questions.Count > 0 ? new Ask(waiting) : null } : toast != null ? new Card { Kind = CardKind.Done, Session = toast } : null;
+        card = WithPermit(card);
         view.Update(sessions, card);
         companion?.Update(sessions, card, view.Music);
         Pace();
     }
 
-    static string AlertKey(Session s) => s.Id + "|" + s.Detail;
+    // La même demande garde son état tant que Claude attend.
+    Card WithPermit(Card card)
+    {
+        if (card == null || card.Kind != CardKind.Waiting || card.Ask != null || card.Session.Request == null) return card;
+        if (permit == null || permit.Request.Id != card.Session.Request.Id) permit = new Permit(card.Session);
+        if (permit.Sent)
+        {
+            hidden.Add(AlertKey(card.Session));
+            return null;
+        }
+        card.Permit = permit;
+        return card;
+    }
+
+    static string AlertKey(Session s) => s.Id + "|" + s.AskId + s.Detail;
 
     void Dismiss(Session s)
     {
@@ -331,7 +347,7 @@ public class OverlayWindow : Pane
         view.Expanded = false;
         if (s.State == State.Done) reader.MarkSeen(s);
         Dismiss(s);
-        if (s.Link != null) Ui.Open(s.Link);
+        if (s.Page != null) Ui.Open(s.Page);
     }
 }
 

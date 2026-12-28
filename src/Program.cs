@@ -571,7 +571,7 @@ namespace Klaybou
         void Open(Session s)
         {
             Leave(s);
-            if (s.Link != null) Process.Start(new ProcessStartInfo(s.Link) { UseShellExecute = true });
+            if (s.Page != null) Process.Start(new ProcessStartInfo(s.Page) { UseShellExecute = true });
         }
 
         void Place()
