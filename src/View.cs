@@ -62,7 +62,21 @@ namespace Klaybou
         public event Action Counting = delegate { };
         public event Action Toggled = delegate { };
 
-        public bool Expanded;
+        static readonly TimeSpan Forgotten = TimeSpan.FromSeconds(15);
+        bool expanded;
+        DateTime touched;
+
+        public bool Expanded
+        {
+            get { return expanded; }
+            set
+            {
+                if (value && !expanded) Touch();
+                expanded = value;
+            }
+        }
+
+        void Touch() { touched = DateTime.UtcNow; }
         public bool Music;
         public TokenCounter Tokens;
         public bool FloatsRight;
@@ -105,6 +119,7 @@ namespace Klaybou
                 Toggled();
             });
             Ui.OnRightClick(header, () => Customizing());
+            Ui.OnTouch(this, Touch);
             Lay();
         }
 
@@ -216,6 +231,7 @@ namespace Klaybou
         {
             sessions = current;
             card = next;
+            if (expanded && DateTime.UtcNow - touched > Forgotten) expanded = false;
 
             var nextHeader = Count(State.Waiting) + "/" + Count(State.Working) + "/" + Count(State.Done) + "/" + (next == null) + Expanded;
             var nextCard = next == null ? "" : next.Key;

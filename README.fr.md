@@ -120,7 +120,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 **Suivre tes sessions**
 
 - Le compteur montre qui t'attend, qui travaille et qui a fini, sur le bord de l'écran, sur la barre des tâches ou à côté de la mascotte.
-- La liste donne l'état de chaque session, depuis quand, ses tokens du jour et leur coût.
+- La liste donne l'état de chaque session, depuis quand, ses tokens du jour et leur coût. Elle se replie toute seule après 15 secondes sans y toucher.
 - Une carte s'ouvre quelques secondes quand une tâche se termine.
 
 **Répondre sans quitter ton jeu**

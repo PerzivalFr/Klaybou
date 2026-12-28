@@ -170,6 +170,20 @@ public static class Ui
         else box.SelectedText = "\n";
     }, RoutingStrategies.Tunnel);
 
+    public static void OnTouch(Control target, Action action)
+    {
+        PixelPoint? last = null;
+        target.AddHandler(InputElement.PointerMovedEvent, (_, e) =>
+        {
+            var at = target.PointToScreen(e.GetPosition(target));
+            if (at == last) return;
+            last = at;
+            action();
+        }, RoutingStrategies.Tunnel);
+        target.AddHandler(InputElement.PointerPressedEvent, (_, _) => action(), RoutingStrategies.Tunnel);
+        target.AddHandler(InputElement.PointerWheelChangedEvent, (_, _) => action(), RoutingStrategies.Tunnel);
+    }
+
     public static void OnEscape(Window window, Action action) => window.AddHandler(InputElement.KeyDownEvent, (_, e) => { if (e.Key == Key.Escape) action(); }, RoutingStrategies.Tunnel);
 
     public static void Focus(TextBox box) => box.Focus();

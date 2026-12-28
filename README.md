@@ -120,7 +120,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 **Follow your sessions**
 
 - The counter shows who needs you, who is working and who is done, on an edge of the screen, on the taskbar or next to the mascot.
-- The list gives each session's state, since when, its tokens for the day and what they cost.
+- The list gives each session's state, since when, its tokens for the day and what they cost. It folds itself back after 15 seconds without a touch.
 - A card opens for a few seconds when a task ends.
 
 **Answer without leaving your game**

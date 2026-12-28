@@ -117,6 +117,21 @@ namespace Klaybou
             };
         }
 
+        // Windows signale aussi un mouvement quand c'est l'affichage qui bouge sous une souris immobile.
+        public static void OnTouch(FrameworkElement target, Action action)
+        {
+            var last = new Point(double.NaN, 0);
+            target.PreviewMouseMove += (s, e) =>
+            {
+                var at = target.PointToScreen(e.GetPosition(target));
+                if (at == last) return;
+                last = at;
+                action();
+            };
+            target.PreviewMouseDown += (s, e) => action();
+            target.PreviewMouseWheel += (s, e) => action();
+        }
+
         public static void OnEscape(Window window, Action action) { window.PreviewKeyDown += (s, e) => { if (e.Key == Key.Escape) action(); }; }
 
         public static void Focus(TextBox box) { Keyboard.Focus(box); }
