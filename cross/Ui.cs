@@ -67,6 +67,16 @@ public static class Ui
 
     public static List<KeyValuePair<string, string>> Mics => new();
 
+    public static readonly KeyValuePair<string, string>[] Shortcuts = Array.Empty<KeyValuePair<string, string>>();
+
+    public static string KeyLabel(string text) => "";
+
+    public static bool KeyTaken(string name) => false;
+
+    public static void PauseKeys(bool on) { }
+
+    public static void OnShortcut(Window window, Func<string, bool> use) { }
+
     public static Window Any;
 
     static readonly Lazy<WindowIcon> icon = new(() => new WindowIcon(typeof(Ui).Assembly.GetManifestResourceStream("klaybou.png")));

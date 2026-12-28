@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	Telepon aku saat tugas selesai
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude merangkum dengan suara apa yang sudah dikerjakan, lalu menutup telepon jika kamu diam. Setelah tugas minimal satu menit, dan tidak pernah saat kamu di aplikasi Claude.
 Même pendant un vocal	Termasuk saat obrolan suara
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Tetap menelepon saat Discord atau game memakai mikrofonmu. Orang lain akan mendengar jawabanmu.
+Maj	Shift
+Parler ou raccrocher	Bicara atau tutup telepon
+Ouvrir ou replier la liste	Buka atau lipat daftar
+Fermer la carte affichée	Tutup kartu yang tampil
+Raccourcis clavier	Pintasan keyboard
+Retirer	Hapus
+Appuie sur une touche…	Tekan sebuah tombol…
+Choisir une touche	Pilih tombol
+Une autre application utilise déjà cette touche. Choisis-en une autre.	Aplikasi lain sudah memakai tombol ini. Pilih yang lain.
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	Tetap berfungsi saat bermain, dan game tidak lagi menerimanya: pilih tombol yang tidak kamu pakai.
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	Tombol ini untuk mengetik: tambahkan Ctrl atau Alt, atau pilih tombol seperti F9.
+Raccourcis	Pintasan
+Accessoires et tenues	Aksesori dan kostum
+Couleur et style	Warna dan gaya

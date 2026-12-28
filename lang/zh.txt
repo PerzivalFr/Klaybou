@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	任务完成后给我打电话
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude 会用语音总结它做了什么，如果你不说话就会挂断。仅在至少一分钟的任务之后，并且在你使用 Claude 应用时绝不拨打。
 Même pendant un vocal	语音聊天时也可以
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	当 Discord 或游戏正在使用你的麦克风时也会打来。其他人会听到你的回答。
+Maj	Shift
+Parler ou raccrocher	通话或挂断
+Ouvrir ou replier la liste	展开或收起列表
+Fermer la carte affichée	关闭当前卡片
+Raccourcis clavier	键盘快捷键
+Retirer	移除
+Appuie sur une touche…	请按一个键…
+Choisir une touche	选择按键
+Une autre application utilise déjà cette touche. Choisis-en une autre.	另一个应用已在使用这个键。请换一个。
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	游戏中也有效，但游戏将不再收到这些键：请选择你不用的键。
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	这个键用于输入文字：请加上 Ctrl 或 Alt，或选择 F9 之类的键。
+Raccourcis	快捷键
+Accessoires et tenues	配饰和套装
+Couleur et style	颜色和风格

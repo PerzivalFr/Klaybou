@@ -391,12 +391,12 @@ namespace Klaybou
                 {
                     if (s.CanTalk && c.Answerable)
                     {
-                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c)));
+                        actions.Children.Add(Look.Button("\uE720", Hinted("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c)));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
                     else if (s.CanTalk)
                     {
-                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Clicked(c)));
+                        actions.Children.Add(Look.Button("\uE720", Hinted("Répondre"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Clicked(c)));
                         actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
@@ -429,6 +429,12 @@ namespace Klaybou
             return grid;
         }
 
+        static string Hinted(string action)
+        {
+            var key = Ui.KeyLabel(Settings.Keys["talk"]);
+            return Say.It(action) + (key == "" ? "" : "  ·  " + key);
+        }
+
         void AddCall(Panel texts, TextBlock title, Card c)
         {
             var top = new DockPanel();
@@ -447,7 +453,7 @@ namespace Klaybou
             if (c.Ended) return;
 
             var row = new DockPanel { Margin = new Thickness(0, 14, -8, 0) };
-            var hang = Look.Button("\uE778", Say.It("Raccrocher"), Look.Snow, Look.Red, Look.RedHover, () => HungUp());
+            var hang = Look.Button("\uE778", Hinted("Raccrocher"), Look.Snow, Look.Red, Look.RedHover, () => HungUp());
             hang.Margin = new Thickness(0);
             DockPanel.SetDock(hang, Dock.Right);
             row.Children.Add(hang);

@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	作業が終わったら電話する
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude が作業内容を声で報告し、何も言わなければ電話を切ります。1分以上の作業のあとだけで、Claude アプリを使っているときはかけません。
 Même pendant un vocal	ボイスチャット中でもかける
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord やゲームがマイクを使っているときも電話します。あなたの返事はほかの人にも聞こえます。
+Maj	Shift
+Parler ou raccrocher	話す・電話を切る
+Ouvrir ou replier la liste	リストを開く・たたむ
+Fermer la carte affichée	表示中のカードを閉じる
+Raccourcis clavier	キーボードショートカット
+Retirer	解除
+Appuie sur une touche…	キーを押してください…
+Choisir une touche	キーを選ぶ
+Une autre application utilise déjà cette touche. Choisis-en une autre.	このキーはほかのアプリが使っています。別のキーを選んでください。
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	ゲーム中も使えますが、ゲームには届かなくなります。普段使わないキーを選んでください。
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	これは文字入力のキーです。Ctrl や Alt を加えるか、F9 などのキーを選んでください。
+Raccourcis	ショートカット
+Accessoires et tenues	アクセサリーと衣装
+Couleur et style	色とスタイル

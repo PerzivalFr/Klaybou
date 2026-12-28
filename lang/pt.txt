@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	Ligar para mim ao terminar uma tarefa
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	O Claude resume em voz alta o que fez e desliga se você não disser nada. Depois de uma tarefa de pelo menos um minuto, e nunca se você estiver no app Claude.
 Même pendant un vocal	Mesmo durante um chat de voz
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Também liga quando o Discord ou um jogo usa seu microfone. Os outros vão ouvir sua resposta.
+Maj	Shift
+Parler ou raccrocher	Falar ou desligar
+Ouvrir ou replier la liste	Abrir ou recolher a lista
+Fermer la carte affichée	Fechar o cartão na tela
+Raccourcis clavier	Atalhos de teclado
+Retirer	Remover
+Appuie sur une touche…	Pressione uma tecla…
+Choisir une touche	Escolher uma tecla
+Une autre application utilise déjà cette touche. Choisis-en une autre.	Outro app já usa esta tecla. Escolha outra.
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	Também funcionam durante o jogo, e o jogo deixa de recebê-las: escolha teclas que você não usa.
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	Esta tecla serve para escrever: adicione Ctrl ou Alt, ou escolha uma tecla como F9.
+Raccourcis	Atalhos
+Accessoires et tenues	Acessórios e looks
+Couleur et style	Cor e estilo

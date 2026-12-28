@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	काम पूरा होने पर म�
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude बोलकर बताता है कि उसने क्या किया, और आप कुछ न कहें तो कॉल काट देता है। कम से कम एक मिनट के काम के बाद, और तब कभी नहीं जब आप Claude ऐप में हों।
 Même pendant un vocal	वॉइस चैट के दौरान भी
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord या कोई गेम आपका माइक्रोफ़ोन इस्तेमाल कर रहा हो तब भी कॉल करता है। बाकी लोग आपका जवाब सुनेंगे।
+Maj	Shift
+Parler ou raccrocher	बात करें या कॉल काटें
+Ouvrir ou replier la liste	सूची खोलें या समेटें
+Fermer la carte affichée	दिख रहा कार्ड बंद करें
+Raccourcis clavier	कीबोर्ड शॉर्टकट
+Retirer	हटाएँ
+Appuie sur une touche…	कोई कुंजी दबाएँ…
+Choisir une touche	कुंजी चुनें
+Une autre application utilise déjà cette touche. Choisis-en une autre.	कोई दूसरा ऐप यह कुंजी पहले से इस्तेमाल कर रहा है। दूसरी चुनें।
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	ये गेम के दौरान भी काम करती हैं, और गेम को नहीं मिलतीं: ऐसी कुंजियाँ चुनें जो आप इस्तेमाल नहीं करते।
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	यह कुंजी लिखने के लिए है: Ctrl या Alt जोड़ें, या F9 जैसी कुंजी चुनें।
+Raccourcis	शॉर्टकट
+Accessoires et tenues	एक्सेसरी और पोशाकें
+Couleur et style	रंग और स्टाइल

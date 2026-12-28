@@ -163,6 +163,7 @@ namespace Klaybou
         public static Choice Color, Hat, Face, Body, Back, Hand;
         public static bool Flat, White, OnTaskbar, Dances, Sigma, Toasts, Tokens, Updates, Rings, RingsOver, Guided;
         public static string Mic, Language, Money;
+        public static readonly SortedDictionary<string, string> Keys = new SortedDictionary<string, string>();
         public static double Size, FreeX, FreeY;
         public static Spot Spot;
         public static Launch Launch;
@@ -198,6 +199,7 @@ namespace Klaybou
             Dances = Sigma = Toasts = Tokens = Updates = true;
             Guided = Rings = RingsOver = false;
             Mic = Language = Money = "";
+            Keys["close"] = Keys["list"] = Keys["talk"] = "";
             Size = 1;
             FreeX = 0.97;
             FreeY = 0.94;
@@ -226,7 +228,9 @@ namespace Klaybou
             {
                 var launch = Launch;
                 var guided = Guided;
+                var keys = Keys.ToArray();
                 Reset();
+                foreach (var key in keys) Keys[key.Key] = key.Value;
                 Launch = launch;
                 Guided = guided;
             });
@@ -261,6 +265,7 @@ namespace Klaybou
             Tokens = flag("tokens", Tokens);
             Guided = flag("guided", true);
             Mic = read("mic");
+            foreach (var name in Keys.Keys.ToArray()) Keys[name] = read("key-" + name);
             Language = read("language");
             Money = new[] { "EUR", "USD", "none" }.Contains(read("money")) ? read("money") : "";
             Speak();
@@ -299,7 +304,7 @@ namespace Klaybou
                 "name=" + Name, "color=" + Color.Id, "hat=" + Hat.Id, "face=" + Face.Id, "body=" + Body.Id, "back=" + Back.Id, "hand=" + Hand.Id, "flat=" + flag(Flat), "white=" + flag(White), "size=" + number(Size),
                 "spot=" + Spot, "taskbar=" + flag(OnTaskbar), "x=" + number(FreeX), "y=" + number(FreeY), "launch=" + Launch,
                 "dances=" + flag(Dances), "sigma=" + flag(Sigma), "toasts=" + flag(Toasts), "tokens=" + flag(Tokens), "updates=" + flag(Updates), "rings=" + flag(Rings), "ringsover=" + flag(RingsOver), "guided=" + flag(Guided), "mic=" + Mic, "language=" + Language, "money=" + Money
-            };
+            }.Concat(Keys.Select(k => "key-" + k.Key + "=" + k.Value));
             try
             {
                 Directory.CreateDirectory(Setup.Data);

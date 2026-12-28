@@ -13,7 +13,8 @@ namespace Klaybou
     public class CustomizeWindow : Window
     {
         const double Wide = 880, Tall = 620;
-        static readonly string[] Pages = { "Personnage", "Accessoires", "Affichage", "Démarrage", "Comportement", "Guide" };
+        static readonly string[] Pages = { "Personnage", "Affichage", "Démarrage", "Comportement", "Raccourcis", "Guide" };
+        const string WardrobePart = "Accessoires";
         public static readonly string GuidePage = Pages[5];
 
         readonly Mascot model = new Mascot(220, "wave");
@@ -22,6 +23,9 @@ namespace Klaybou
         TextBlock caption;
         string page = Pages[0];
         bool renaming, mixing, fitted = true;
+        string awaited = "", advice = "";
+        bool dressing;
+        double scrolled;
         DateTime mixed;
 
         public CustomizeWindow()
@@ -51,14 +55,19 @@ namespace Klaybou
             {
                 Settings.Changed -= OnChanged;
                 beat.Running = false;
+                if (awaited != "") Ui.PauseKeys(false);
             };
+            Ui.OnShortcut(this, Assign);
             Ui.OnEscape(this, Close);
             Build();
         }
 
         public void Turn(string to)
         {
-            page = to;
+            if (awaited != "") Await("");
+            dressing = to == WardrobePart;
+            page = dressing ? Pages[0] : to;
+            scrolled = 0;
             Build();
         }
 
@@ -122,7 +131,7 @@ namespace Klaybou
         FrameworkElement BuildPage()
         {
             var tabs = new StackPanel { Orientation = Orientation.Horizontal };
-            foreach (var p in Pages)
+            foreach (var p in Pages.Where(x => x != Pages[4] || Ui.Shortcuts.Length > 0))
             {
                 var to = p;
                 tabs.Children.Add(Look.Chip(Say.It(p), p == page, () => Turn(to)));
@@ -135,11 +144,16 @@ namespace Klaybou
             top.Children.Add(tabs);
 
             var options = new StackPanel { Margin = new Thickness(26, 16, 26, 0) };
-            if (page == Pages[0]) AddCharacter(options);
-            else if (page == Pages[1]) AddWardrobe(options);
-            else if (page == Pages[2]) AddDisplay(options);
-            else if (page == Pages[3]) AddLaunch(options);
-            else if (page == Pages[4]) AddBehavior(options);
+            if (page == Pages[0])
+            {
+                options.Children.Add(BuildParts());
+                if (dressing) AddWardrobe(options);
+                else AddCharacter(options);
+            }
+            else if (page == Pages[1]) AddDisplay(options);
+            else if (page == Pages[2]) AddLaunch(options);
+            else if (page == Pages[3]) AddBehavior(options);
+            else if (page == Pages[4]) AddShortcuts(options);
             else Guide.Fill(options, Head);
 
             var bottom = new DockPanel { Margin = new Thickness(26, 12, 26, 22), LastChildFill = false };
@@ -154,12 +168,26 @@ namespace Klaybou
             all.RowDefinitions.Add(new RowDefinition());
             all.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = options };
+            Ui.KeepScroll(scroll, scrolled, at => scrolled = at);
             Grid.SetRow(scroll, 1);
             Grid.SetRow(bottom, 2);
             all.Children.Add(top);
             all.Children.Add(scroll);
             all.Children.Add(bottom);
             return all;
+        }
+
+        UIElement BuildParts()
+        {
+            var parts = new StackPanel { Orientation = Orientation.Horizontal };
+            foreach (var wardrobe in new[] { false, true })
+            {
+                var to = wardrobe ? WardrobePart : Pages[0];
+                var chip = Look.Chip(Say.It(wardrobe ? "Accessoires et tenues" : "Couleur et style"), dressing == wardrobe, () => Turn(to));
+                chip.Margin = new Thickness(wardrobe ? 4 : 0, 0, 0, 0);
+                parts.Children.Add(chip);
+            }
+            return new Border { Background = Look.Glass, CornerRadius = new CornerRadius(19), Padding = new Thickness(4), Margin = new Thickness(0, 0, 0, 4), HorizontalAlignment = HorizontalAlignment.Left, Child = parts };
         }
 
         void AddCharacter(Panel page)
@@ -329,6 +357,59 @@ namespace Klaybou
             Row(page, new[] { Tuple.Create("€", "EUR"), Tuple.Create("$", "USD"), Tuple.Create(Say.It("Masqué"), "none") }.Select(c => Tuple.Create(c.Item1, Prices.Currency == c.Item2, new Action(() => Settings.Money = c.Item2))));
             page.Children.Add(Note("Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies."));
             if (Ui.Calls) AddMics(page);
+        }
+
+        void AddShortcuts(Panel page)
+        {
+            Head(page, "Raccourcis clavier", null);
+            foreach (var shortcut in Ui.Shortcuts)
+            {
+                var name = shortcut.Key;
+                var set = Settings.Keys[name];
+                var row = new DockPanel { LastChildFill = false, Margin = new Thickness(0, 0, 0, 2) };
+                var title = Look.Label(Say.It(shortcut.Value), 13.5, Look.Text);
+                title.VerticalAlignment = VerticalAlignment.Center;
+                title.Margin = new Thickness(0, 0, 0, 6);
+                row.Children.Add(title);
+                if (set != "" && awaited != name) AddRight(row, Look.Chip(Say.It("Retirer"), false, () => Settings.Change(() => Settings.Keys[name] = "")));
+                AddRight(row, Look.Chip(awaited == name ? Say.It("Appuie sur une touche…") : set == "" ? Say.It("Choisir une touche") : Ui.KeyLabel(set), awaited == name, () => { Await(awaited == name ? "" : name); Build(); }));
+                page.Children.Add(row);
+                if (awaited == name && advice != "" || Ui.KeyTaken(name)) page.Children.Add(Note(awaited == name ? advice : "Une autre application utilise déjà cette touche. Choisis-en une autre."));
+            }
+            page.Children.Add(Note("Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas."));
+        }
+
+        static void AddRight(DockPanel row, FrameworkElement chip)
+        {
+            DockPanel.SetDock(chip, Dock.Right);
+            row.Children.Add(chip);
+        }
+
+        void Await(string name)
+        {
+            awaited = name;
+            advice = "";
+            Ui.PauseKeys(name != "");
+        }
+
+        bool Assign(string keys)
+        {
+            if (awaited == "") return false;
+            if (keys == "")
+            {
+                advice = "Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.";
+                Build();
+                return true;
+            }
+            var name = awaited;
+            Await("");
+            if (keys == "Escape") Build();
+            else Settings.Change(() =>
+            {
+                foreach (var other in Settings.Keys.Keys.Where(k => Settings.Keys[k] == keys).ToArray()) Settings.Keys[other] = "";
+                Settings.Keys[name] = keys;
+            });
+            return true;
         }
 
         static void AddMics(Panel page)

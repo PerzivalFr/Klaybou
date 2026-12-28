@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	Mich am Ende einer Aufgabe anrufen
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude fasst laut zusammen, was er gemacht hat, und legt auf, wenn du nichts sagst. Nach einer Aufgabe von mindestens einer Minute und nie, wenn du in der Claude-App bist.
 Même pendant un vocal	Auch während eines Voice-Chats
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Er ruft auch an, wenn Discord oder ein Spiel dein Mikrofon benutzt. Die anderen hören dann deine Antwort.
+Maj	Umschalt
+Parler ou raccrocher	Sprechen oder auflegen
+Ouvrir ou replier la liste	Liste öffnen oder einklappen
+Fermer la carte affichée	Angezeigte Karte schließen
+Raccourcis clavier	Tastenkürzel
+Retirer	Entfernen
+Appuie sur une touche…	Taste drücken…
+Choisir une touche	Taste wählen
+Une autre application utilise déjà cette touche. Choisis-en une autre.	Eine andere App nutzt diese Taste schon. Wähle eine andere.
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	Sie funktionieren auch im Spiel, und das Spiel bekommt sie nicht mehr: Nimm Tasten, die du nicht brauchst.
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	Mit dieser Taste schreibst du: Nimm Strg oder Alt dazu oder eine Taste wie F9.
+Raccourcis	Tastenkürzel
+Accessoires et tenues	Accessoires und Outfits
+Couleur et style	Farbe und Stil

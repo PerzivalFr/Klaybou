@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	Chiamarmi alla fine di un'attività
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude ti riassume a voce cosa ha fatto, poi riaggancia se non dici nulla. Dopo un'attività di almeno un minuto, e mai se sei nell'app Claude.
 Même pendant un vocal	Anche durante una chat vocale
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Ti chiama anche quando Discord o un gioco usa il microfono. Gli altri sentiranno la tua risposta.
+Maj	Maiusc
+Parler ou raccrocher	Parlare o riagganciare
+Ouvrir ou replier la liste	Aprire o chiudere l'elenco
+Fermer la carte affichée	Chiudere la scheda visibile
+Raccourcis clavier	Scorciatoie da tastiera
+Retirer	Rimuovi
+Appuie sur une touche…	Premi un tasto…
+Choisir une touche	Scegli un tasto
+Une autre application utilise déjà cette touche. Choisis-en une autre.	Un'altra app usa già questo tasto. Scegline un altro.
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	Funzionano anche durante il gioco, che però non li riceve più: scegli tasti che non usi.
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	Questo tasto serve per scrivere: aggiungi Ctrl o Alt, oppure scegli un tasto come F9.
+Raccourcis	Scorciatoie
+Accessoires et tenues	Accessori e completi
+Couleur et style	Colore e stile

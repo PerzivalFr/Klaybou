@@ -130,6 +130,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 - Appels vocaux, avec le micro de ton choix. Ils raccrochent quand tu dis « c'est bon » ou après 30 secondes de silence, mais pas si tu enchaînes avec une demande.
 - En option, Claude t'appelle à la fin d'une tâche et te résume à voix haute ce qu'il a fait. Pour ça, Klaybou lui envoie un court message dans la session, ce qui consomme quelques tokens.
 - Messages écrits, avec la réponse au même endroit.
+- Des touches de ton clavier, au choix, pour parler ou raccrocher, ouvrir la liste ou fermer une carte, même en plein jeu.
 - Images et code partagés par Claude, affichés en grand.
 
 **Suivre tes tokens**
@@ -156,7 +157,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 | Sessions, tokens, mascotte, positions, personnalisation | Oui | Oui |
 | Ouvrir une session dans Claude | Oui | Oui |
 | Voir les questions et les demandes d'autorisation de Claude | Oui | Oui |
-| Répondre d'un clic, appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
+| Répondre d'un clic, appels, choix du micro, raccourcis clavier, messages, images et code partagés | Oui | Pas encore |
 | Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
 
 La version macOS et Linux est récente. Elle démarre et passe ses tests automatiques sur de vraies machines macOS et Linux, mais personne ne l'a encore utilisée au quotidien : les retours sont les bienvenus.

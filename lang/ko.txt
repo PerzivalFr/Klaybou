@@ -382,3 +382,17 @@ M'appeler à la fin d'une tâche	작업이 끝나면 전화하기
 Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude가 한 일을 음성으로 요약하고, 아무 말이 없으면 전화를 끊습니다. 1분 이상 걸린 작업 뒤에만 걸고, Claude 앱을 쓰는 중이면 걸지 않습니다.
 Même pendant un vocal	음성 채팅 중에도
 Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord나 게임이 마이크를 쓰는 중에도 전화합니다. 다른 사람들에게 내 대답이 들립니다.
+Maj	Shift
+Parler ou raccrocher	말하기 또는 끊기
+Ouvrir ou replier la liste	목록 열기 또는 접기
+Fermer la carte affichée	표시된 카드 닫기
+Raccourcis clavier	키보드 단축키
+Retirer	해제
+Appuie sur une touche…	키를 누르세요…
+Choisir une touche	키 선택
+Une autre application utilise déjà cette touche. Choisis-en une autre.	다른 앱이 이미 이 키를 사용합니다. 다른 키를 고르세요.
+Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	게임 중에도 작동하지만 게임에는 전달되지 않습니다. 쓰지 않는 키를 고르세요.
+Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	글자를 입력하는 키입니다. Ctrl이나 Alt를 더하거나 F9 같은 키를 고르세요.
+Raccourcis	단축키
+Accessoires et tenues	액세서리와 의상
+Couleur et style	색상과 스타일

@@ -37,6 +37,27 @@ namespace Klaybou
 
         public const bool Calls = true;
 
+        public static readonly KeyValuePair<string, string>[] Shortcuts =
+        {
+            new KeyValuePair<string, string>("talk", "Parler ou raccrocher"), new KeyValuePair<string, string>("list", "Ouvrir ou replier la liste"), new KeyValuePair<string, string>("close", "Fermer la carte affichée")
+        };
+
+        public static string KeyLabel(string text) { return Klaybou.Shortcuts.Label(text); }
+
+        public static bool KeyTaken(string name) { return Klaybou.Shortcuts.IsTaken(name); }
+
+        public static void PauseKeys(bool on) { Klaybou.Shortcuts.Pause(on); }
+
+        // Donne la combinaison pressée, « Escape », ou rien si elle ne convient pas. La réponse dit si elle a servi.
+        public static void OnShortcut(Window window, Func<string, bool> use)
+        {
+            window.PreviewKeyDown += (s, e) =>
+            {
+                var key = e.Key == Key.System ? e.SystemKey : e.Key;
+                if (!Klaybou.Shortcuts.IsModifier(key)) e.Handled = use(key == Key.Escape ? "Escape" : Klaybou.Shortcuts.Write(Keyboard.Modifiers, key));
+            };
+        }
+
         public static List<KeyValuePair<string, string>> Mics { get { return Klaybou.Mics.All(); } }
 
         static readonly Lazy<ImageSource> icon = new Lazy<ImageSource>(() =>

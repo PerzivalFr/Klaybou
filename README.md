@@ -130,6 +130,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 - Voice calls, with the microphone you pick. They hang up when you say "that's all" or after 30 seconds of silence, but not if you go on with a request.
 - Optionally, Claude calls you when a task is done and tells you out loud what it did. To do so, Klaybou sends it a short message in the session, which uses a few tokens.
 - Written messages, with the reply in the same place.
+- Keys of your choice to talk or hang up, open the list or close a card, even while you play.
 - Pictures and code shared by Claude, shown large.
 
 **Keep an eye on your tokens**
@@ -156,7 +157,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 | Sessions, tokens, mascot, positions, customization | Yes | Yes |
 | Opening a session in Claude | Yes | Yes |
 | Seeing Claude's questions and permission requests | Yes | Yes |
-| Answering with a click, voice calls, microphone choice, messages, shared pictures and code | Yes | Not yet |
+| Answering with a click, voice calls, microphone choice, keyboard shortcuts, messages, shared pictures and code | Yes | Not yet |
 | Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
 
 The macOS and Linux version is new. It starts and passes its automated tests on real macOS and Linux machines, but nobody has used it day to day yet: reports are welcome.

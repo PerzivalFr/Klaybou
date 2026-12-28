@@ -56,6 +56,7 @@ namespace Klaybou
         int reading;
         const int MaxItems = 12;
         Session exchange;
+        Card shown;
         DateTime? messageSent;
         int ticks;
         readonly bool test;
@@ -88,6 +89,8 @@ namespace Klaybou
             Height = OverlayView.SmallHeight;
             Content = view;
 
+            if (!test) Shortcuts.Listen();
+            Shortcuts.Pressed += OnShortcut;
             view.Clicked += OnCardClicked;
             view.Dismissed += c => Dismiss(c.Session);
             view.Opened += Open;
@@ -112,6 +115,7 @@ namespace Klaybou
             Closed += (s, e) =>
             {
                 Settings.Changed -= Adopt;
+                Shortcuts.Pressed -= OnShortcut;
                 Glide(false);
                 if (companion != null) companion.Close();
                 if (customize != null) customize.Close();
@@ -358,6 +362,7 @@ namespace Klaybou
             if (call != null) call.ItemOpen = items.Count > 0 && call.Phase == CallPhase.Live;
 
             var card = WithAsk(WithItem(CurrentCard(sessions)), sessions);
+            shown = card;
             view.Update(sessions, card);
             if (companion != null) companion.Update(sessions, card, view.Music);
             SetPace();
@@ -508,6 +513,36 @@ namespace Klaybou
             call = new VoiceCall(s, home);
             call.Start();
             Render();
+        }
+
+        void OnShortcut(string name)
+        {
+            if (demo.IsRunning) return;
+            if (name == "list") view.Expanded = !view.Expanded;
+            else if (name == "close") CloseShown();
+            else if (call != null && call.Phase != CallPhase.Ended) call.HangUp();
+            else
+            {
+                var target = Partner();
+                if (target != null) Talk(target);
+            }
+            Render();
+        }
+
+        // La session de la carte affichée, sinon la dernière à qui on a parlé, sinon la plus récente.
+        Session Partner()
+        {
+            if (shown != null && shown.Session != null && shown.Session.CanTalk) return shown.Session;
+            var able = live.Where(s => s.CanTalk).ToList();
+            return able.FirstOrDefault(s => exchange != null && s.Id == exchange.Id) ?? able.OrderByDescending(s => s.Since).FirstOrDefault();
+        }
+
+        void CloseShown()
+        {
+            if (items.Count > 0) items.Clear();
+            else if (message != null) CloseMessage();
+            else if (shown != null && shown.Kind != CardKind.Call) Dismiss(shown.Session);
+            else view.Expanded = false;
         }
 
         bool Report(Session s)
