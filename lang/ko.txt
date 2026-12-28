@@ -325,6 +325,10 @@ Ninja	닌자
 Pilote du futur	미래의 조종사
 Rappeur	래퍼
 Père Noël	산타클로스
+Cheveux de Tarzan	타잔 머리
+Pagne léopard	표범 무늬 허리천
+Liane	덩굴
+Tarzan	타잔
 Coût estimé	예상 비용
 Masqué	숨기기
 Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude API 공개 가격으로 계산한 금액입니다. 구독 중이라면 실제로 내는 금액이 아닙니다.
