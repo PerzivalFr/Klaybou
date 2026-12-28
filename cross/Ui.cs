@@ -107,6 +107,8 @@ public static class Ui
         window.Icon = Icon;
     }
 
+    public static void Browse(string address) { Open(address); }
+
     public static void Open(string address)
     {
         var info = OperatingSystem.IsWindows() ? new ProcessStartInfo(address) { UseShellExecute = true } : new ProcessStartInfo(OperatingSystem.IsMacOS() ? "open" : "xdg-open") { UseShellExecute = false };

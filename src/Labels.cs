@@ -19,6 +19,16 @@ namespace Klaybou
             "Send", "Submit", "Envoyer", "Senden", "Absenden", "Übermitteln", "Enviar", "Invia", "Kirim", "भेजें", "जमा करें", "सबमिट करें", "送信", "보내기", "제출"
         };
 
+        public static readonly string[] AllowOnce =
+        {
+            "Allow once", "Autoriser une fois", "Einmal erlauben", "Permitir una vez", "Consenti una volta", "Permitir uma vez", "Izinkan sekali",
+            "एक बार अनुमति दें", "今回のみ許可", "一度だけ許可", "한 번 허용", "한 번만 허용"
+        };
+
+        public static readonly string[] Allow = { "Allow", "Autoriser", "Erlauben", "Permitir", "Consenti", "Izinkan", "अनुमति दें", "許可", "허용" };
+
+        public static readonly string[] Deny = { "Deny", "Refuser", "Ablehnen", "Denegar", "Nega", "Negar", "Tolak", "अस्वीकार करें", "拒否", "거부" };
+
         public static readonly string[] Skip = { "Skip", "Passer", "Überspringen", "Omitir", "Salta", "Pular", "Lewati", "छोड़ें", "スキップ", "건너뛰기" };
 
         public static readonly string[] Prompt = { "Prompt", "प्रॉम्प्ट", "プロンプト", "프롬프트" };

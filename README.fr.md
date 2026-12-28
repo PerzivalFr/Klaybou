@@ -37,6 +37,12 @@ Tu vois qui travaille, qui a fini et qui a besoin de toi, et tu réponds à la v
 
 Répondre, appeler et écrire ne marche que sous Windows pour l'instant : voir [ce qui marche, et où](#ce-qui-marche-et-où).
 
+### Autoriser ou refuser
+
+Claude demande ton accord pour lancer une commande ou modifier un fichier ? Tu lis exactement ce qu'il veut faire, et tu réponds d'un clic. Si une demande ne peut pas être montrée en entier ou reconnue à coup sûr dans l'app Claude, Klaybou n'y touche pas et te propose d'ouvrir la session.
+
+<p align="center"><img src="docs/fr/permit.webp" alt="Une demande d'autorisation, avec la commande en entier et les boutons Autoriser une fois et Refuser" width="80%"></p>
+
 ### Voir le résultat sans changer de fenêtre
 
 Demande une image du résultat ou le code, et ça s'ouvre sur place. Dis « l'image est bonne » pour la fermer et continuer à parler.
@@ -120,6 +126,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 **Répondre sans quitter ton jeu**
 
 - Les questions de Claude s'affichent en entier avec leurs propositions, à choix unique ou multiple, et s'enchaînent s'il y en a plusieurs. Tu peux en passer une, ou revenir sur une réponse avant l'envoi.
+- Les demandes d'autorisation montrent la commande ou la modification en entier : tu l'autorises une fois, ou tu la refuses. Klaybou ne décide jamais à ta place.
 - Appels vocaux, avec le micro de ton choix. Ils raccrochent quand tu dis « c'est bon » ou après 30 secondes de silence, mais pas si tu enchaînes avec une demande.
 - Messages écrits, avec la réponse au même endroit.
 - Images et code partagés par Claude, affichés en grand.
@@ -139,6 +146,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 - Mode 2D léger, danse avec la musique, mode Sigma.
 - Lancement avec l'ordinateur, avec Claude, ou seulement à la main.
 - Onze langues et un guide intégré.
+- Une annonce quand une nouvelle version est sortie, que tu peux couper.
 
 ## Ce qui marche, et où
 
@@ -146,7 +154,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 |---|---|---|
 | Sessions, tokens, mascotte, positions, personnalisation | Oui | Oui |
 | Ouvrir une session dans Claude | Oui | Oui |
-| Voir les questions de Claude et leurs propositions | Oui | Oui |
+| Voir les questions et les demandes d'autorisation de Claude | Oui | Oui |
 | Répondre d'un clic, appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
 | Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
 
@@ -199,7 +207,7 @@ Sous Windows :
 - Pendant un appel ou un envoi, la fenêtre Claude est déplacée hors de l'écran, puis remise à sa place.
 - L'interface suit la langue de ton ordinateur, ou celle que tu choisis : français, anglais, allemand, espagnol, italien, portugais, indonésien, hindi, japonais, coréen ou chinois. Les textes sont dans `lang` : les corrections de personnes dont c'est la langue sont les bienvenues. L'overlay cherche les boutons de l'app Claude dans toutes les langues qu'elle propose.
 - « C'est bon » et « raccroche » marchent en français, anglais, allemand, espagnol, italien, portugais, indonésien, hindi, japonais, coréen et chinois. Klaybou les lit dans la transcription de l'appel que Claude Code enregistre. Quand Claude travaille, elle peut arriver en retard ; le français et l'anglais passent aussi par la reconnaissance vocale de Windows, immédiate. Dans tous les cas, l'appel se coupe après 30 secondes de silence.
-- Le coût en euros ou en dollars utilise les prix publics de l'API et un taux de change fixes, ceux de décembre 2026, puisque Klaybou ne va jamais sur internet. Depuis le début, c'est une estimation.
+- Le coût en euros ou en dollars utilise les prix publics de l'API et un taux de change fixes, ceux de décembre 2026, pour que Klaybou n'ait pas à aller les chercher sur internet. Depuis le début, c'est une estimation.
 
 Testé sur Windows 11, avec un seul écran à 100 % et l'app Claude en français. Les écrans multiples, les autres tailles d'affichage et les autres langues sont prévus dans le code, mais pas encore essayés sur une vraie machine.
 
@@ -207,7 +215,9 @@ Testé sur Windows 11, avec un seul écran à 100 % et l'app Claude en français
 
 ## Vie privée
 
-L'overlay ne contient aucun code réseau. Il lit les fichiers de session que Claude Code garde dans `~/.claude`, y compris la transcription de tes appels vocaux, et demande à Windows si de la musique est en cours. Pendant un appel, la reconnaissance vocale de Windows écoute en local les phrases ci-dessus.
+Klaybou n'envoie tes sessions, tes messages et tes réglages à personne. Sa seule connexion : une fois par jour, il demande à GitHub si une nouvelle version est sortie, sans rien envoyer sur toi (GitHub voit ton adresse IP, comme n'importe quel site). Tu peux la couper dans **Comportement**.
+
+Il lit les fichiers de session que Claude Code garde dans `~/.claude`, y compris la transcription de tes appels vocaux, et demande à Windows si de la musique est en cours. Pendant un appel, la reconnaissance vocale de Windows écoute en local les phrases ci-dessus.
 
 Les réglages et un petit journal sont dans `%LOCALAPPDATA%\Klaybou` sous Windows, `~/Library/Application Support/Klaybou` sous macOS et `~/.config/klaybou` sous Linux. Le journal contient les heures et les étapes des appels, pas ce que tu dis ou écris. Le compte des tokens y est aussi gardé, avec le titre de tes sessions, pour ne les lire en entier qu'une seule fois.
 

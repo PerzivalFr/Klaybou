@@ -21,6 +21,7 @@ namespace Klaybou
         public string Detail = "";
         public string AskId = "";
         public List<Question> Questions = new List<Question>();
+        public Request Request;
 
         public bool Silent;
 
@@ -122,6 +123,8 @@ namespace Klaybou
             {
                 session.State = State.Waiting;
                 session.Detail = transcript.PendingTool() ?? Say.It("Il attend ta réponse.");
+                session.Request = transcript.PendingRequest();
+                if (session.Request != null) session.AskId = session.Request.Id;
             }
             else session.State = State.Working;
             return session;
@@ -158,6 +161,7 @@ namespace Klaybou
         string tool;
         string text = "";
         List<Question> questions = new List<Question>();
+        List<Request> requests = new List<Request>();
 
         public string AskId { get; private set; }
 
@@ -169,6 +173,15 @@ namespace Klaybou
         public List<Question> Questions() { Refresh(); return questions; }
         public string PendingTool() { Refresh(); return tool; }
         public string LastText() { Refresh(); return text; }
+
+        // L'app demande dans l'ordre où Claude a lancé ses outils ; on les a lus à l'envers.
+        public Request PendingRequest()
+        {
+            Refresh();
+            var first = requests.LastOrDefault();
+            if (first != null) first.Ambiguous = requests.Any(r => r != first && r.Proofs.SequenceEqual(first.Proofs));
+            return first;
+        }
 
         void Refresh()
         {
@@ -187,6 +200,7 @@ namespace Klaybou
         {
             question = null;
             questions = new List<Question>();
+            requests = new List<Request>();
             AskId = "";
             tool = null;
             text = "";
@@ -243,8 +257,10 @@ namespace Klaybou
                 AskId = Json.Text(block, "id");
                 question = questions.Count > 0 ? Clean(questions[0].Text) : Say.It("Il a une question pour toi.");
             }
-            else if (tool == null)
+            else
             {
+                requests.Add(Request.Read(Json.Text(block, "id"), name, input));
+                if (tool != null) return;
                 var what = new[] { "description", "command", "file_path", "url" }.Select(k => Json.Text(input, k)).FirstOrDefault(v => v != "");
                 tool = Say.It("Autorisation demandée : ") + name + (what != null ? " (" + Clean(what) + ")" : "");
             }

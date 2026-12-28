@@ -359,3 +359,16 @@ Désinstaller	Desinstalar
 Annuler	Cancelar
 Passer	Omitir
 La question n'a pas été passée. Réessaie ou ouvre la session.	La pregunta no se ha omitido. Inténtalo de nuevo o abre la sesión.
+Claude veut lancer cette commande	Claude quiere ejecutar este comando
+Claude veut modifier ce fichier	Claude quiere modificar este archivo
+Claude veut lire ce fichier	Claude quiere leer este archivo
+Claude veut utiliser {0}	Claude quiere usar {0}
+Autoriser une fois	Permitir una vez
+Refuser	Denegar
+Ouvre la session pour répondre à cette demande.	Abre la sesión para responder a esta solicitud.
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	La app de Claude no muestra esta solicitud. Abre la sesión para responder.
+Annoncer les mises à jour	Avisar de las actualizaciones
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	Una vez al día, pregunta a GitHub si ha salido una nueva versión.
+Télécharger la version {0}	Descargar la versión {0}
+Klaybou {0} est sorti	Ya está aquí Klaybou {0}
+Télécharger	Descargar

@@ -204,6 +204,65 @@ namespace Klaybou
             return gone;
         }
 
+        public string Decide(Permit permit, bool allow)
+        {
+            log((allow ? "allow" : "deny") + " asked for " + permit.Session.Id.Substring(0, 8));
+            discreet = true;
+            CloseImageViewer();
+            if (Microphone.UsedByClaude() && !Shows(permit.Session.Name)) return Say.It("Raccroche d'abord : tu es en appel avec une autre session.");
+            if (!Navigate(permit.Session)) return Say.It("L'app Claude n'a pas affiché cette session.");
+            AutomationElement button = null;
+            if (!Wait(5000, () => (button = Choice(permit.Request, allow)) != null))
+            {
+                log("no matching permission card");
+                return Say.It("L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.");
+            }
+            for (var attempt = 1; attempt <= 3; attempt++)
+            {
+                var pressed = string.Join(".", button.GetRuntimeId());
+                Click(button);
+                if (Wait(1800, () => Choice(permit.Request, allow) == null))
+                {
+                    log("permission answered, try " + attempt);
+                    return null;
+                }
+                button = Choice(permit.Request, allow);
+                // Un autre bouton veut dire une autre demande, que personne n'a encore lue.
+                if (button == null || string.Join(".", button.GetRuntimeId()) != pressed) return null;
+            }
+            return Say.It("Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
+        }
+
+        AutomationElement Choice(Request request, bool allow)
+        {
+            foreach (var deny in PageButtons().Where(b => Named(b, Labels.Deny)))
+            {
+                var card = deny;
+                for (var up = 0; up < 20 && card != null && !card.Current.ClassName.Contains("epitaxy-approval-card"); up++) card = TreeWalker.RawViewWalker.GetParent(card);
+                if (card == null || !card.Current.ClassName.Contains("epitaxy-approval-card")) continue;
+                var parts = card.FindAll(TreeScope.Descendants, Condition.TrueCondition).Cast<AutomationElement>().ToList();
+                var text = Plain(string.Concat(parts.Where(p => p.Current.ControlType == ControlType.Text).Select(p => p.Current.Name)));
+                if (!request.Proofs.All(p => Mentions(text, p))) continue;
+                if (!allow) return deny;
+                var buttons = parts.Where(p => p.Current.ControlType == ControlType.Button && p.Current.IsEnabled).ToList();
+                var once = buttons.Where(b => Named(b, Labels.AllowOnce)).Concat(buttons.Where(b => Labels.Allow.Contains(b.Current.Name))).FirstOrDefault();
+                if (once != null) return once;
+            }
+            return null;
+        }
+
+        // Le raccourci clavier peut suivre le nom : « Refuser Échap ».
+        static bool Named(AutomationElement button, string[] names)
+        {
+            var name = button.Current.Name;
+            return names.Any(n => name == n || name.StartsWith(n + " ", StringComparison.Ordinal));
+        }
+
+        static bool Mentions(string text, string proof)
+        {
+            return text.Contains(Plain(proof)) || proof.Contains("\n") && proof.Split('\n').Select(Plain).Where(l => l != "").All(text.Contains);
+        }
+
         static bool IsOn(AutomationElement row)
         {
             object pattern;

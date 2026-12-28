@@ -359,3 +359,16 @@ Désinstaller	アンインストール
 Annuler	キャンセル
 Passer	スキップ
 La question n'a pas été passée. Réessaie ou ouvre la session.	質問をスキップできませんでした。もう一度試すか、セッションを開いてください。
+Claude veut lancer cette commande	Claude がこのコマンドを実行しようとしています
+Claude veut modifier ce fichier	Claude がこのファイルを変更しようとしています
+Claude veut lire ce fichier	Claude がこのファイルを読もうとしています
+Claude veut utiliser {0}	Claude が {0} を使おうとしています
+Autoriser une fois	今回のみ許可
+Refuser	拒否
+Ouvre la session pour répondre à cette demande.	この確認に答えるには、セッションを開いてください。
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude アプリにこの確認が表示されていません。セッションを開いて答えてください。
+Annoncer les mises à jour	アップデートを知らせる
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	1日に1回、新しいバージョンが出ているか GitHub に確認します。
+Télécharger la version {0}	バージョン {0} をダウンロード
+Klaybou {0} est sorti	Klaybou {0} が公開されました
+Télécharger	ダウンロード

@@ -359,3 +359,16 @@ Désinstaller	Copot
 Annuler	Batal
 Passer	Lewati
 La question n'a pas été passée. Réessaie ou ouvre la session.	Pertanyaan belum dilewati. Coba lagi atau buka sesinya.
+Claude veut lancer cette commande	Claude ingin menjalankan perintah ini
+Claude veut modifier ce fichier	Claude ingin mengubah file ini
+Claude veut lire ce fichier	Claude ingin membaca file ini
+Claude veut utiliser {0}	Claude ingin memakai {0}
+Autoriser une fois	Izinkan sekali
+Refuser	Tolak
+Ouvre la session pour répondre à cette demande.	Buka sesi untuk menjawab permintaan ini.
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Aplikasi Claude tidak menampilkan permintaan ini. Buka sesi untuk menjawab.
+Annoncer les mises à jour	Umumkan pembaruan
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	Sekali sehari, ia bertanya ke GitHub apakah ada versi baru.
+Télécharger la version {0}	Unduh versi {0}
+Klaybou {0} est sorti	Klaybou {0} sudah rilis
+Télécharger	Unduh

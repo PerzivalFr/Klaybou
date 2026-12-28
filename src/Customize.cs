@@ -101,9 +101,22 @@ namespace Klaybou
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             stack.Children.Add(model);
             stack.Children.Add(caption);
+            stack.Children.Add(BuildVersion());
             var side = new Border { Background = Look.Raised, CornerRadius = new CornerRadius(21, 0, 0, 21), Child = stack };
             Ui.MoveBy(this, side);
             return side;
+        }
+
+        static UIElement BuildVersion()
+        {
+            var newer = Updates.Newer;
+            var label = Look.Label(newer == "" ? "Version " + Updates.Current : string.Format(Say.It("Télécharger la version {0}"), newer), 12, newer == "" ? Look.Muted : Look.Clay);
+            label.HorizontalAlignment = HorizontalAlignment.Center;
+            label.Margin = new Thickness(0, 4, 0, 0);
+            if (newer == "") return label;
+            label.Cursor = Cursors.Hand;
+            Ui.OnPress(label, Updates.Open);
+            return label;
         }
 
         FrameworkElement BuildPage()
@@ -309,6 +322,7 @@ namespace Klaybou
             Switch(page, "Mode Sigma", "De temps en temps, pendant qu'il travaille.", Settings.Sigma, () => Settings.Sigma = !Settings.Sigma);
             Switch(page, "Annoncer les tâches finies", "Une carte s'ouvre quelques secondes à la fin de chaque tâche.", Settings.Toasts, () => Settings.Toasts = !Settings.Toasts);
             Switch(page, "Afficher les tokens", "La consommation du jour, par session et au total, dans la liste.", Settings.Tokens, () => Settings.Tokens = !Settings.Tokens);
+            Switch(page, "Annoncer les mises à jour", "Une fois par jour, il demande à GitHub si une nouvelle version est sortie.", Settings.Updates, () => Settings.Updates = !Settings.Updates);
             Head(page, "Coût estimé", null);
             Row(page, new[] { Tuple.Create("€", "EUR"), Tuple.Create("$", "USD"), Tuple.Create(Say.It("Masqué"), "none") }.Select(c => Tuple.Create(c.Item1, Prices.Currency == c.Item2, new Action(() => Settings.Money = c.Item2))));
             page.Children.Add(Note("Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies."));

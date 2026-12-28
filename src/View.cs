@@ -25,8 +25,10 @@ namespace Klaybou
         public Shared Item;
         public int Position, Total;
         public Ask Ask;
+        public Permit Permit;
 
-        public string AskKey { get { return Ask == null ? "" : Ask.Key; } }
+        public string AskKey { get { return Ask != null ? Ask.Key : Permit != null ? Permit.Key : ""; } }
+        public bool Answerable { get { return Ask != null || Permit != null; } }
 
         public string ItemKey { get { return Item == null ? "" : Item.Id + Position + "/" + Total; } }
         public string Key { get { return Kind + "|" + Session.Id + "|" + (Kind == CardKind.Call ? Ended.ToString() : Kind == CardKind.Write || Kind == CardKind.Share ? "" : Session.Detail); } }
@@ -36,6 +38,7 @@ namespace Klaybou
     {
         public const double FullWidth = 1040, SmallWidth = 640, FullHeight = 920, SmallHeight = 72;
         const double HeaderHeight = 40;
+        static readonly FontFamily Code = new FontFamily("Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace");
         const int RecentIdle = 3;
         const double CornerGap = 24, FloatGap = 18;
 
@@ -53,6 +56,7 @@ namespace Klaybou
         public event Action<Ask> Confirmed = delegate { };
         public event Action<Ask> Skipped = delegate { };
         public event Action<Ask> Reconsidered = delegate { };
+        public event Action<Permit, bool> Decided = delegate { };
         public event Action<int> ItemTurned = delegate { };
         public event Action Customizing = delegate { };
         public event Action Counting = delegate { };
@@ -215,10 +219,10 @@ namespace Klaybou
 
             var nextHeader = Count(State.Waiting) + "/" + Count(State.Working) + "/" + Count(State.Done) + "/" + (next == null) + Expanded;
             var nextCard = next == null ? "" : next.Key;
-            var nextList = Expanded ? "." + string.Join("/", current.Select(s => s.Id + s.State + s.Name + s.Detail + Age(s) + Spent(s))) + Total() : "";
+            var nextList = Expanded ? "." + string.Join("/", current.Select(s => s.Id + s.State + s.Name + s.Detail + Age(s) + Spent(s))) + Total() + Updates.Newer : "";
             var nextItem = next == null ? "" : next.ItemKey;
             var nextAsk = next == null ? "" : next.AskKey;
-            var structure = nextCard + "#" + Expanded + nextItem + (next == null || next.Ask == null ? "" : next.Ask.Id + next.Ask.Answers.Count);
+            var structure = nextCard + "#" + Expanded + nextItem + (next == null ? "" : next.Ask != null ? next.Ask.Id + next.Ask.Answers.Count : next.Permit != null ? next.Permit.Request.Id : "");
 
             if (nextHeader != headerKey)
             {
@@ -324,6 +328,7 @@ namespace Klaybou
                 stack.Children.Add(block);
                 if (next.Item != null) stack.Children.Add(BuildItem(next));
                 if (next.Ask != null) stack.Children.Add(BuildAsk(next.Ask));
+                else if (next.Permit != null) stack.Children.Add(BuildPermit(next.Permit));
             }
             else
             {
@@ -331,7 +336,7 @@ namespace Klaybou
                 wave = null;
                 status = length = null;
             }
-            if (Expanded && (next == null || next.Item == null && next.Ask == null)) stack.Children.Add(BuildList());
+            if (Expanded && (next == null || next.Item == null && !next.Answerable)) stack.Children.Add(BuildList());
             body.Child = stack;
         }
 
@@ -359,7 +364,7 @@ namespace Klaybou
                 line.FontWeight = FontWeights.SemiBold;
                 line.Margin = new Thickness(0, 1, 0, 0);
                 texts.Children.Add(line);
-                if (s.Detail != "" && c.Kind != CardKind.Share && c.Ask == null) {
+                if (s.Detail != "" && c.Kind != CardKind.Share && !c.Answerable) {
                     var detail = Paragraph(s.Detail);
                     if (c.Reply) detail.MaxHeight = 180;
                     texts.Children.Add(detail);
@@ -368,7 +373,7 @@ namespace Klaybou
                 var actions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
                 if (c.Kind == CardKind.Waiting)
                 {
-                    if (s.CanTalk && c.Ask != null)
+                    if (s.CanTalk && c.Answerable)
                     {
                         actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c)));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
@@ -399,7 +404,7 @@ namespace Klaybou
                 close.VerticalAlignment = VerticalAlignment.Top;
                 Grid.SetColumn(close, 2);
                 grid.Children.Add(close);
-                if ((c.Kind == CardKind.Waiting || c.Kind == CardKind.Done) && c.Ask == null)
+                if ((c.Kind == CardKind.Waiting || c.Kind == CardKind.Done) && !c.Answerable)
                 {
                     grid.Cursor = Cursors.Hand;
                     Ui.OnPress(grid, () => Clicked(c));
@@ -513,7 +518,7 @@ namespace Klaybou
                         MaxHeight = 480,
                         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                         HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-                        Content = new TextBlock { Text = item.Code, FontFamily = new FontFamily("Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace"), FontSize = 13, LineHeight = 19, Foreground = Look.Text, Margin = new Thickness(16, 12, 16, 14) }
+                        Content = new TextBlock { Text = item.Code, FontFamily = Code, FontSize = 13, LineHeight = 19, Foreground = Look.Text, Margin = new Thickness(16, 12, 16, 14) }
                     }
                 });
             return new Border { BorderBrush = Look.Line, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 12, 0, 22), Child = stack };
@@ -552,6 +557,46 @@ namespace Klaybou
             if (bottom.Children.Count > 0) stack.Children.Add(bottom);
             var scroll = new ScrollViewer { MaxHeight = 520, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = stack, Padding = new Thickness(0, 0, 4, 0) };
             return new Border { BorderBrush = Look.Line, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(22, 14, 16, 20), Child = scroll };
+        }
+
+        UIElement BuildPermit(Permit permit)
+        {
+            var request = permit.Request;
+            var stack = new StackPanel();
+            stack.Children.Add(new TextBlock { Text = request.Title, FontSize = 15, LineHeight = 21, FontWeight = FontWeights.SemiBold, Foreground = Look.Text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 0, 0, 0) });
+            if (request.About != "") stack.Children.Add(new TextBlock { Text = request.About, FontSize = 13, LineHeight = 18, Foreground = Look.Muted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 2, 0, 0) });
+            if (request.Body != "")
+                stack.Children.Add(new Border
+                {
+                    Background = Look.Well,
+                    CornerRadius = new CornerRadius(12),
+                    Margin = new Thickness(0, 10, 0, 0),
+                    Child = new ScrollViewer
+                    {
+                        MaxHeight = 300,
+                        VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                        Content = new TextBlock { Text = request.Shown, FontFamily = Code, FontSize = 12.5, LineHeight = 18, Foreground = Look.Text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(14, 10, 14, 11) }
+                    }
+                });
+
+            var bottom = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
+            if (permit.Session.CanTalk && request.Complete && !permit.Busy)
+            {
+                bottom.Children.Add(Look.Button(null, Say.It("Autoriser une fois"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Decided(permit, true)));
+                bottom.Children.Add(Look.Button(null, Say.It("Refuser"), Look.Text, Look.Glass, Look.GlassHover, () => Decided(permit, false)));
+            }
+            var said = permit.Status != "" || permit.Busy ? permit.Status : request.Complete ? "" : Say.It("Ouvre la session pour répondre à cette demande.");
+            if (said != "")
+            {
+                var state = Look.Label(said, 13, Look.Soft);
+                state.TextWrapping = TextWrapping.Wrap;
+                state.MaxWidth = 380;
+                state.VerticalAlignment = VerticalAlignment.Center;
+                state.Margin = new Thickness(4, 0, 0, 0);
+                bottom.Children.Add(state);
+            }
+            if (bottom.Children.Count > 0) stack.Children.Add(bottom);
+            return new Border { BorderBrush = Look.Line, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(20, 14, 20, 20), Child = stack };
         }
 
         UIElement BuildOption(Ask ask, int rank)
@@ -606,6 +651,18 @@ namespace Klaybou
                 spent.Margin = new Thickness(24, 12, 24, 0);
                 if (Tokens.Today.Cached > 0) Ui.Tip(spent, string.Format(Say.It("Sans compter {0} relus depuis le cache."), Usage.Short(Tokens.Today.Cached)));
                 stack.Children.Add(spent);
+            }
+            if (Updates.Newer != "")
+            {
+                var news = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(24, 12, 24, 0) };
+                var text = Look.Label(string.Format(Say.It("Klaybou {0} est sorti"), Updates.Newer), 13, Look.Text);
+                text.VerticalAlignment = VerticalAlignment.Center;
+                text.Margin = new Thickness(0, 0, 12, 0);
+                news.Children.Add(text);
+                var get = Look.Chip(Say.It("Télécharger"), false, Updates.Open);
+                get.Margin = new Thickness(0);
+                news.Children.Add(get);
+                stack.Children.Add(news);
             }
             return new Border { BorderBrush = Look.Line, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 10, 0, 18), Child = stack };
         }

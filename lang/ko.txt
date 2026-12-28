@@ -359,3 +359,16 @@ Désinstaller	제거
 Annuler	취소
 Passer	건너뛰기
 La question n'a pas été passée. Réessaie ou ouvre la session.	질문을 건너뛰지 못했습니다. 다시 시도하거나 세션을 여세요.
+Claude veut lancer cette commande	Claude가 이 명령을 실행하려고 합니다
+Claude veut modifier ce fichier	Claude가 이 파일을 수정하려고 합니다
+Claude veut lire ce fichier	Claude가 이 파일을 읽으려고 합니다
+Claude veut utiliser {0}	Claude가 {0}을(를) 사용하려고 합니다
+Autoriser une fois	한 번 허용
+Refuser	거부
+Ouvre la session pour répondre à cette demande.	이 요청에 답하려면 세션을 여세요.
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude 앱에 이 요청이 표시되지 않습니다. 세션을 열어 답하세요.
+Annoncer les mises à jour	업데이트 알림
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	하루에 한 번 GitHub에 새 버전이 나왔는지 확인합니다.
+Télécharger la version {0}	버전 {0} 다운로드
+Klaybou {0} est sorti	Klaybou {0} 출시
+Télécharger	다운로드

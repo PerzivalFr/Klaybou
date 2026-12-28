@@ -359,3 +359,16 @@ Désinstaller	Desinstalar
 Annuler	Cancelar
 Passer	Pular
 La question n'a pas été passée. Réessaie ou ouvre la session.	A pergunta não foi pulada. Tente de novo ou abra a sessão.
+Claude veut lancer cette commande	O Claude quer executar este comando
+Claude veut modifier ce fichier	O Claude quer alterar este arquivo
+Claude veut lire ce fichier	O Claude quer ler este arquivo
+Claude veut utiliser {0}	O Claude quer usar {0}
+Autoriser une fois	Permitir uma vez
+Refuser	Negar
+Ouvre la session pour répondre à cette demande.	Abra a sessão para responder a este pedido.
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	O app Claude não está mostrando este pedido. Abra a sessão para responder.
+Annoncer les mises à jour	Avisar sobre atualizações
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	Uma vez por dia, ele pergunta ao GitHub se saiu uma nova versão.
+Télécharger la version {0}	Baixar a versão {0}
+Klaybou {0} est sorti	Saiu o Klaybou {0}
+Télécharger	Baixar

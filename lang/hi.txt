@@ -359,3 +359,16 @@ Désinstaller	अनइंस्टॉल करें
 Annuler	रद्द करें
 Passer	छोड़ें
 La question n'a pas été passée. Réessaie ou ouvre la session.	सवाल छोड़ा नहीं गया। फिर कोशिश करें या सेशन खोलें।
+Claude veut lancer cette commande	Claude यह कमांड चलाना चाहता है
+Claude veut modifier ce fichier	Claude यह फ़ाइल बदलना चाहता है
+Claude veut lire ce fichier	Claude यह फ़ाइल पढ़ना चाहता है
+Claude veut utiliser {0}	Claude {0} इस्तेमाल करना चाहता है
+Autoriser une fois	एक बार अनुमति दें
+Refuser	अस्वीकार करें
+Ouvre la session pour répondre à cette demande.	इस अनुरोध का जवाब देने के लिए सेशन खोलें।
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude ऐप यह अनुरोध नहीं दिखा रहा। जवाब देने के लिए सेशन खोलें।
+Annoncer les mises à jour	अपडेट की सूचना दें
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	दिन में एक बार, यह GitHub से पूछता है कि नया वर्शन आया है या नहीं।
+Télécharger la version {0}	वर्शन {0} डाउनलोड करें
+Klaybou {0} est sorti	Klaybou {0} आ गया है
+Télécharger	डाउनलोड करें

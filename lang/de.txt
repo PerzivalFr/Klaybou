@@ -359,3 +359,16 @@ Désinstaller	Deinstallieren
 Annuler	Abbrechen
 Passer	Überspringen
 La question n'a pas été passée. Réessaie ou ouvre la session.	Die Frage wurde nicht übersprungen. Versuch es noch einmal oder öffne die Sitzung.
+Claude veut lancer cette commande	Claude möchte diesen Befehl ausführen
+Claude veut modifier ce fichier	Claude möchte diese Datei ändern
+Claude veut lire ce fichier	Claude möchte diese Datei lesen
+Claude veut utiliser {0}	Claude möchte {0} verwenden
+Autoriser une fois	Einmal erlauben
+Refuser	Ablehnen
+Ouvre la session pour répondre à cette demande.	Öffne die Sitzung, um diese Anfrage zu beantworten.
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Die Claude-App zeigt diese Anfrage nicht. Öffne die Sitzung, um zu antworten.
+Annoncer les mises à jour	Updates ankündigen
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	Einmal am Tag fragt er bei GitHub nach, ob es eine neue Version gibt.
+Télécharger la version {0}	Version {0} herunterladen
+Klaybou {0} est sorti	Klaybou {0} ist da
+Télécharger	Herunterladen

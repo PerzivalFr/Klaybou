@@ -359,3 +359,16 @@ Désinstaller	卸载
 Annuler	取消
 Passer	跳过
 La question n'a pas été passée. Réessaie ou ouvre la session.	问题未能跳过。请重试或打开会话。
+Claude veut lancer cette commande	Claude 想运行这条命令
+Claude veut modifier ce fichier	Claude 想修改这个文件
+Claude veut lire ce fichier	Claude 想读取这个文件
+Claude veut utiliser {0}	Claude 想使用 {0}
+Autoriser une fois	允许一次
+Refuser	拒绝
+Ouvre la session pour répondre à cette demande.	请打开会话来回应此请求。
+L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude 应用没有显示此请求。请打开会话来回应。
+Annoncer les mises à jour	提示更新
+Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	每天向 GitHub 查询一次是否有新版本。
+Télécharger la version {0}	下载版本 {0}
+Klaybou {0} est sorti	Klaybou {0} 已发布
+Télécharger	下载

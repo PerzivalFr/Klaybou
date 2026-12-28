@@ -53,6 +53,7 @@ public class OverlayWindow : Pane
         view.Clicked += c => Open(c.Session);
         view.Opened += Open;
         view.Picked += (ask, _) => Open(ask.Session);
+        view.Decided += (permit, _) => Open(permit.Session);
         view.Skipped += ask => Open(ask.Session);
         view.Chosen += Open;
         view.Dismissed += c => Dismiss(c.Session);
@@ -256,9 +257,12 @@ public class OverlayWindow : Pane
                 var music = Music.IsPlaying();
                 var open = Settings.Launch != Launch.Claude || ClaudeIsOpen();
                 Dispatcher.UIThread.Post(() => { live = sessions; view.Music = music; claudeOpen = open; Draw(); });
-                if (!Settings.Tokens || DateTime.UtcNow - counted < TimeSpan.FromSeconds(15)) return;
-                tokens.Poll();
-                counted = DateTime.UtcNow;
+                if (Settings.Tokens && DateTime.UtcNow - counted > TimeSpan.FromSeconds(15))
+                {
+                    tokens.Poll();
+                    counted = DateTime.UtcNow;
+                }
+                if (!App.Options.Contains("--home")) Updates.Look();
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
             finally { Interlocked.Exchange(ref reading, 0); }

@@ -37,6 +37,12 @@ See who is working, who is done and who needs you, then answer by voice or text.
 
 Answering, calls and messages work on Windows only for now: see [what works where](#what-works-where).
 
+### Allow or deny
+
+Does Claude need your permission to run a command or change a file? You read exactly what it wants to do, and answer in one click. When a request can't be shown in full or matched for certain in the Claude app, Klaybou leaves it alone and offers to open the session.
+
+<p align="center"><img src="docs/permit.webp" alt="A permission request, with the whole command and the Allow once and Deny buttons" width="80%"></p>
+
 ### See the result without switching windows
 
 Ask for a picture of the result or for the code, and it opens right there. Say "looks good" to close it and keep talking.
@@ -120,6 +126,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 **Answer without leaving your game**
 
 - Claude's questions show in full with their choices, single or multiple, one after the other when there are several. You can skip one, or go back on an answer before it is sent.
+- Permission requests show the whole command or change: you allow it once, or deny it. Klaybou never decides for you.
 - Voice calls, with the microphone you pick. They hang up when you say "that's all" or after 30 seconds of silence, but not if you go on with a request.
 - Written messages, with the reply in the same place.
 - Pictures and code shared by Claude, shown large.
@@ -139,6 +146,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 - Light 2D mode, dancing to music, Sigma mode.
 - Starts with the computer, with Claude, or only by hand.
 - Eleven languages and a built-in guide.
+- A notice when a new version is out, which you can turn off.
 
 ## What works where
 
@@ -146,7 +154,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 |---|---|---|
 | Sessions, tokens, mascot, positions, customization | Yes | Yes |
 | Opening a session in Claude | Yes | Yes |
-| Seeing Claude's questions and their choices | Yes | Yes |
+| Seeing Claude's questions and permission requests | Yes | Yes |
 | Answering with a click, voice calls, microphone choice, messages, shared pictures and code | Yes | Not yet |
 | Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
 
@@ -200,7 +208,7 @@ On Windows:
 - The interface follows your computer's language, or the one you pick: English, French, German, Spanish, Italian, Portuguese, Indonesian, Hindi, Japanese, Korean and Chinese. The texts are in `lang`: corrections from native speakers are welcome.
 - The overlay looks for the Claude app's buttons in all the languages the app offers.
 - "That's all" and "looks good" work in English, French, German, Spanish, Italian, Portuguese, Indonesian, Hindi, Japanese, Korean and Chinese. Klaybou reads them from the call transcript that Claude Code saves. While Claude is busy, that transcript can lag; English and French also use Windows speech recognition, which is instant. In any case, a call ends after 30 seconds of silence.
-- The cost in euros or dollars uses fixed public API prices and a fixed exchange rate, both from December 2026, because Klaybou never goes online. The all-time figure is an estimate.
+- The cost in euros or dollars uses fixed public API prices and a fixed exchange rate, both from December 2026, so that Klaybou never has to look them up online. The all-time figure is an estimate.
 
 Tested on Windows 11, on one screen at 100% scaling, with the Claude app in French. Several screens, other scaling levels and other languages are handled in the code but have not been tried on a real machine yet.
 
@@ -208,7 +216,9 @@ Tested on Windows 11, on one screen at 100% scaling, with the Claude app in Fren
 
 ## Privacy
 
-The overlay has no network code of its own. It reads the session files Claude Code keeps in `~/.claude`, including the transcript of your voice calls, and asks Windows whether music is playing. During calls, Windows speech recognition listens locally for the phrases above.
+Klaybou sends your sessions, messages and settings to nobody. It makes a single kind of connection: once a day, it asks GitHub whether a new version is out, without sending anything about you (GitHub sees your IP address, as any website does). You can turn it off in **Behavior**.
+
+It reads the session files Claude Code keeps in `~/.claude`, including the transcript of your voice calls, and asks Windows whether music is playing. During calls, Windows speech recognition listens locally for the phrases above.
 
 Settings and a short log are stored in `%LOCALAPPDATA%\Klaybou` on Windows, `~/Library/Application Support/Klaybou` on macOS and `~/.config/klaybou` on Linux. The log holds times and call steps, not what you say or write. Token counts are kept there too, with the titles of your sessions, so your sessions are read in full only once.
 

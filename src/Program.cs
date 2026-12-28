@@ -61,6 +61,7 @@ namespace Klaybou
         readonly Bookkeeper books;
         ConsumptionWindow consumption;
         Ask ask;
+        Permit permit;
         Launch? launch;
         string mic = Settings.Mic;
         Rect placed;
@@ -101,6 +102,7 @@ namespace Klaybou
             view.Picked += Pick;
             view.Confirmed += a => { a.Confirm(); Reply(a); };
             view.Skipped += a => { a.Skip(); Reply(a); };
+            view.Decided += (p, allow) => { if (p.Ready) Answer.Decide(p, allow); Render(); };
             view.Reconsidered += a => { a.Back(); Render(); };
             books = new Bookkeeper(home);
             Settings.Changed += Adopt;
@@ -282,6 +284,7 @@ namespace Klaybou
                         tokens.Poll();
                         counted = DateTime.UtcNow;
                     }
+                    if (!test) Updates.Look();
                 }
                 catch (IOException) { }
                 catch (UnauthorizedAccessException) { }
@@ -431,7 +434,7 @@ namespace Klaybou
         {
             if (card == null || demo.IsRunning && ask == null || card.Kind != CardKind.Waiting && card.Kind != CardKind.Call || card.Ended) return card;
             var asking = sessions.FirstOrDefault(s => s.Id == card.Session.Id && s.State == State.Waiting && s.Questions.Count > 0);
-            if (asking == null) return card;
+            if (asking == null) return WithPermit(card, sessions);
             if (ask == null || ask.Id != asking.AskId) ask = new Ask(asking);
             if (ask.Sent)
             {
@@ -439,6 +442,20 @@ namespace Klaybou
                 return card.Kind == CardKind.Call ? card : null;
             }
             card.Ask = ask;
+            return card;
+        }
+
+        Card WithPermit(Card card, List<Session> sessions)
+        {
+            var asking = sessions.FirstOrDefault(s => s.Id == card.Session.Id && s.State == State.Waiting && s.Request != null);
+            if (asking == null) return card;
+            if (permit == null || permit.Request.Id != asking.Request.Id) permit = new Permit(asking);
+            if (permit.Sent)
+            {
+                hidden.Add(AlertKey(asking));
+                return card.Kind == CardKind.Call ? card : null;
+            }
+            card.Permit = permit;
             return card;
         }
 
