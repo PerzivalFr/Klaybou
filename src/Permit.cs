@@ -16,6 +16,9 @@ namespace Klaybou
         // Ce que la carte de l'app doit contenir pour qu'on soit sûr de répondre à cette demande-là.
         public List<string> Proofs = new List<string>();
 
+        // Vrai si la preuve est la commande ou l'adresse entière, et pas seulement un nom de fichier.
+        public bool Whole;
+
         public bool Ambiguous;
 
         public bool Complete { get { return !Ambiguous && Proofs.Count > 0 && Body.Length <= MostShown; } }
@@ -32,6 +35,7 @@ namespace Klaybou
                 request.About = text("description");
                 request.Body = text("command");
                 request.Proofs.Add(text("command"));
+                request.Whole = true;
             }
             else if (text("file_path") != "" || text("notebook_path") != "")
             {
@@ -47,6 +51,7 @@ namespace Klaybou
                 request.Title = string.Format(Say.It("Claude veut utiliser {0}"), Named(tool));
                 request.Body = Others(input);
                 if (text("url") != "") request.Proofs.Add(text("url"));
+                request.Whole = true;
             }
             request.About = Visible(request.About);
             request.Body = Visible(request.Body);

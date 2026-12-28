@@ -37,6 +37,8 @@ namespace Klaybou
 
         public const bool Calls = true;
 
+        public static readonly bool DecidesByPage = false;
+
         public static readonly KeyValuePair<string, string>[] Shortcuts =
         {
             new KeyValuePair<string, string>("talk", "Parler ou raccrocher"), new KeyValuePair<string, string>("list", "Ouvrir ou replier la liste"), new KeyValuePair<string, string>("close", "Refuser ou fermer la carte")

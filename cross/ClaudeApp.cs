@@ -1,0 +1,278 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Tmds.DBus.Protocol;
+
+namespace Klaybou;
+
+// L'app Claude n'a pas d'API : on lit et on presse ses boutons par l'accessibilité de Linux, comme un lecteur d'écran.
+public sealed class ClaudeApp : IDisposable
+{
+    readonly record struct Node(string Bus, string Path);
+
+    const string Accessible = "org.a11y.atspi.Accessible", Card = "epitaxy-approval-card";
+    const int Button = 43, Link = 88, Document = 95, Static = 116, Enabled = 8;
+    static readonly TimeSpan Patience = TimeSpan.FromSeconds(3);
+
+    readonly DBusConnection bus;
+    readonly List<Node> windows;
+
+    ClaudeApp(DBusConnection bus, List<Node> windows)
+    {
+        this.bus = bus;
+        this.windows = windows;
+    }
+
+    public void Dispose() => bus.Dispose();
+
+    // Null si Claude n'a pas été lancé avec l'accessibilité.
+    public static async Task<ClaudeApp> Connect()
+    {
+        string address;
+        using (var session = new DBusConnection(DBusAddress.Session))
+        {
+            await session.ConnectAsync();
+            address = await session.CallMethodAsync(Message(session, new Node("org.a11y.Bus", "/org/a11y/bus"), "org.a11y.Bus", "GetAddress"), (Message m, object _) => m.GetBodyReader().ReadString(), null).WaitAsync(Patience);
+        }
+        var bus = new DBusConnection(address);
+        try
+        {
+            await bus.ConnectAsync();
+            var windows = new List<Node>();
+            foreach (var app in await Children(bus, new Node("org.a11y.atspi.Registry", "/org/a11y/atspi/accessible/root")))
+                if (await IsClaude(bus, app)) windows.AddRange(await Children(bus, app));
+            var claude = new ClaudeApp(bus, windows);
+            foreach (var window in windows) if ((await claude.All(window, Button)).Count > 0) return claude;
+        }
+        catch
+        {
+            bus.Dispose();
+            throw;
+        }
+        bus.Dispose();
+        return null;
+    }
+
+    static async Task<bool> IsClaude(DBusConnection bus, Node app)
+    {
+        try
+        {
+            var pid = await bus.CallMethodAsync(Message(bus, new Node("org.freedesktop.DBus", "/org/freedesktop/DBus"), "org.freedesktop.DBus", "GetConnectionUnixProcessID", "s", (ref MessageWriter w) => w.WriteString(app.Bus)), (Message m, object _) => m.GetBodyReader().ReadUInt32(), null).WaitAsync(Patience);
+            using var process = Process.GetProcessById((int)pid);
+            return process.ProcessName == "claude-desktop";
+        }
+        catch (Exception e) when (e is DBusErrorReplyException or ArgumentException or InvalidOperationException) { return false; }
+    }
+
+    public async Task<string> Decide(Permit permit, bool allow)
+    {
+        if (!await Navigate(permit.Session)) return Say.It("L'app Claude n'a pas affiché cette session.");
+        Node? button = null;
+        if (!await Until(5000, async () => (button = await Choice(permit, allow)) != null)) return Say.It("L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.");
+        for (var attempt = 1; attempt <= 3; attempt++)
+        {
+            var pressed = button.Value;
+            await Press(pressed);
+            if (await Until(1800, async () => (button = await Choice(permit, allow)) == null)) return null;
+            // Un autre bouton veut dire une autre demande, que personne n'a encore lue.
+            if (button != pressed) return null;
+        }
+        return Say.It("Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
+    }
+
+    async Task<Node?> Choice(Permit permit, bool allow)
+    {
+        if (await Showing(permit.Session) is not { } window) return null;
+        foreach (var deny in await Named(await All(window, Button), Labels.Deny))
+        {
+            if (await CardOf(deny) is not { } card) continue;
+            var proven = true;
+            foreach (var proof in permit.Request.Proofs) proven &= permit.Request.Whole ? await Shows(card, Plain(proof)) : Mentions(await Words(card), proof);
+            if (!proven) continue;
+            if (!allow) return deny;
+            var buttons = await All(card, Button);
+            foreach (var once in (await Named(buttons, Labels.AllowOnce)).Concat(await Named(buttons, Labels.Allow, true))) if (await IsEnabled(once)) return once;
+        }
+        return null;
+    }
+
+    async Task<Node?> CardOf(Node node)
+    {
+        for (var up = 0; up < 20; up++)
+        {
+            if ((await Attributes(node)).GetValueOrDefault("class", "").Contains(Card)) return node;
+            node = await Parent(node);
+            if (node.Path.EndsWith("/null", StringComparison.Ordinal)) return null;
+        }
+        return null;
+    }
+
+    async Task<bool> Navigate(Session session)
+    {
+        if (await Showing(session) != null) return true;
+        var id = Id(session);
+        foreach (var window in windows)
+            foreach (var link in await All(window, Link))
+            {
+                if (!(await Address(link)).Contains(id)) continue;
+                await Press(link);
+                if (await Until(3000, async () => await Showing(session) != null)) return true;
+            }
+        Ui.Open(session.Page);
+        return await Until(6000, async () => await Showing(session) != null);
+    }
+
+    async Task<Node?> Showing(Session session)
+    {
+        foreach (var window in windows)
+        {
+            if (session.Link != null && Regex.IsMatch(await Name(window), "^" + Regex.Escape(session.Name) + " [—–-] ")) return window;
+            foreach (var page in await All(window, Document)) if ((await Location(page)).Contains(Id(session))) return window;
+        }
+        return null;
+    }
+
+    // Le même identifiant s'écrit session_ ou cse_ selon les écrans.
+    static string Id(Session session) => session.Page[(session.Page.LastIndexOf('_') + 1)..];
+
+    // Le raccourci clavier peut suivre le nom : « Refuser Échap ».
+    async Task<List<Node>> Named(List<Node> nodes, string[] names, bool exactly = false)
+    {
+        var found = new List<Node>();
+        foreach (var node in nodes)
+        {
+            var name = await Name(node);
+            if (names.Any(n => name == n || !exactly && name.StartsWith(n + " ", StringComparison.Ordinal))) found.Add(node);
+        }
+        return found;
+    }
+
+    // Un élément doit montrer la commande exacte : « npm test » ne prouve rien si la carte dit « npm test && rm -rf . ».
+    async Task<bool> Shows(Node node, string proof)
+    {
+        var text = Plain(string.Concat(await Words(node)));
+        if (text == proof || text == "$" + proof) return true;
+        if (!text.Contains(proof)) return false;
+        foreach (var child in await Children(bus, node)) if (await Shows(child, proof)) return true;
+        return false;
+    }
+
+    async Task<List<string>> Words(Node node)
+    {
+        var words = new List<string>();
+        foreach (var part in await All(node, Static)) words.Add(await Name(part));
+        return words;
+    }
+
+    static bool Mentions(List<string> words, string file)
+    {
+        var whole = @"(?<![\w.-])" + Regex.Escape(file) + @"(?![\w.-])";
+        return Regex.IsMatch(string.Concat(words), whole) || Regex.IsMatch(string.Join(" ", words), whole);
+    }
+
+    static string Plain(string text) => Regex.Replace(text, @"\s+", "");
+
+    static async Task<bool> Until(int milliseconds, Func<Task<bool>> ready)
+    {
+        var watch = Stopwatch.StartNew();
+        do
+        {
+            // La page se redessine : un élément peut disparaître entre deux questions.
+            try { if (await ready()) return true; }
+            catch (DBusErrorReplyException) { }
+            await Task.Delay(60);
+        }
+        while (watch.ElapsedMilliseconds < milliseconds);
+        return false;
+    }
+
+    delegate void Fill(ref MessageWriter writer);
+
+    static MessageBuffer Message(DBusConnection bus, Node to, string on, string method, string signature = null, Fill fill = null)
+    {
+        var writer = bus.GetMessageWriter();
+        try
+        {
+            writer.WriteMethodCallHeader(to.Bus, to.Path, on, method, signature);
+            fill?.Invoke(ref writer);
+            return writer.CreateMessage();
+        }
+        finally { writer.Dispose(); }
+    }
+
+    static Task<T> Call<T>(DBusConnection bus, Node to, string on, string method, MessageValueReader<T> read, string signature = null, Fill fill = null) => bus.CallMethodAsync(Message(bus, to, on, method, signature, fill), read, null).WaitAsync(Patience);
+
+    static Task<VariantValue> Property(DBusConnection bus, Node of, string name) => Call(bus, of, "org.freedesktop.DBus.Properties", "Get", (Message m, object _) => m.GetBodyReader().ReadVariantValue(), "ss", (ref MessageWriter w) =>
+    {
+        w.WriteString(Accessible);
+        w.WriteString(name);
+    });
+
+    static List<Node> Nodes(Message message, object _)
+    {
+        var found = new List<Node>();
+        var reader = message.GetBodyReader();
+        var end = reader.ReadArrayStart(DBusType.Struct);
+        while (reader.HasNext(end))
+        {
+            reader.AlignStruct();
+            found.Add(new Node(reader.ReadString(), reader.ReadObjectPathAsString()));
+        }
+        return found;
+    }
+
+    static Task<List<Node>> Children(DBusConnection bus, Node of) => Call(bus, of, Accessible, "GetChildren", Nodes);
+
+    async Task<string> Name(Node node) => (await Property(bus, node, "Name")).GetString();
+
+    async Task<Node> Parent(Node node)
+    {
+        var parent = await Property(bus, node, "Parent");
+        return new Node(parent.GetItem(0).GetString(), parent.GetItem(1).GetObjectPathAsString());
+    }
+
+    Task<Dictionary<string, string>> Attributes(Node node) => Call(bus, node, Accessible, "GetAttributes", (Message m, object _) =>
+    {
+        var found = new Dictionary<string, string>();
+        var reader = m.GetBodyReader();
+        var end = reader.ReadDictionaryStart();
+        while (reader.HasNext(end))
+        {
+            reader.AlignStruct();
+            found[reader.ReadString()] = reader.ReadString();
+        }
+        return found;
+    });
+
+    async Task<bool> IsEnabled(Node node) => ((await Call(bus, node, Accessible, "GetState", (Message m, object _) => m.GetBodyReader().ReadArrayOfUInt32(), null, null))[0] & 1u << Enabled) != 0;
+
+    Task<string> Address(Node link) => Call(bus, link, "org.a11y.atspi.Hyperlink", "GetURI", (Message m, object _) => m.GetBodyReader().ReadString(), "i", (ref MessageWriter w) => w.WriteInt32(0));
+
+    Task<string> Location(Node page) => Call(bus, page, "org.a11y.atspi.Document", "GetAttributeValue", (Message m, object _) => m.GetBodyReader().ReadString(), "s", (ref MessageWriter w) => w.WriteString("URI"));
+
+    Task<bool> Press(Node node) => Call(bus, node, "org.a11y.atspi.Action", "DoAction", (Message m, object _) => m.GetBodyReader().ReadBool(), "i", (ref MessageWriter w) => w.WriteInt32(0));
+
+    // Une seule question pour toute la page : la parcourir élément par élément prendrait des secondes.
+    Task<List<Node>> All(Node inside, int role) => Call(bus, inside, "org.a11y.atspi.Collection", "GetMatches", Nodes, "(aiia{ss}iaiiasib)uib", (ref MessageWriter w) =>
+    {
+        const int matchAll = 1, inOrder = 1;
+        var roles = new int[4];
+        roles[role / 32] = 1 << role % 32;
+        w.WriteStructureStart();
+        w.WriteArray(new[] { 0, 0 });
+        w.WriteInt32(matchAll);
+        w.WriteDictionaryEnd(w.WriteDictionaryStart());
+        w.WriteInt32(matchAll);
+        w.WriteArray(roles);
+        w.WriteInt32(matchAll);
+        w.WriteArray(Array.Empty<string>());
+        w.WriteInt32(matchAll);
+        w.WriteBool(false);
+        w.WriteUInt32(inOrder);
+        w.WriteInt32(0);
+        w.WriteBool(true);
+    });
+}

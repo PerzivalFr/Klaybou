@@ -403,3 +403,4 @@ Notifications	Notifikasi
 Appels	Panggilan
 Tokens	Token
 Pour le plaisir	Sekadar seru-seruan
+J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Sesi dibuka: jawab di sana. Untuk menjawab dari sini, tutup aplikasi Claude lalu buka lagi dengan aksesibilitas (lihat README).

@@ -403,3 +403,4 @@ Notifications	Notifiche
 Appels	Chiamate
 Tokens	Token
 Pour le plaisir	Per divertimento
+J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Apro la sessione: rispondi lì. Per rispondere da qui, chiudi l'app Claude e riavviala con l'accessibilità (vedi il README).

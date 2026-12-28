@@ -403,3 +403,4 @@ Notifications	通知
 Appels	通话
 Tokens	Token
 Pour le plaisir	趣味
+J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	正在打开会话，请在那里回答。要在这里回答，请退出 Claude 应用并启用辅助功能后重新启动（见 README）。

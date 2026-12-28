@@ -632,7 +632,7 @@ namespace Klaybou
                 });
 
             var bottom = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
-            if (permit.Session.CanTalk && request.Complete && !permit.Busy)
+            if ((permit.Session.CanTalk || Ui.DecidesByPage && permit.Session.Page != null) && request.Complete && !permit.Busy)
             {
                 bottom.Children.Add(Look.Button(null, Say.It("Autoriser une fois"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Decided(permit, true)));
                 bottom.Children.Add(Look.Button(null, Say.It("Refuser"), Look.Text, Look.Glass, Look.GlassHover, () => Decided(permit, false)));

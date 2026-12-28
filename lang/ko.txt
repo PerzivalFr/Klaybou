@@ -403,3 +403,4 @@ Notifications	알림
 Appels	통화
 Tokens	토큰
 Pour le plaisir	재미로
+J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	세션을 열게요. 거기서 답하세요. 여기서 답하려면 Claude 앱을 종료하고 접근성을 켜서 다시 실행하세요(README 참고).
