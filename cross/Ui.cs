@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using Avalonia.Controls.Platform;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
@@ -140,7 +139,8 @@ public static class Ui
         window.Topmost = true;
         window.WindowStartupLocation = WindowStartupLocation.Manual;
         // KDE ramène une fenêtre ordinaire dans la zone libre commune à tous les écrans. Ailleurs, Cinnamon cacherait un Dock sous un jeu en plein écran.
-        if (OperatingSystem.IsLinux() && (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE")) X11Properties.SetNetWmWindowType(window, X11NetWmWindowType.Dock);
+        if (!OperatingSystem.IsLinux() || !(Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE")) return;
+        Foremost.Make(window);
     }
 
     public static void Dialog(Window window)
