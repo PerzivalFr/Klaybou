@@ -285,8 +285,7 @@ namespace Klaybou
                 for (var up = 0; up < 20 && card != null && !card.Current.ClassName.Contains("epitaxy-approval-card"); up++) card = TreeWalker.RawViewWalker.GetParent(card);
                 if (card == null || !card.Current.ClassName.Contains("epitaxy-approval-card")) continue;
                 var parts = card.FindAll(TreeScope.Descendants, Condition.TrueCondition).Cast<AutomationElement>().ToList();
-                var text = Plain(string.Concat(parts.Where(p => p.Current.ControlType == ControlType.Text).Select(p => p.Current.Name)));
-                if (!request.Proofs.All(p => Mentions(text, p))) continue;
+                if (!request.Proofs.All(p => request.Whole ? Shows(card, p) : Request.Names(Words(card), p))) continue;
                 if (!allow) return deny;
                 var buttons = parts.Where(p => p.Current.ControlType == ControlType.Button && p.Current.IsEnabled).ToList();
                 var once = buttons.Where(b => Named(b, Labels.AllowOnce)).Concat(buttons.Where(b => Labels.Allow.Contains(b.Current.Name))).FirstOrDefault();
@@ -302,9 +301,21 @@ namespace Klaybou
             return names.Any(n => name == n || name.StartsWith(n + " ", StringComparison.Ordinal));
         }
 
-        static bool Mentions(string text, string proof)
+        // La commande est dans un élément « code », un texte qui en contient d'autres, visible seulement dans l'arbre brut.
+        // Le reste de la carte ne prouve rien : la description pourrait citer une autre commande.
+        static bool Shows(AutomationElement card, string proof)
         {
-            return text.Contains(Plain(proof)) || proof.Contains("\n") && proof.Split('\n').Select(Plain).Where(l => l != "").All(text.Contains);
+            using (new CacheRequest { TreeFilter = Automation.RawViewCondition }.Activate())
+            {
+                var texts = card.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)).Cast<AutomationElement>().ToList();
+                var codes = texts.Where(t => t.FindFirst(TreeScope.Children, Condition.TrueCondition) != null).ToList();
+                return codes.Count > 0 ? codes.All(c => Request.Same(string.Concat(Words(c)), proof)) : proof.StartsWith("http") && texts.Any(t => Request.Same(t.Current.Name, proof));
+            }
+        }
+
+        static List<string> Words(AutomationElement node)
+        {
+            return node.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)).Cast<AutomationElement>().Select(p => p.Current.Name).ToList();
         }
 
         static bool IsOn(AutomationElement row)

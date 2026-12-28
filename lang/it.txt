@@ -408,3 +408,9 @@ Appels	Chiamate
 Tokens	Token
 Pour le plaisir	Per divertimento
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Apro la sessione: rispondi lì. Per rispondere da qui, chiudi l'app Claude e riavviala con l'accessibilità (vedi il README).
+Vérifier les mises à jour	Cerca aggiornamenti
+Je vérifie…	Controllo…
+Tu as la dernière version.	Hai l'ultima versione.
+GitHub ne répond pas. Réessaie plus tard.	GitHub non risponde. Riprova più tardi.
+{0} lignes inchangées	{0} righe invariate
+partout dans le fichier	in tutto il file

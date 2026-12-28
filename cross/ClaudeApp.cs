@@ -90,7 +90,7 @@ public sealed class ClaudeApp : IDisposable
         {
             if (await CardOf(deny) is not { } card) continue;
             var proven = true;
-            foreach (var proof in permit.Request.Proofs) proven &= permit.Request.Whole ? await Shows(card, Plain(proof)) : Mentions(await Words(card), proof);
+            foreach (var proof in permit.Request.Proofs) proven &= permit.Request.Whole ? await Shows(card, proof) : Request.Names(await Words(card), proof);
             if (!proven) continue;
             if (!allow) return deny;
             var buttons = await All(card, Button);
@@ -151,12 +151,29 @@ public sealed class ClaudeApp : IDisposable
     }
 
     // Un élément doit montrer la commande exacte : « npm test » ne prouve rien si la carte dit « npm test && rm -rf . ».
-    async Task<bool> Shows(Node node, string proof)
+    // La commande est dans un élément « code ». Le reste de la carte ne prouve rien : la description pourrait citer une autre commande.
+    async Task<bool> Shows(Node card, string proof)
     {
-        var text = Plain(string.Concat(await Words(node)));
-        if (text == proof || text == "$" + proof) return true;
-        if (!text.Contains(proof)) return false;
-        foreach (var child in await Children(bus, node)) if (await Shows(child, proof)) return true;
+        var codes = await Codes(card);
+        foreach (var code in codes) if (!Request.Same(string.Concat(await Words(code)), proof)) return false;
+        return codes.Count > 0 || proof.StartsWith("http", StringComparison.Ordinal) && await Repeats(card, proof);
+    }
+
+    async Task<List<Node>> Codes(Node node)
+    {
+        var found = new List<Node>();
+        foreach (var child in await Children(bus, node))
+            if ((await Attributes(child)).GetValueOrDefault("tag", "") == "code") found.Add(child);
+            else found.AddRange(await Codes(child));
+        return found;
+    }
+
+    async Task<bool> Repeats(Node node, string proof)
+    {
+        var text = string.Concat(await Words(node));
+        if (Request.Same(text, proof)) return true;
+        if (!Request.May(text, proof)) return false;
+        foreach (var child in await Children(bus, node)) if (await Repeats(child, proof)) return true;
         return false;
     }
 
@@ -166,14 +183,6 @@ public sealed class ClaudeApp : IDisposable
         foreach (var part in await All(node, Static)) words.Add(await Name(part));
         return words;
     }
-
-    static bool Mentions(List<string> words, string file)
-    {
-        var whole = @"(?<![\w.-])" + Regex.Escape(file) + @"(?![\w.-])";
-        return Regex.IsMatch(string.Concat(words), whole) || Regex.IsMatch(string.Join(" ", words), whole);
-    }
-
-    static string Plain(string text) => Regex.Replace(text, @"\s+", "");
 
     static async Task<bool> Until(int milliseconds, Func<Task<bool>> ready)
     {

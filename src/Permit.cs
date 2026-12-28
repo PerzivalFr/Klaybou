@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Klaybou
 {
@@ -20,6 +21,9 @@ namespace Klaybou
         public bool Whole;
 
         public bool Ambiguous;
+
+        // Vrai si chaque ligne de Body commence par le signe de Changes.
+        public bool Compared;
 
         public bool Complete { get { return !Ambiguous && Proofs.Count > 0 && Body.Length <= MostShown; } }
 
@@ -42,8 +46,9 @@ namespace Klaybou
                 var file = text("file_path") + text("notebook_path");
                 var writes = tool == "Edit" || tool == "Write" || tool == "MultiEdit" || tool == "NotebookEdit";
                 request.Title = Say.It(writes ? "Claude veut modifier ce fichier" : "Claude veut lire ce fichier");
-                request.About = file;
-                request.Body = tool == "Edit" ? Marked("- ", text("old_string")) + "\n" + Marked("+ ", text("new_string")) : writes ? Others(input, "file_path", "notebook_path") : "";
+                request.About = file + (text("replace_all").ToLowerInvariant() == "true" ? " · " + Say.It("partout dans le fichier") : "");
+                request.Compared = tool == "Edit" || tool == "Write" && input.ContainsKey("content");
+                request.Body = tool == "Edit" ? string.Join("\n", Changes.Between(text("old_string"), text("new_string"))) : request.Compared ? string.Join("\n", Changes.Between(Changes.OnDisk(file), text("content"))) : writes ? Others(input, "file_path", "notebook_path") : "";
                 request.Proofs.Add(file.Split('/', '\\').Last());
             }
             else
@@ -58,13 +63,37 @@ namespace Klaybou
             return request;
         }
 
+        // La carte doit montrer toute la preuve et rien d'autre, avec ou sans le « $ » et les numéros de ligne.
+        public static bool Same(string shown, string proof)
+        {
+            shown = Plain(shown);
+            var lines = proof.Trim().Split('\n').Select(Plain).ToList();
+            var bare = string.Concat(lines);
+            return shown == bare || shown == "$" + bare || lines.Count > 1 && shown == Numbered(lines);
+        }
+
+        public static bool May(string shown, string proof)
+        {
+            shown = Plain(shown);
+            var lines = proof.Trim().Split('\n').Select(Plain).ToList();
+            return shown.Contains(string.Concat(lines)) || lines.Count > 1 && shown.Contains(Numbered(lines));
+        }
+
+        public static bool Names(IEnumerable<string> words, string file)
+        {
+            var whole = @"(?<![\w.-])" + Regex.Escape(file) + @"(?![\w.-])";
+            return Regex.IsMatch(string.Concat(words), whole) || Regex.IsMatch(string.Join(" ", words), whole);
+        }
+
+        static string Numbered(List<string> lines) { return string.Concat(lines.Select((l, i) => i + 1 + l)); }
+
+        static string Plain(string text) { return Regex.Replace(text, @"\s+", ""); }
+
         static string Named(string tool)
         {
             var parts = tool.Split(new[] { "__" }, StringSplitOptions.RemoveEmptyEntries);
             return parts.Length > 2 && parts[0] == "mcp" ? parts[parts.Length - 1] + " (" + parts[1] + ")" : tool;
         }
-
-        static string Marked(string mark, string text) { return string.Join("\n", text.Split('\n').Select(l => mark + l)); }
 
         static string Others(Dictionary<string, object> input, params string[] known)
         {

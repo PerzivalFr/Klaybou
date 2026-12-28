@@ -408,3 +408,9 @@ Appels	通话
 Tokens	Token
 Pour le plaisir	趣味
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	正在打开会话，请在那里回答。要在这里回答，请退出 Claude 应用并启用辅助功能后重新启动（见 README）。
+Vérifier les mises à jour	检查更新
+Je vérifie…	正在检查…
+Tu as la dernière version.	你已是最新版本。
+GitHub ne répond pas. Réessaie plus tard.	GitHub 没有响应，请稍后再试。
+{0} lignes inchangées	{0} 行未更改
+partout dans le fichier	整个文件

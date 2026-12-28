@@ -408,3 +408,9 @@ Appels	Anrufe
 Tokens	Tokens
 Pour le plaisir	Nur zum Spaß
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Ich öffne die Sitzung: Antworte dort. Um hier zu antworten, beende die Claude-App und starte sie mit Bedienungshilfen neu (siehe README).
+Vérifier les mises à jour	Nach Updates suchen
+Je vérifie…	Ich suche…
+Tu as la dernière version.	Du hast die neueste Version.
+GitHub ne répond pas. Réessaie plus tard.	GitHub antwortet nicht. Versuch es später noch einmal.
+{0} lignes inchangées	{0} unveränderte Zeilen
+partout dans le fichier	überall in der Datei

@@ -24,7 +24,7 @@ namespace Klaybou
             text = new Shade(0xFFFAF9F5, 0xFF1D1B19), soft = new Shade(0xFFD3CFC6, 0xFF4B4741), muted = new Shade(0xFFA8A49B, 0xFF746F66),
             clay = new Shade(0xFFE38666, 0xFFC9603C), blue = new Shade(0xFF8AB8E8, 0xFF2A6FB8), green = new Shade(0xFF8CCB95, 0xFF2E8A46),
             glass = new Shade(0x1AFFFFFF, 0x12000000), glassHover = new Shade(0x2EFFFFFF, 0x22000000), rowHover = new Shade(0x14FFFFFF, 0x0D000000), line = new Shade(0x17FFFFFF, 0x17000000),
-            well = new Shade(0x66000000, 0x0D000000), surface = new Shade(0xFF1B1918, 0xFFFBFAF7), raised = new Shade(0xFF262321, 0xFFF1EEE7);
+            well = new Shade(0x66000000, 0x0D000000), added = new Shade(0x383FB950, 0x3334A853), removed = new Shade(0x40F85149, 0x2EE5484D), lost = new Shade(0xFFF2928C, 0xFFC03A33), surface = new Shade(0xFF1B1918, 0xFFFBFAF7), raised = new Shade(0xFF262321, 0xFFF1EEE7);
 
         static readonly Brush darkPanel = Slope(0xFF141312, 0xFF24211F), whitePanel = Slope(0xFFFFFFFF, 0xFFF4F1EA);
         static readonly Pen darkRim = Edging(0x24FFFFFF), whiteRim = Edging(0x24000000);
@@ -46,6 +46,9 @@ namespace Klaybou
         public static Brush RowHover { get { return rowHover.Brush; } }
         public static Brush Line { get { return line.Brush; } }
         public static Brush Well { get { return well.Brush; } }
+        public static Brush Added { get { return added.Brush; } }
+        public static Brush Removed { get { return removed.Brush; } }
+        public static Brush Lost { get { return lost.Brush; } }
         public static Brush Surface { get { return surface.Brush; } }
         public static Brush Raised { get { return raised.Brush; } }
         public static Brush Panel { get { return Settings.White ? whitePanel : darkPanel; } }

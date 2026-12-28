@@ -408,3 +408,9 @@ Appels	通話
 Tokens	トークン
 Pour le plaisir	お楽しみ
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	セッションを開くので、そこで答えてください。ここから答えるには、Claude アプリを終了し、アクセシビリティを有効にして起動し直してください（README 参照）。
+Vérifier les mises à jour	アップデートを確認
+Je vérifie…	確認中…
+Tu as la dernière version.	最新バージョンです。
+GitHub ne répond pas. Réessaie plus tard.	GitHub が応答しません。あとでもう一度お試しください。
+{0} lignes inchangées	変更なし {0} 行
+partout dans le fichier	ファイル全体

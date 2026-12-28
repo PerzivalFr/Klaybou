@@ -20,6 +20,9 @@ namespace Klaybou
         readonly Mascot model = new Mascot(220, "wave");
         readonly Beat beat = new Beat();
         readonly TextBox name = new TextBox { MaxLength = Settings.LongestName, FontSize = 14, Background = Brushes.Transparent, BorderThickness = new Thickness(0), VerticalContentAlignment = VerticalAlignment.Center };
+        readonly StackPanel version = new StackPanel { MinHeight = 96, Margin = new Thickness(0, 4, 0, 0) };
+        UpdateCheck checkShown;
+        string newerShown = "";
         TextBlock caption;
         string page = Pages[0];
         bool renaming, mixing, fitted = true;
@@ -45,11 +48,13 @@ namespace Klaybou
             beat.Tick += seconds =>
             {
                 model.Tick(seconds);
+                if (Updates.Check != checkShown || Updates.Newer != newerShown) ShowVersion();
                 if (fitted) return;
                 if (Sprites.CanFit) Build();
                 else Sprites.PrepareFittings();
             };
             Sprites.PrepareFittings();
+            if (Updates.Check != UpdateCheck.Asking) Updates.Check = UpdateCheck.None;
             Settings.Changed += OnChanged;
             Closed += (s, e) =>
             {
@@ -110,22 +115,37 @@ namespace Klaybou
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             stack.Children.Add(model);
             stack.Children.Add(caption);
-            stack.Children.Add(BuildVersion());
+            Look.Detach(version);
+            ShowVersion();
+            stack.Children.Add(version);
             var side = new Border { Background = Look.Raised, CornerRadius = new CornerRadius(21, 0, 0, 21), Child = stack };
             Ui.MoveBy(this, side);
             return side;
         }
 
-        static UIElement BuildVersion()
+        void ShowVersion()
         {
-            var newer = Updates.Newer;
-            var label = Look.Label(newer == "" ? "Version " + Updates.Current : string.Format(Say.It("Télécharger la version {0}"), newer), 12, newer == "" ? Look.Muted : Look.Clay);
+            checkShown = Updates.Check;
+            newerShown = Updates.Newer;
+            version.Children.Clear();
+            var label = Look.Label("Version " + Updates.Current, 12, Look.Muted);
             label.HorizontalAlignment = HorizontalAlignment.Center;
-            label.Margin = new Thickness(0, 4, 0, 0);
-            if (newer == "") return label;
-            label.Cursor = Cursors.Hand;
-            Ui.OnPress(label, Updates.Open);
-            return label;
+            version.Children.Add(label);
+
+            FrameworkElement button;
+            if (newerShown != "") button = Look.Button(null, string.Format(Say.It("Télécharger la version {0}"), newerShown), Look.Ink, Look.ClayFill, Look.ClayHover, Updates.Open);
+            else button = Look.Chip(Say.It(checkShown == UpdateCheck.Asking ? "Je vérifie…" : "Vérifier les mises à jour"), false, Updates.Ask);
+            button.HorizontalAlignment = HorizontalAlignment.Center;
+            button.Margin = new Thickness(0, 10, 0, 0);
+            version.Children.Add(button);
+
+            if (newerShown != "" || checkShown != UpdateCheck.UpToDate && checkShown != UpdateCheck.Failed) return;
+            var answer = Look.Label(Say.It(checkShown == UpdateCheck.UpToDate ? "Tu as la dernière version." : "GitHub ne répond pas. Réessaie plus tard."), 12, checkShown == UpdateCheck.UpToDate ? Look.Green : Look.Clay);
+            answer.TextWrapping = TextWrapping.Wrap;
+            answer.TextAlignment = TextAlignment.Center;
+            answer.HorizontalAlignment = HorizontalAlignment.Center;
+            answer.Margin = new Thickness(16, 8, 16, 0);
+            version.Children.Add(answer);
         }
 
         FrameworkElement BuildPage()

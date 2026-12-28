@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Klaybou</RootNamespace>
     <AssemblyName>Klaybou</AssemblyName>
-    <Version>1.3</Version>
+    <Version>1.4</Version>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -20,7 +20,7 @@
     <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../src/Actor.cs;../src/Archive.cs;../src/Ask.cs;../src/Permit.cs;../src/Labels.cs;../src/Updates.cs;../src/Companion.cs;../src/Customize.cs;../src/Flat.cs;../src/Island.cs;../src/Json.cs;../src/Look.cs;../src/Mascot.cs;../src/Say.cs;../src/Sessions.cs;../src/Settings.cs;../src/Sheet.cs;../src/Slide.cs;../src/Tint.cs;../src/Tokens.cs;../src/Ledger.cs;../src/Consumption.cs;../src/Prices.cs;../src/Share.cs;../src/Gif.cs;../src/Levels.cs;../src/FlatLevels.cs;../src/Guide.cs;../src/View.cs" LinkBase="shared" />
+    <Compile Include="../src/Actor.cs;../src/Archive.cs;../src/Ask.cs;../src/Changes.cs;../src/Permit.cs;../src/Labels.cs;../src/Updates.cs;../src/Companion.cs;../src/Customize.cs;../src/Flat.cs;../src/Island.cs;../src/Json.cs;../src/Look.cs;../src/Mascot.cs;../src/Say.cs;../src/Sessions.cs;../src/Settings.cs;../src/Sheet.cs;../src/Slide.cs;../src/Tint.cs;../src/Tokens.cs;../src/Ledger.cs;../src/Consumption.cs;../src/Prices.cs;../src/Share.cs;../src/Gif.cs;../src/Levels.cs;../src/FlatLevels.cs;../src/Guide.cs;../src/View.cs" LinkBase="shared" />
     <EmbeddedResource Include="../art/sprites/*.png;../art/icon/klaybou.png;../lang/*.txt" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

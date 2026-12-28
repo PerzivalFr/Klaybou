@@ -86,16 +86,16 @@ A name, 25 colors or your own, and 59 accessories to combine: head, face, body, 
 <p align="center"><img src="docs/looks.webp" alt="Twelve Klaybous with different colors and accessories" width="100%"></p>
 
 <details>
-<summary>See all 56 accessories</summary>
+<summary>See all 59 accessories</summary>
 
-<p align="center"><img src="docs/shelf.webp" alt="All 56 accessories, sorted by head, face, body, back and hand" width="100%"></p>
+<p align="center"><img src="docs/shelf.webp" alt="All 59 accessories, sorted by head, face, body, back and hand" width="100%"></p>
 
 </details>
 
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/character.webp" alt="Color and style"><br><b>Color and style</b><br>Pick a color, or mix your own.</td>
-<td width="50%" valign="top"><img src="docs/accessories.webp" alt="Accessories"><br><b>Accessories and outfits</b><br>A duck float, a jetpack, a laser sword, a VR headset and many more.</td>
+<td width="50%" valign="top"><img src="docs/accessories.webp" alt="Accessories"><br><b>Accessories and outfits</b><br>A duck float, a jetpack, a laser sword, a VR headset and many more. In the Tarzan outfit, it even swings on a vine.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/display.webp" alt="Theme, size and position"><br><b>Theme, size and position</b><br>Dark or white, on any edge of the screen or on the taskbar, in 11 languages.</td>
@@ -126,7 +126,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 **Answer without leaving your game**
 
 - Claude's questions show in full with their choices, single or multiple, one after the other when there are several. You can skip one, or go back on an answer before it is sent.
-- Permission requests show the whole command or change: you allow it once, or deny it. Klaybou never decides for you.
+- Permission requests show the whole command or change, with added lines in green and removed lines in red: you allow it once, or deny it. Klaybou never decides for you.
 - Voice calls, with the microphone you pick. They hang up when you say "that's all" or after 30 seconds of silence, but not if you go on with a request.
 - Optionally, Klaybou calls you when a task is done, with or without a ringtone. Pick up or not; say "so?", and Claude tells you what it did.
 - Written messages, with the reply in the same place.
@@ -148,7 +148,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 - Light 2D mode, dancing to music, Sigma mode.
 - Starts with the computer, with Claude, or only by hand.
 - Eleven languages and a built-in guide.
-- A notice when a new version is out, which you can turn off.
+- A notice when a new version is out, which you can turn off, and a button in the settings to check yourself.
 
 ## What works where
 
@@ -235,7 +235,7 @@ Tested on Windows 11, on one screen at 100% scaling, with the Claude app in Fren
 
 ## Privacy
 
-Klaybou sends your sessions, messages and settings to nobody. It makes a single kind of connection: once a day, it asks GitHub whether a new version is out, without sending anything about you (GitHub sees your IP address, as any website does). You can turn it off in **Behavior**.
+Klaybou sends your sessions, messages and settings to nobody. It makes a single kind of connection: once a day, and when you click "Check for updates", it asks GitHub whether a new version is out, without sending anything about you (GitHub sees your IP address, as any website does). You can turn the automatic check off in **Behavior**.
 
 It reads the session files Claude Code keeps in `~/.claude`, including the transcript of your voice calls, and asks Windows whether music is playing. During calls, Windows speech recognition listens locally for the phrases above.
 

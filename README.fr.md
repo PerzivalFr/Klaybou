@@ -86,16 +86,16 @@ Un nom, 25 couleurs ou la tienne, et 59 accessoires à combiner : tête, visage,
 <p align="center"><img src="docs/looks.webp" alt="Douze Klaybou avec des couleurs et des accessoires différents" width="100%"></p>
 
 <details>
-<summary>Voir les 56 accessoires</summary>
+<summary>Voir les 59 accessoires</summary>
 
-<p align="center"><img src="docs/fr/shelf.webp" alt="Les 56 accessoires, rangés par tête, visage, corps, dos et main" width="100%"></p>
+<p align="center"><img src="docs/fr/shelf.webp" alt="Les 59 accessoires, rangés par tête, visage, corps, dos et main" width="100%"></p>
 
 </details>
 
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/fr/character.webp" alt="Couleur et style"><br><b>Couleur et style</b><br>Choisis une couleur, ou mélange la tienne.</td>
-<td width="50%" valign="top"><img src="docs/fr/accessories.webp" alt="Accessoires"><br><b>Accessoires et tenues</b><br>Une bouée canard, un jetpack, un sabre laser, un casque VR et plein d'autres.</td>
+<td width="50%" valign="top"><img src="docs/fr/accessories.webp" alt="Accessoires"><br><b>Accessoires et tenues</b><br>Une bouée canard, un jetpack, un sabre laser, un casque VR et plein d'autres. En tenue de Tarzan, il se balance même à une liane.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/fr/display.webp" alt="Thème, taille et position"><br><b>Thème, taille et position</b><br>Noir ou blanc, sur n'importe quel bord de l'écran ou sur la barre des tâches, en 11 langues.</td>
@@ -126,7 +126,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 **Répondre sans quitter ton jeu**
 
 - Les questions de Claude s'affichent en entier avec leurs propositions, à choix unique ou multiple, et s'enchaînent s'il y en a plusieurs. Tu peux en passer une, ou revenir sur une réponse avant l'envoi.
-- Les demandes d'autorisation montrent la commande ou la modification en entier : tu l'autorises une fois, ou tu la refuses. Klaybou ne décide jamais à ta place.
+- Les demandes d'autorisation montrent la commande ou la modification en entier, avec les lignes ajoutées en vert et les lignes supprimées en rouge : tu l'autorises une fois, ou tu la refuses. Klaybou ne décide jamais à ta place.
 - Appels vocaux, avec le micro de ton choix. Ils raccrochent quand tu dis « c'est bon » ou après 30 secondes de silence, mais pas si tu enchaînes avec une demande.
 - En option, Klaybou t'appelle à la fin d'une tâche, avec ou sans sonnerie. Tu décroches ou pas ; dis « alors ? », et Claude te raconte ce qu'il a fait.
 - Messages écrits, avec la réponse au même endroit.
@@ -148,7 +148,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 - Mode 2D léger, danse avec la musique, mode Sigma.
 - Lancement avec l'ordinateur, avec Claude, ou seulement à la main.
 - Onze langues et un guide intégré.
-- Une annonce quand une nouvelle version est sortie, que tu peux couper.
+- Une annonce quand une nouvelle version est sortie, que tu peux couper, et un bouton dans les paramètres pour vérifier toi-même.
 
 ## Ce qui marche, et où
 
@@ -234,7 +234,7 @@ Testé sur Windows 11, avec un seul écran à 100 % et l'app Claude en français
 
 ## Vie privée
 
-Klaybou n'envoie tes sessions, tes messages et tes réglages à personne. Sa seule connexion : une fois par jour, il demande à GitHub si une nouvelle version est sortie, sans rien envoyer sur toi (GitHub voit ton adresse IP, comme n'importe quel site). Tu peux la couper dans **Comportement**.
+Klaybou n'envoie tes sessions, tes messages et tes réglages à personne. Sa seule connexion : une fois par jour, et quand tu cliques sur « Vérifier les mises à jour », il demande à GitHub si une nouvelle version est sortie, sans rien envoyer sur toi (GitHub voit ton adresse IP, comme n'importe quel site). Tu peux couper la vérification automatique dans **Comportement**.
 
 Il lit les fichiers de session que Claude Code garde dans `~/.claude`, y compris la transcription de tes appels vocaux, et demande à Windows si de la musique est en cours. Pendant un appel, la reconnaissance vocale de Windows écoute en local les phrases ci-dessus.
 

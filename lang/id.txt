@@ -408,3 +408,9 @@ Appels	Panggilan
 Tokens	Token
 Pour le plaisir	Sekadar seru-seruan
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Sesi dibuka: jawab di sana. Untuk menjawab dari sini, tutup aplikasi Claude lalu buka lagi dengan aksesibilitas (lihat README).
+Vérifier les mises à jour	Periksa pembaruan
+Je vérifie…	Memeriksa…
+Tu as la dernière version.	Kamu memakai versi terbaru.
+GitHub ne répond pas. Réessaie plus tard.	GitHub tidak merespons. Coba lagi nanti.
+{0} lignes inchangées	{0} baris tidak berubah
+partout dans le fichier	di seluruh file

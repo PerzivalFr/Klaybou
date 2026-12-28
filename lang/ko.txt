@@ -408,3 +408,9 @@ Appels	통화
 Tokens	토큰
 Pour le plaisir	재미로
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	세션을 열게요. 거기서 답하세요. 여기서 답하려면 Claude 앱을 종료하고 접근성을 켜서 다시 실행하세요(README 참고).
+Vérifier les mises à jour	업데이트 확인
+Je vérifie…	확인 중…
+Tu as la dernière version.	최신 버전입니다.
+GitHub ne répond pas. Réessaie plus tard.	GitHub가 응답하지 않습니다. 나중에 다시 시도하세요.
+{0} lignes inchangées	변경 없는 {0}줄
+partout dans le fichier	파일 전체

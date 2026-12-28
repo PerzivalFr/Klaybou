@@ -617,6 +617,16 @@ namespace Klaybou
             var stack = new StackPanel();
             stack.Children.Add(new TextBlock { Text = request.Title, FontSize = 15, LineHeight = 21, FontWeight = FontWeights.SemiBold, Foreground = Look.Text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 0, 0, 0) });
             if (request.About != "") stack.Children.Add(new TextBlock { Text = request.About, FontSize = 13, LineHeight = 18, Foreground = Look.Muted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 2, 0, 0) });
+            if (request.Compared)
+            {
+                var signs = request.Shown.Split('\n').Where(l => l != "").Select(l => l[0]).ToList();
+                var tally = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(2, 6, 0, -2) };
+                var more = Look.Label("+" + signs.Count(s => s == '+'), 12.5, Look.Green);
+                more.Margin = new Thickness(0, 0, 10, 0);
+                tally.Children.Add(more);
+                tally.Children.Add(Look.Label("−" + signs.Count(s => s == '-'), 12.5, Look.Lost));
+                stack.Children.Add(tally);
+            }
             if (request.Body != "")
                 stack.Children.Add(new Border
                 {
@@ -627,7 +637,7 @@ namespace Klaybou
                     {
                         MaxHeight = 300,
                         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-                        Content = new TextBlock { Text = request.Shown, FontFamily = Code, FontSize = 12.5, LineHeight = 18, Foreground = Look.Text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(14, 10, 14, 11) }
+                        Content = request.Compared ? BuildChanges(request) : new TextBlock { Text = request.Shown, FontFamily = Code, FontSize = 12.5, LineHeight = 18, Foreground = Look.Text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(14, 10, 14, 11) }
                     }
                 });
 
@@ -649,6 +659,26 @@ namespace Klaybou
             }
             if (bottom.Children.Count > 0) stack.Children.Add(bottom);
             return new Border { BorderBrush = Look.Line, BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(20, 14, 20, 20), Child = stack };
+        }
+
+        static FrameworkElement BuildChanges(Request request)
+        {
+            var stack = new StackPanel { Margin = new Thickness(0, 8, 0, 9) };
+            var lines = request.Shown.Split('\n');
+            for (var i = 0; i < lines.Length;)
+            {
+                var sign = lines[i] == "" ? ' ' : lines[i][0];
+                var from = i;
+                while (i < lines.Length && (lines[i] == "" ? ' ' : lines[i][0]) == sign) i++;
+                var folded = sign == '=';
+                var text = string.Join("\n", lines.Skip(from).Take(i - from).Select(l => folded ? "⋯ " + l.Substring(2) : l));
+                stack.Children.Add(new Border
+                {
+                    Background = sign == '+' ? Look.Added : sign == '-' ? Look.Removed : Brushes.Transparent,
+                    Child = new TextBlock { Text = text, FontFamily = Code, FontSize = 12.5, LineHeight = 18, Foreground = sign == '+' || sign == '-' ? Look.Text : Look.Muted, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(14, 1, 14, 1) }
+                });
+            }
+            return stack;
         }
 
         UIElement BuildOption(Ask ask, int rank)

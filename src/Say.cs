@@ -176,6 +176,8 @@ namespace Klaybou
             { "Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.", "Klaybou calls you, and you pick up or not. Say “so?”, and Claude tells you about it. After a task of more than 30 seconds." }, { "Il a fini et t'appelle", "It's done and calling you" }, { "Décrocher", "Pick up" }, { "Pas maintenant", "Not now" }, { "Parler", "Talk" }, { "Dis « Alors ? »", "Say “So?”" }, { "Claude te raconte ce qu'il a fait.", "Claude will tell you what it did." },
             { "Avec une sonnerie", "With a ringtone" }, { "Coupe-la si tu préfères juste voir l'appel dans l'overlay.", "Turn it off if you'd rather just see the call in the overlay." },
             { "Notifications", "Notifications" }, { "Appels", "Calls" }, { "Tokens", "Tokens" }, { "Pour le plaisir", "Just for fun" },
+            { "Vérifier les mises à jour", "Check for updates" }, { "Je vérifie…", "Checking…" }, { "Tu as la dernière version.", "You have the latest version." }, { "GitHub ne répond pas. Réessaie plus tard.", "GitHub is not answering. Try again later." },
+            { "{0} lignes inchangées", "{0} unchanged lines" }, { "partout dans le fichier", "everywhere in the file" },
             { "Afficher les tokens", "Show tokens" }, { "La consommation du jour, par session et au total, dans la liste.", "Today's use, per session and in total, in the list." }
         };
     }

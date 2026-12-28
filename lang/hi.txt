@@ -408,3 +408,9 @@ Appels	कॉल
 Tokens	टोकन
 Pour le plaisir	मज़े के लिए
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	मैं सेशन खोल रहा हूँ: वहीं जवाब दो। यहाँ से जवाब देने के लिए Claude ऐप बंद करके एक्सेसिबिलिटी के साथ फिर खोलो (README देखो)।
+Vérifier les mises à jour	अपडेट जाँचें
+Je vérifie…	जाँच हो रही है…
+Tu as la dernière version.	आपके पास नवीनतम संस्करण है।
+GitHub ne répond pas. Réessaie plus tard.	GitHub जवाब नहीं दे रहा। बाद में फिर कोशिश करें।
+{0} lignes inchangées	{0} पंक्तियाँ नहीं बदलीं
+partout dans le fichier	पूरी फ़ाइल में
