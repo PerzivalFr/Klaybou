@@ -20,21 +20,25 @@ namespace Klaybou
             public double Cost;
         }
 
-        const double Wide = 810, Tall = 680, Side = 270, Inner = 484, ChartHeight = 84, ListHeight = 440, WidestBar = 40;
+        const double Wide = 810, Tall = 680, Side = 270, Inner = 484, ChartHeight = 84, ListHeight = 440, WidestBar = 40, SearchBar = 260;
         const int MostShares = 7;
 
         readonly Bookkeeper books;
         readonly DispatcherTimer refresh = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
         readonly Beat animation = new Beat();
+        static readonly TimeSpan ShortestSearch = TimeSpan.FromSeconds(1.4);
         readonly TextBlock waiting = Note(Say.It("Je compte tes tokens…"), 18);
-        readonly Mascot hero = new Mascot(250, "wave") { Cursor = Cursors.Hand };
+        readonly Border filled = new Border { Height = 8, CornerRadius = new CornerRadius(4), HorizontalAlignment = HorizontalAlignment.Left };
+        readonly Border rail = new Border { Width = SearchBar, Height = 8, CornerRadius = new CornerRadius(4), Margin = new Thickness(0, 16, 0, 30), HorizontalAlignment = HorizontalAlignment.Center, Opacity = 0 };
+        readonly DateTime opened = DateTime.UtcNow;
+        readonly Mascot hero = new Mascot(250, Level.Searching) { Cursor = Cursors.Hand };
         static int period;
         static bool bySession = true;
 
         Ledger ledger;
         Level level, viewed;
         DateTime day;
-        string clip = "wave";
+        string clip = Level.Searching;
         int counting, percent;
         bool sharing, making, listing;
         double scrolled;
@@ -80,6 +84,9 @@ namespace Klaybou
                 catch (UnauthorizedAccessException) { }
                 catch (InvalidOperationException) { }
                 finally { Interlocked.Exchange(ref counting, 0); }
+                // Le comptage prend souvent un instant : on laisse à Klaybou le temps de chercher.
+                var early = ShortestSearch - (DateTime.UtcNow - opened);
+                if (early > TimeSpan.Zero) Thread.Sleep(early);
                 if (fresh != null) Dispatcher.BeginInvoke(new Action(() => Show(fresh)));
             });
         }
@@ -88,7 +95,7 @@ namespace Klaybou
         {
             var now = (int)(done * 100);
             if (ledger != null || Interlocked.Exchange(ref percent, now) == now) return;
-            Dispatcher.BeginInvoke(new Action(() => waiting.Text = Waiting(now)));
+            Dispatcher.BeginInvoke(new Action(() => { waiting.Text = Waiting(now); filled.Width = SearchBar * now / 100; rail.Opacity = 1; }));
         }
 
         static string Waiting(int percent) { return string.Format(Say.It("Je lis tes sessions… {0} %"), percent); }
@@ -141,11 +148,10 @@ namespace Klaybou
 
             if (ledger == null)
             {
-                Look.Detach(waiting);
-                waiting.Foreground = Look.Muted;
-                page.Children.Add(waiting);
+                Wrap(BuildSearch(top));
+                return;
             }
-            else if (ledger.Total.All == 0) page.Children.Add(Note(Say.It("Aucun token compté pour l'instant."), 18));
+            if (ledger.Total.All == 0) page.Children.Add(Note(Say.It("Aucun token compté pour l'instant."), 18));
             else if (sharing) FillShare(page);
             else if (listing) FillList(page);
             else Fill(page);
@@ -157,15 +163,46 @@ namespace Klaybou
             Grid.SetColumn(page, 1);
             grid.Children.Add(page);
 
-            var frame = new Border { Width = Wide, Height = Tall, CornerRadius = new CornerRadius(22), Background = Look.Surface, BorderBrush = Look.Rim.Brush, BorderThickness = new Thickness(1), Child = grid };
+            Wrap(grid);
+        }
+
+        void Wrap(UIElement inside)
+        {
+            var frame = new Border { Width = Wide, Height = Tall, CornerRadius = new CornerRadius(22), Background = Look.Surface, BorderBrush = Look.Rim.Brush, BorderThickness = new Thickness(1), Child = inside };
             Ui.Shadow(frame);
             Ui.MoveBy(this, frame);
             Content = frame;
         }
 
+        UIElement BuildSearch(DockPanel top)
+        {
+            Look.Detach(top);
+            Look.Detach(hero);
+            Look.Detach(waiting);
+            if (rail.Child == null) rail.Child = filled;
+            top.Margin = new Thickness(28, 20, 16, 0);
+            waiting.Foreground = Look.Soft;
+            waiting.FontSize = 15;
+            waiting.HorizontalAlignment = HorizontalAlignment.Center;
+            filled.Background = Look.Clay;
+            var middle = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            hero.Width = hero.Height = 330;
+            middle.Children.Add(hero);
+            middle.Children.Add(waiting);
+            rail.Background = Look.Glass;
+            Look.Detach(rail);
+            middle.Children.Add(rail);
+            var all = new Grid();
+            all.Children.Add(middle);
+            top.VerticalAlignment = VerticalAlignment.Top;
+            all.Children.Add(top);
+            return all;
+        }
+
         UIElement BuildHero()
         {
             Look.Detach(hero);
+            hero.Width = hero.Height = 250;
             var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             stack.Children.Add(hero);
             if (level != null)

@@ -375,17 +375,11 @@ Télécharger	ダウンロード
 Pas de préférence, choisis pour moi.	特に希望はないので、代わりに選んでください。
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	このバージョンに Klaybou を更新しますか？設定はそのまま残ります。
 Mettre à jour	更新
-J'ai fini. Je t'appelle pour te raconter…	終わりました。報告のため電話します…
-Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	今終わったことと、私にしてほしいことを、声に出して2文で教えてください。
-Je prépare mon résumé…	報告を準備しています…
 M'appeler à la fin d'une tâche	作業が終わったら電話する
-Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude が作業内容を声で報告し、何も言わなければ電話を切ります。1分以上の作業のあとだけで、Claude アプリを使っているときはかけません。
-Même pendant un vocal	ボイスチャット中でもかける
-Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord やゲームがマイクを使っているときも電話します。あなたの返事はほかの人にも聞こえます。
 Maj	Shift
 Parler ou raccrocher	話す・電話を切る
 Ouvrir ou replier la liste	リストを開く・たたむ
-Fermer la carte affichée	表示中のカードを閉じる
+Refuser ou fermer la carte	断る・カードを閉じる
 Raccourcis clavier	キーボードショートカット
 Retirer	解除
 Appuie sur une touche…	キーを押してください…
@@ -396,3 +390,16 @@ Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9
 Raccourcis	ショートカット
 Accessoires et tenues	アクセサリーと衣装
 Couleur et style	色とスタイル
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou から電話がかかり、出るかどうかはあなた次第です。「どうだった？」と言うと Claude が話します。30秒を超える作業のあとだけです。
+Il a fini et t'appelle	終わったので電話しています
+Décrocher	電話に出る
+Pas maintenant	今はしない
+Parler	話す
+Dis « Alors ? »	「どうだった？」と話しかけて
+Claude te raconte ce qu'il a fait.	Claude が作業内容を話します。
+Avec une sonnerie	着信音を鳴らす
+Coupe-la si tu préfères juste voir l'appel dans l'overlay.	オーバーレイで着信を見るだけでよければオフにしてください。
+Notifications	通知
+Appels	通話
+Tokens	トークン
+Pour le plaisir	お楽しみ

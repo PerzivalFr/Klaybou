@@ -39,7 +39,7 @@ namespace Klaybou
 
         public static readonly KeyValuePair<string, string>[] Shortcuts =
         {
-            new KeyValuePair<string, string>("talk", "Parler ou raccrocher"), new KeyValuePair<string, string>("list", "Ouvrir ou replier la liste"), new KeyValuePair<string, string>("close", "Fermer la carte affichée")
+            new KeyValuePair<string, string>("talk", "Parler ou raccrocher"), new KeyValuePair<string, string>("list", "Ouvrir ou replier la liste"), new KeyValuePair<string, string>("close", "Refuser ou fermer la carte")
         };
 
         public static string KeyLabel(string text) { return Klaybou.Shortcuts.Label(text); }

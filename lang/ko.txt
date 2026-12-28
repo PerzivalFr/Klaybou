@@ -375,17 +375,11 @@ Télécharger	다운로드
 Pas de préférence, choisis pour moi.	선호하는 것이 없으니 대신 골라 주세요.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	이 버전으로 Klaybou를 업데이트할까요? 설정은 그대로 유지됩니다.
 Mettre à jour	업데이트
-J'ai fini. Je t'appelle pour te raconter…	끝났습니다. 알려 드리려고 전화합니다…
-Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	방금 끝낸 일과 나에게 필요한 것을 두 문장으로 소리 내어 말해 줘.
-Je prépare mon résumé…	요약을 준비하는 중…
 M'appeler à la fin d'une tâche	작업이 끝나면 전화하기
-Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude가 한 일을 음성으로 요약하고, 아무 말이 없으면 전화를 끊습니다. 1분 이상 걸린 작업 뒤에만 걸고, Claude 앱을 쓰는 중이면 걸지 않습니다.
-Même pendant un vocal	음성 채팅 중에도
-Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord나 게임이 마이크를 쓰는 중에도 전화합니다. 다른 사람들에게 내 대답이 들립니다.
 Maj	Shift
 Parler ou raccrocher	말하기 또는 끊기
 Ouvrir ou replier la liste	목록 열기 또는 접기
-Fermer la carte affichée	표시된 카드 닫기
+Refuser ou fermer la carte	거절 또는 카드 닫기
 Raccourcis clavier	키보드 단축키
 Retirer	해제
 Appuie sur une touche…	키를 누르세요…
@@ -396,3 +390,16 @@ Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9
 Raccourcis	단축키
 Accessoires et tenues	액세서리와 의상
 Couleur et style	색상과 스타일
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou가 전화하면 받을지 말지 고르세요. “어떻게 됐어?”라고 하면 Claude가 말해 줍니다. 30초가 넘는 작업 뒤에 겁니다.
+Il a fini et t'appelle	끝나서 전화하는 중
+Décrocher	받기
+Pas maintenant	나중에
+Parler	말하기
+Dis « Alors ? »	“어떻게 됐어?”라고 하세요
+Claude te raconte ce qu'il a fait.	Claude가 한 일을 말해 줍니다.
+Avec une sonnerie	벨소리 울리기
+Coupe-la si tu préfères juste voir l'appel dans l'overlay.	오버레이에서 전화를 보기만 하려면 끄세요.
+Notifications	알림
+Appels	통화
+Tokens	토큰
+Pour le plaisir	재미로

@@ -375,17 +375,11 @@ Télécharger	Baixar
 Pas de préférence, choisis pour moi.	Sem preferência, escolha por mim.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Atualizar o Klaybou com esta versão? Suas configurações são mantidas.
 Mettre à jour	Atualizar
-J'ai fini. Je t'appelle pour te raconter…	Terminei. Vou ligar para contar…
-Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	Resuma em voz alta, em duas frases, o que você acabou de terminar e do que precisa de mim.
-Je prépare mon résumé…	Preparando meu resumo…
 M'appeler à la fin d'une tâche	Ligar para mim ao terminar uma tarefa
-Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	O Claude resume em voz alta o que fez e desliga se você não disser nada. Depois de uma tarefa de pelo menos um minuto, e nunca se você estiver no app Claude.
-Même pendant un vocal	Mesmo durante um chat de voz
-Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Também liga quando o Discord ou um jogo usa seu microfone. Os outros vão ouvir sua resposta.
 Maj	Shift
 Parler ou raccrocher	Falar ou desligar
 Ouvrir ou replier la liste	Abrir ou recolher a lista
-Fermer la carte affichée	Fechar o cartão na tela
+Refuser ou fermer la carte	Recusar ou fechar o cartão
 Raccourcis clavier	Atalhos de teclado
 Retirer	Remover
 Appuie sur une touche…	Pressione uma tecla…
@@ -396,3 +390,16 @@ Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9
 Raccourcis	Atalhos
 Accessoires et tenues	Acessórios e looks
 Couleur et style	Cor e estilo
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	O Klaybou liga, e você atende ou não. Diga “e aí?”, e o Claude conta. Depois de uma tarefa de mais de 30 segundos.
+Il a fini et t'appelle	Terminou e está ligando
+Décrocher	Atender
+Pas maintenant	Agora não
+Parler	Falar
+Dis « Alors ? »	Diga “E aí?”
+Claude te raconte ce qu'il a fait.	O Claude conta o que fez.
+Avec une sonnerie	Com toque
+Coupe-la si tu préfères juste voir l'appel dans l'overlay.	Desative se preferir só ver a chamada no overlay.
+Notifications	Notificações
+Appels	Chamadas
+Tokens	Tokens
+Pour le plaisir	Só por diversão

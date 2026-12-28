@@ -46,7 +46,9 @@ namespace Klaybou
 
         public static Level Of(long tokens) { return All.Last(l => tokens >= l.From); }
 
-        public static bool Has(string clip) { return All.Any(l => l.Clip == clip); }
+        public const string Searching = "search";
+
+        public static bool Has(string clip) { return clip == Searching || All.Any(l => l.Clip == clip); }
 
         public int Rank { get { return Array.IndexOf(All, this) + 1; } }
 

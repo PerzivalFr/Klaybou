@@ -5,7 +5,7 @@ import sys
 from PIL import Image
 
 frames, out = sys.argv[1:]
-LEVELS = ("sprout", "balance", "coffee", "jog", "desk", "blaze", "piggy", "strong", "throne", "vault", "cosmos", "rocket", "yacht", "limo", "dragon", "volcano", "monument", "pharaoh", "zen", "blackhole", "hourglass", "abyss", "lab", "colossus", "storm", "phoenix", "diamond", "portal", "worlds", "temple")
+LEVELS = ("sprout", "balance", "coffee", "jog", "desk", "blaze", "piggy", "strong", "throne", "vault", "cosmos", "rocket", "yacht", "limo", "dragon", "volcano", "monument", "pharaoh", "zen", "blackhole", "hourglass", "abyss", "lab", "colossus", "storm", "phoenix", "diamond", "portal", "worlds", "temple", "search")
 os.makedirs(out, exist_ok=True)
 for name in ("enter", "raise", "wave", "happy", "work", "talk", "sleep", "wake", "sigma", "groove", "disco", "rave", "robot", "party", "flip", "confetti", "trophy", "lift", *LEVELS):
     images = [Image.open(p).convert("RGBA") for p in sorted(glob.glob(os.path.join(frames, name + "_*.png")), key=lambda p: int(p[:-4].rsplit("_", 1)[1]))]

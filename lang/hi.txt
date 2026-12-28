@@ -375,17 +375,11 @@ Télécharger	डाउनलोड करें
 Pas de préférence, choisis pour moi.	कोई पसंद नहीं, मेरे लिए आप चुनें।
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Klaybou को इस वर्शन से अपडेट करें? आपकी सेटिंग बनी रहेंगी।
 Mettre à jour	अपडेट करें
-J'ai fini. Je t'appelle pour te raconter…	काम हो गया। बताने के लिए कॉल कर रहा हूँ…
-Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	दो वाक्यों में बोलकर बताओ कि तुमने अभी क्या पूरा किया और तुम्हें मुझसे क्या चाहिए।
-Je prépare mon résumé…	सारांश तैयार कर रहा हूँ…
 M'appeler à la fin d'une tâche	काम पूरा होने पर मुझे कॉल करें
-Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude बोलकर बताता है कि उसने क्या किया, और आप कुछ न कहें तो कॉल काट देता है। कम से कम एक मिनट के काम के बाद, और तब कभी नहीं जब आप Claude ऐप में हों।
-Même pendant un vocal	वॉइस चैट के दौरान भी
-Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord या कोई गेम आपका माइक्रोफ़ोन इस्तेमाल कर रहा हो तब भी कॉल करता है। बाकी लोग आपका जवाब सुनेंगे।
 Maj	Shift
 Parler ou raccrocher	बात करें या कॉल काटें
 Ouvrir ou replier la liste	सूची खोलें या समेटें
-Fermer la carte affichée	दिख रहा कार्ड बंद करें
+Refuser ou fermer la carte	मना करें या कार्ड बंद करें
 Raccourcis clavier	कीबोर्ड शॉर्टकट
 Retirer	हटाएँ
 Appuie sur une touche…	कोई कुंजी दबाएँ…
@@ -396,3 +390,16 @@ Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9
 Raccourcis	शॉर्टकट
 Accessoires et tenues	एक्सेसरी और पोशाकें
 Couleur et style	रंग और स्टाइल
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou आपको कॉल करता है, और आप उठाएँ या नहीं। “तो?” कहें, और Claude बताएगा। 30 सेकंड से लंबे काम के बाद।
+Il a fini et t'appelle	काम पूरा, आपको कॉल कर रहा है
+Décrocher	उठाएँ
+Pas maintenant	अभी नहीं
+Parler	बात करें
+Dis « Alors ? »	“तो?” कहें
+Claude te raconte ce qu'il a fait.	Claude बताएगा कि उसने क्या किया।
+Avec une sonnerie	रिंगटोन के साथ
+Coupe-la si tu préfères juste voir l'appel dans l'overlay.	अगर आप कॉल को सिर्फ़ ओवरले में देखना चाहते हैं तो इसे बंद करें।
+Notifications	सूचनाएँ
+Appels	कॉल
+Tokens	टोकन
+Pour le plaisir	मज़े के लिए

@@ -485,6 +485,17 @@ namespace Klaybou
                     Star(dc, 5, 28, 2 + beat);
                     Star(dc, 43, 30, 3 - beat);
                     break;
+                case "search":
+                    foreach (var spot in new[] { new Point(29, 41), new Point(34, 41), new Point(39, 41), new Point(44, 41), new Point(31.5, 38), new Point(36.5, 38), new Point(41.5, 38), new Point(34, 35), new Point(39, 35) }) Coin(dc, spot.X, spot.Y, 2.6);
+                    me = new Sketch(dc, beat == 0 ? 16 : 18, 43.5, 0.8);
+                    me.Claude(skin, beat == 0 ? Face.Focused : Face.Calm, beat == 0 ? 13 : 18, beat == 0 ? 18 : 14, 0);
+                    double hand = beat == 0 ? 32 : 34, high = beat == 0 ? 0 : -3;
+                    dc.DrawLine(Ui.Pen(Wood, 2.4, true), new Point(hand, 27 + high), new Point(hand + 1.4, 20 + high));
+                    dc.DrawEllipse(Sky, Ui.Pen(Gold, 2, true), new Point(hand + 3, 13.6 + high), 6.2, 6.2);
+                    dc.DrawLine(Ui.Pen(White, 1.4, true), new Point(hand, 12.6 + high), new Point(hand + 2.2, 10 + high));
+                    foreach (var coin in beat == 0 ? new[] { new Point(44, 28), new Point(26, 9) } : new[] { new Point(45, 19), new Point(24, 14) }) Coin(dc, coin.X, coin.Y, 2.2);
+                    Star(dc, beat == 0 ? 45 : 6, beat == 0 ? 8 : 12, 2 + beat);
+                    break;
                 case "temple":
                     for (var k = 0; k < 16; k++)
                     {

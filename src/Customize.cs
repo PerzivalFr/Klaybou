@@ -346,17 +346,24 @@ namespace Klaybou
 
         void AddBehavior(Panel page)
         {
-            Switch(page, "Danser avec la musique", "Quand il travaille et qu'une appli joue de la musique.", Settings.Dances, () => Settings.Dances = !Settings.Dances);
-            Switch(page, "Mode Sigma", "De temps en temps, pendant qu'il travaille.", Settings.Sigma, () => Settings.Sigma = !Settings.Sigma);
+            Section(page, "Notifications");
             Switch(page, "Annoncer les tâches finies", "Une carte s'ouvre quelques secondes à la fin de chaque tâche.", Settings.Toasts, () => Settings.Toasts = !Settings.Toasts);
-            if (Ui.Calls) Switch(page, "M'appeler à la fin d'une tâche", "Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.", Settings.Rings, () => Settings.Rings = !Settings.Rings);
-            if (Ui.Calls && Settings.Rings) Switch(page, "Même pendant un vocal", "Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.", Settings.RingsOver, () => Settings.RingsOver = !Settings.RingsOver);
-            Switch(page, "Afficher les tokens", "La consommation du jour, par session et au total, dans la liste.", Settings.Tokens, () => Settings.Tokens = !Settings.Tokens);
             Switch(page, "Annoncer les mises à jour", "Une fois par jour, il demande à GitHub si une nouvelle version est sortie.", Settings.Updates, () => Settings.Updates = !Settings.Updates);
+            if (Ui.Calls)
+            {
+                Section(page, "Appels");
+                Switch(page, "M'appeler à la fin d'une tâche", "Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.", Settings.Rings, () => Settings.Rings = !Settings.Rings);
+                if (Settings.Rings) Switch(page, "Avec une sonnerie", "Coupe-la si tu préfères juste voir l'appel dans l'overlay.", Settings.Chimes, () => Settings.Chimes = !Settings.Chimes);
+                AddMics(page);
+            }
+            Section(page, "Tokens");
+            Switch(page, "Afficher les tokens", "La consommation du jour, par session et au total, dans la liste.", Settings.Tokens, () => Settings.Tokens = !Settings.Tokens);
             Head(page, "Coût estimé", null);
             Row(page, new[] { Tuple.Create("€", "EUR"), Tuple.Create("$", "USD"), Tuple.Create(Say.It("Masqué"), "none") }.Select(c => Tuple.Create(c.Item1, Prices.Currency == c.Item2, new Action(() => Settings.Money = c.Item2))));
             page.Children.Add(Note("Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies."));
-            if (Ui.Calls) AddMics(page);
+            Section(page, "Pour le plaisir");
+            Switch(page, "Danser avec la musique", "Quand il travaille et qu'une appli joue de la musique.", Settings.Dances, () => Settings.Dances = !Settings.Dances);
+            Switch(page, "Mode Sigma", "De temps en temps, pendant qu'il travaille.", Settings.Sigma, () => Settings.Sigma = !Settings.Sigma);
         }
 
         void AddShortcuts(Panel page)
@@ -427,6 +434,15 @@ namespace Klaybou
             var note = Look.Label(Say.It(text), 12.5, Look.Muted);
             note.TextWrapping = TextWrapping.Wrap;
             return note;
+        }
+
+        static void Section(Panel page, string title)
+        {
+            var label = Look.Label(Say.It(title), 17, Look.Text);
+            label.FontFamily = Look.TitleFont;
+            label.FontWeight = FontWeights.SemiBold;
+            label.Margin = new Thickness(0, page.Children.Count == 0 ? 0 : 26, 0, 4);
+            page.Children.Add(label);
         }
 
         static void Head(Panel page, string title, string detail)

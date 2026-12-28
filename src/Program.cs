@@ -26,7 +26,7 @@ namespace Klaybou
         static readonly TimeSpan SentLength = TimeSpan.FromSeconds(2.5);
         static readonly TimeSpan FeedLength = TimeSpan.FromMinutes(20);
         static readonly TimeSpan FarewellLength = TimeSpan.FromSeconds(4);
-        static readonly TimeSpan ShortestReported = TimeSpan.FromMinutes(1);
+        static readonly TimeSpan ShortestReported = TimeSpan.FromSeconds(30), RingLength = TimeSpan.FromSeconds(20);
 
         readonly string home;
         readonly SessionReader reader;
@@ -36,13 +36,12 @@ namespace Klaybou
         readonly HashSet<string> hidden = new HashSet<string>();
         readonly Dictionary<string, State> previous = new Dictionary<string, State>();
         readonly Dictionary<string, DateTime> began = new Dictionary<string, DateTime>();
-        readonly Dictionary<string, VoiceCall> reports = new Dictionary<string, VoiceCall>();
         readonly Beat animation = new Beat();
         readonly Stopwatch demo = new Stopwatch();
         List<Session> live = new List<Session>();
         Session toast;
         DateTime toastEnd;
-        bool toastIsReply;
+        bool toastIsReply, toastRings;
         VoiceCall call;
         Message message;
         volatile Feed feed;
@@ -95,7 +94,8 @@ namespace Klaybou
             view.Dismissed += c => Dismiss(c.Session);
             view.Opened += Open;
             view.Chosen += s => { if (s.State == State.Waiting) Talk(s); else Open(s); };
-            view.Talked += Talk;
+            view.Talked += s => Talk(s);
+            view.PickedUp += s => Talk(s, true);
             view.HungUp += () => { if (call != null) call.HangUp(); };
             view.Writing += Write;
             view.Submitted += Submit;
@@ -324,16 +324,13 @@ namespace Klaybou
                 State before;
                 var known = previous.TryGetValue(s.Id, out before);
                 if (s.State == State.Working && !(known && (before == State.Working || before == State.Waiting))) began[s.Id] = DateTime.UtcNow;
-                if (known && s.State == State.Done && before != State.Done && !demo.IsRunning && Report(s))
-                {
-                    previous[s.Id] = s.State;
-                    continue;
-                }
-                if (known && s.State == State.Done && before == State.Working && (Settings.Toasts || demo.IsRunning))
+                var rings = known && s.State == State.Done && before == State.Working && Rings(s);
+                if (rings || known && s.State == State.Done && before == State.Working && (Settings.Toasts || demo.IsRunning))
                 {
                     toast = s;
-                    toastEnd = DateTime.UtcNow + ToastLength;
+                    toastEnd = DateTime.UtcNow + (rings ? RingLength : ToastLength);
                     toastIsReply = false;
+                    toastRings = rings;
                 }
                 DateTime asked;
                 if (s.State == State.Done && awaited.TryGetValue(s.Id, out asked) && s.Since > asked)
@@ -342,6 +339,7 @@ namespace Klaybou
                     toast = s;
                     toastEnd = DateTime.UtcNow + ReplyLength;
                     toastIsReply = true;
+                    toastRings = false;
                 }
                 previous[s.Id] = s.State;
             }
@@ -363,6 +361,8 @@ namespace Klaybou
 
             var card = WithAsk(WithItem(CurrentCard(sessions)), sessions);
             shown = card;
+            if (card != null && card.Ringing && Settings.Chimes) Bell.Ring();
+            else Bell.Hush();
             view.Update(sessions, card);
             if (companion != null) companion.Update(sessions, card, view.Music);
             SetPace();
@@ -486,7 +486,7 @@ namespace Klaybou
                 var ended = call.Phase == CallPhase.Ended;
                 if (ended && callEnded == null) callEnded = DateTime.UtcNow;
                 if (callEnded == null || DateTime.UtcNow - callEnded.Value < FarewellLength)
-                    return new Card { Kind = CardKind.Call, Session = call.Session, Status = call.Status, Ended = ended, Level = call.Level, ClaudeTalking = call.ClaudeTalking, Length = call.Length };
+                    return new Card { Kind = CardKind.Call, Session = call.Session, Status = call.Status, Ended = ended, Prompting = call.Prompting, Level = call.Level, ClaudeTalking = call.ClaudeTalking, Length = call.Length };
                 hidden.Remove(AlertKey(call.Session));
                 items.Clear();
                 call = null;
@@ -495,7 +495,7 @@ namespace Klaybou
             if (message != null) return new Card { Kind = CardKind.Write, Session = message.Session, Status = message.Status, Busy = message.Busy || message.Sent };
             var waiting = sessions.LastOrDefault(s => s.State == State.Waiting && !hidden.Contains(AlertKey(s)));
             if (waiting != null) return new Card { Kind = CardKind.Waiting, Session = waiting };
-            return toast != null ? new Card { Kind = CardKind.Done, Session = toast, Reply = toastIsReply } : null;
+            return toast != null ? new Card { Kind = CardKind.Done, Session = toast, Reply = toastIsReply, Ringing = toastRings } : null;
         }
 
         void OnCardClicked(Card card)
@@ -504,13 +504,13 @@ namespace Klaybou
             else if (card.Kind == CardKind.Done) Open(card.Session);
         }
 
-        void Talk(Session s)
+        void Talk(Session s, bool reports = false)
         {
             Leave(s);
             if (s.Link == null || call != null && call.Phase != CallPhase.Ended) return;
             callEnded = null;
             Follow(s);
-            call = new VoiceCall(s, home);
+            call = new VoiceCall(s, home, reports);
             call.Start();
             Render();
         }
@@ -524,7 +524,7 @@ namespace Klaybou
             else
             {
                 var target = Partner();
-                if (target != null) Talk(target);
+                if (target != null) Talk(target, shown != null && shown.Ringing);
             }
             Render();
         }
@@ -545,23 +545,11 @@ namespace Klaybou
             else view.Expanded = false;
         }
 
-        bool Report(Session s)
+        bool Rings(Session s)
         {
-            VoiceCall earlier;
-            if (reports.TryGetValue(s.Id, out earlier))
-            {
-                reports.Remove(s.Id);
-                // Ce tour-ci n'était que le résumé demandé par Klaybou.
-                if (earlier.Asked) return true;
-            }
             DateTime start;
-            if (!Settings.Rings || test || !s.CanTalk || !began.TryGetValue(s.Id, out start) || DateTime.UtcNow - start < ShortestReported) return false;
-            if (call != null && call.Phase != CallPhase.Ended || message != null || ClaudeApp.IsInFront() || Microphone.UsedByClaude() || !Settings.RingsOver && Microphone.UsedByOthers()) return false;
-            Follow(s);
-            callEnded = null;
-            reports[s.Id] = call = new VoiceCall(s, home, true);
-            call.Start();
-            return true;
+            return Settings.Rings && !test && !demo.IsRunning && s.CanTalk && began.TryGetValue(s.Id, out start) && DateTime.UtcNow - start > ShortestReported
+                && (call == null || call.Phase == CallPhase.Ended) && message == null && !ClaudeApp.IsInFront() && !Microphone.UsedByClaude();
         }
 
         void Leave(Session s)

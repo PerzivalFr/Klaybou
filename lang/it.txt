@@ -375,17 +375,11 @@ Télécharger	Scarica
 Pas de préférence, choisis pour moi.	Nessuna preferenza, scegli tu per me.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Aggiornare Klaybou con questa versione? Le impostazioni restano.
 Mettre à jour	Aggiorna
-J'ai fini. Je t'appelle pour te raconter…	Ho finito. Ti chiamo per raccontarti…
-Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	Riassumimi ad alta voce, in due frasi, cosa hai appena finito e di cosa hai bisogno da me.
-Je prépare mon résumé…	Preparo il riassunto…
 M'appeler à la fin d'une tâche	Chiamarmi alla fine di un'attività
-Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude ti riassume a voce cosa ha fatto, poi riaggancia se non dici nulla. Dopo un'attività di almeno un minuto, e mai se sei nell'app Claude.
-Même pendant un vocal	Anche durante una chat vocale
-Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Ti chiama anche quando Discord o un gioco usa il microfono. Gli altri sentiranno la tua risposta.
 Maj	Maiusc
 Parler ou raccrocher	Parlare o riagganciare
 Ouvrir ou replier la liste	Aprire o chiudere l'elenco
-Fermer la carte affichée	Chiudere la scheda visibile
+Refuser ou fermer la carte	Rifiutare o chiudere la scheda
 Raccourcis clavier	Scorciatoie da tastiera
 Retirer	Rimuovi
 Appuie sur une touche…	Premi un tasto…
@@ -396,3 +390,16 @@ Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9
 Raccourcis	Scorciatoie
 Accessoires et tenues	Accessori e completi
 Couleur et style	Colore e stile
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou ti chiama e tu rispondi o no. Di' «allora?» e Claude ti racconta. Dopo un'attività di più di 30 secondi.
+Il a fini et t'appelle	Ha finito e ti chiama
+Décrocher	Rispondi
+Pas maintenant	Non ora
+Parler	Parla
+Dis « Alors ? »	Di' «Allora?»
+Claude te raconte ce qu'il a fait.	Claude ti racconta cosa ha fatto.
+Avec une sonnerie	Con suoneria
+Coupe-la si tu préfères juste voir l'appel dans l'overlay.	Disattivala se preferisci solo vedere la chiamata nell'overlay.
+Notifications	Notifiche
+Appels	Chiamate
+Tokens	Token
+Pour le plaisir	Per divertimento

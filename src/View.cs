@@ -21,7 +21,7 @@ namespace Klaybou
         public double Level;
         public bool ClaudeTalking;
         public TimeSpan Length;
-        public bool Busy, Reply;
+        public bool Busy, Reply, Ringing, Prompting;
         public Shared Item;
         public int Position, Total;
         public Ask Ask;
@@ -31,12 +31,12 @@ namespace Klaybou
         public bool Answerable { get { return Ask != null || Permit != null; } }
 
         public string ItemKey { get { return Item == null ? "" : Item.Id + Position + "/" + Total; } }
-        public string Key { get { return Kind + "|" + Session.Id + "|" + (Kind == CardKind.Call ? Ended.ToString() : Kind == CardKind.Write || Kind == CardKind.Share ? "" : Session.Detail); } }
+        public string Key { get { return Kind + "|" + Session.Id + "|" + (Kind == CardKind.Call ? Ended + "/" + Prompting : Kind == CardKind.Write || Kind == CardKind.Share ? "" : Ringing + Session.Detail); } }
     }
 
     public class OverlayView : Canvas
     {
-        public const double FullWidth = 1040, SmallWidth = 640, FullHeight = 920, SmallHeight = 72;
+        public const double FullWidth = 1040, SmallWidth = 780, FullHeight = 920, SmallHeight = 72;
         const double HeaderHeight = 40;
         static readonly FontFamily Code = new FontFamily("Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace");
         const int RecentIdle = 3;
@@ -56,6 +56,7 @@ namespace Klaybou
         public event Action<Ask> Confirmed = delegate { };
         public event Action<Ask> Skipped = delegate { };
         public event Action<Ask> Reconsidered = delegate { };
+        public event Action<Session> PickedUp = delegate { };
         public event Action<Permit, bool> Decided = delegate { };
         public event Action<int> ItemTurned = delegate { };
         public event Action Customizing = delegate { };
@@ -176,7 +177,7 @@ namespace Klaybou
 
         public bool Moving { get { return fade < 1 || !width.Resting || !height.Resting || !radius.Resting; } }
 
-        double OpenWidth { get { return card != null && card.Item != null ? 900 : card != null && card.Ask != null ? 660 : Settings.Free ? 420 : 536; } }
+        double OpenWidth { get { return card != null && card.Item != null ? 900 : Settings.Free && (card == null || card.Ask == null) ? 500 : 660; } }
 
         public bool NeedsWidth { get { return card != null && (card.Item != null || card.Ask != null) || width.Value > SmallWidth - 60; } }
 
@@ -362,7 +363,7 @@ namespace Klaybou
             status = length = null;
             wave = null;
 
-            var clips = c.Kind == CardKind.Waiting || c.Kind == CardKind.Write || c.Kind == CardKind.Share ? new[] { "enter", "raise", "wave" } : c.Kind == CardKind.Done ? new[] { "enter", Actor.NextFinale() } : new[] { "talk" };
+            var clips = c.Kind == CardKind.Waiting || c.Kind == CardKind.Write || c.Kind == CardKind.Share || c.Ringing ? new[] { "enter", "raise", "wave" } : c.Kind == CardKind.Done ? new[] { "enter", Actor.NextFinale() } : new[] { "talk" };
             if (Settings.Free) large = null;
             else if (arriving || large == null || c.Kind != CardKind.Call) large = new Mascot(176, clips) { Margin = new Thickness(0, -36, 0, Settings.Flat ? 0 : -18), VerticalAlignment = VerticalAlignment.Bottom };
             else if (large.Parent is Panel) ((Panel)large.Parent).Children.Remove(large);
@@ -376,7 +377,7 @@ namespace Klaybou
             else
             {
                 texts.Children.Add(title);
-                var line = Look.Label(c.Kind == CardKind.Waiting ? Say.It("A besoin de toi") : c.Kind == CardKind.Share ? Say.It("Te montre quelque chose") : Say.It("Vient de finir"), 13, c.Kind == CardKind.Waiting ? Look.Clay : c.Kind == CardKind.Share ? Look.Blue : Look.Green);
+                var line = Look.Label(c.Kind == CardKind.Waiting ? Say.It("A besoin de toi") : c.Kind == CardKind.Share ? Say.It("Te montre quelque chose") : Say.It(c.Ringing ? "Il a fini et t'appelle" : "Vient de finir"), 13, c.Kind == CardKind.Waiting ? Look.Clay : c.Kind == CardKind.Share ? Look.Blue : Look.Green);
                 line.FontWeight = FontWeights.SemiBold;
                 line.Margin = new Thickness(0, 1, 0, 0);
                 texts.Children.Add(line);
@@ -392,19 +393,32 @@ namespace Klaybou
                 {
                     if (s.CanTalk && c.Answerable)
                     {
-                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c), TalkKey));
+                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c), Cap("talk")));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
                     else if (s.CanTalk)
                     {
-                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Clicked(c), TalkKey));
+                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Clicked(c), Cap("talk")));
                         actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
                     else actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Opened(s)));
                 }
-                else if (c.Kind == CardKind.Done) actions.Children.Add(Look.Button(null, Say.It("Voir le résultat"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
-                if (s.CanTalk && c.Kind != CardKind.Waiting) actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
+                else if (c.Ringing)
+                {
+                    actions.Children.Add(Look.Button("\uE720", Say.It("Décrocher"), Look.Ink, Look.ClayFill, Look.ClayHover, () => PickedUp(s), Cap("talk")));
+                    actions.Children.Add(Look.Button("\uE778", Say.It("Pas maintenant"), Look.Text, Look.Glass, Look.GlassHover, () => Dismissed(c), Cap("close")));
+                }
+                else if (c.Kind == CardKind.Done)
+                {
+                    if (s.CanTalk)
+                    {
+                        actions.Children.Add(Look.Button("\uE720", Say.It("Parler"), Look.Text, Look.Glass, Look.GlassHover, () => Talked(s), Cap("talk")));
+                        actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
+                    }
+                    actions.Children.Add(Look.Button(null, Say.It(s.CanTalk ? "Ouvrir" : "Voir le résultat"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
+                }
+                else if (s.CanTalk && c.Kind != CardKind.Waiting) actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
                 foreach (var button in actions.Children.OfType<Border>()) button.Margin = new Thickness(0, 0, 8, 8);
                 texts.Children.Add(actions);
             }
@@ -432,13 +446,10 @@ namespace Klaybou
         }
 
         // Une combinaison trop longue ferait déborder le bouton : elle reste lisible dans les réglages.
-        static string TalkKey
+        static string Cap(string name)
         {
-            get
-            {
-                var key = Ui.KeyLabel(Settings.Keys["talk"]);
-                return key.Length > 12 ? "" : key;
-            }
+            var key = Ui.KeyLabel(Settings.Keys[name]);
+            return key.Length > 14 ? "" : key;
         }
 
         void AddCall(Panel texts, TextBlock title, Card c)
@@ -456,13 +467,23 @@ namespace Klaybou
             }
             top.Children.Add(title);
             texts.Children.Add(top);
+            if (c.Prompting)
+            {
+                var cue = Look.Label(Say.It("Dis « Alors ? »"), 28, Look.Clay);
+                cue.FontFamily = Look.TitleFont;
+                cue.FontWeight = FontWeights.Bold;
+                cue.TextWrapping = TextWrapping.Wrap;
+                cue.Margin = new Thickness(0, 6, 0, 0);
+                texts.Children.Add(cue);
+            }
             status = Paragraph(c.Status);
             status.Margin = new Thickness(0, 2, 0, 0);
+            if (c.Prompting) status.FontSize = 15;
             texts.Children.Add(status);
             if (c.Ended) return;
 
             var row = new DockPanel { Margin = new Thickness(0, 14, -8, 0) };
-            var hang = Look.Button("\uE778", Say.It("Raccrocher"), Look.Snow, Look.Red, Look.RedHover, () => HungUp(), TalkKey);
+            var hang = Look.Button("\uE778", Say.It("Raccrocher"), Look.Snow, Look.Red, Look.RedHover, () => HungUp(), Cap("talk"));
             hang.Margin = new Thickness(0);
             DockPanel.SetDock(hang, Dock.Right);
             row.Children.Add(hang);
@@ -621,7 +642,7 @@ namespace Klaybou
             {
                 var state = Look.Label(said, 13, Look.Soft);
                 state.TextWrapping = TextWrapping.Wrap;
-                state.MaxWidth = 380;
+                state.MaxWidth = 360;
                 state.VerticalAlignment = VerticalAlignment.Center;
                 state.Margin = new Thickness(4, 0, 0, 0);
                 bottom.Children.Add(state);

@@ -1312,7 +1312,39 @@ def temple(s):
     return frame
 
 
-SCENES = {f.__name__: f for f in (sprout, balance, coffee, jog, desk, blaze, piggy, strong, throne, vault, cosmos, rocket, yacht, limo, dragon, volcano, monument, pharaoh, zen, blackhole, hourglass, abyss, lab, colossus, storm, phoenix, diamond, portal, worlds, temple)}
+def search(s):
+    s.zoom(0.82, 0.03)
+    s.heap(0.50, -0.10, 0.50, 0.30, 110, 5)
+    s.stack(-0.90, 0.02, 4, 2)
+    s.stack(0.98, 0.34, 7, 3)
+    grip = s.grip(1)
+    glass = empty("magnifier", (-0.13, -0.20, 0.17), grip)
+    cone(0.040, 0.034, 0.30, (0, 0, -0.02), s.wood, glass)
+    cone(0.044, 0.044, 0.05, (0, 0, 0.15), s.amber, glass)
+    hoop = ring(0.235, 0.036, (1, 1, 1), (0, 0, 0.41), s.gold, glass)
+    hoop.rotation_euler = (math.pi / 2, 0, 0)
+    pane = material("pane", (0.55, 0.85, 1.0), 0.05, 0, 1)
+    pane.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.30
+    lens = ball((0.44, 0.05, 0.44), (0, 0, 0.41), pane, glass)
+    glint = ball((0.05, 0.03, 0.15), (-0.11, -0.05, 0.50), s.spark, glass)
+    glint.rotation_euler = (0, math.radians(35), 0)
+    flying = [(s.coin((0, 0, -9), size=0.95), k / 5, side, reach) for k, (side, reach) in enumerate(((1, 0.52), (-1, 0.55), (1, 0.30), (-1, 0.80), (1, 0.62)))]
+    s.twinkle([(0.66, -0.62, -0.10, 0.0, 0.8), (0.30, -0.62, -0.24, 0.45, 0.7), (0.98, -0.10, 0.02, 0.7, 0.6)])
+
+    def frame(i, t):
+        look = wave(t)
+        right = 16 + 12 * wave(t, 2, 0.1)
+        s.pose(scale=0.98, slide=-0.24 + 0.08 * look, lift=0.03 + 0.05 * abs(wave(t, 2)), depth=0.12, turn=9 + 8 * look, tilt=6 + 4 * wave(t, 2), left=30 + 30 * wave(t, 2, 0.3), right=right, squash=1 + 0.02 * wave(t, 4), eyes=blink(i, 40), smile=i in range(26, 34))
+        grip.rotation_euler = (0, math.radians(right * 0.6 - 4), 0)
+        for piece, phase, side, reach in flying:
+            life = (2 * t + phase) % 1
+            piece.location = (0.50 + side * reach * life, (0.55 if side < 0 else -0.12 - 0.25 * life), -0.25 + 4.0 * life * (1 - life) * 0.80 - 0.25 * life)
+            piece.rotation_euler = (TAU * life + phase, side * TAU * life, 0)
+            piece.scale = (0.95 * max(0.001, min(1, 9 * life, 7 * (1 - life))),) * 3
+    return frame
+
+
+SCENES = {f.__name__: f for f in (sprout, balance, coffee, jog, desk, blaze, piggy, strong, throne, vault, cosmos, rocket, yacht, limo, dragon, volcano, monument, pharaoh, zen, blackhole, hourglass, abyss, lab, colossus, storm, phoenix, diamond, portal, worlds, temple, search)}
 
 
 def main():

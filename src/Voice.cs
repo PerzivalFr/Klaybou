@@ -18,7 +18,6 @@ namespace Klaybou
         static readonly TimeSpan SilenceLimit = TimeSpan.FromSeconds(30);
         static readonly TimeSpan SilenceLimitWithItem = TimeSpan.FromSeconds(60);
         static readonly TimeSpan Countdown = TimeSpan.FromSeconds(10);
-        static readonly TimeSpan Warning = TimeSpan.FromSeconds(3), ReportWait = TimeSpan.FromSeconds(75), SilenceAfterReport = TimeSpan.FromSeconds(15);
 
         public readonly Session Session;
         public volatile CallPhase Phase = CallPhase.Connecting;
@@ -32,19 +31,20 @@ namespace Klaybou
 
         string Invitation
         {
-            get { return ItemOpen ? Say.It("Dis « c'est bon » pour fermer, ou « raccroche ».") : Session.State == State.Waiting ? Say.It("Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.") : Say.It("Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien."); }
+            get { return ItemOpen ? Say.It("Dis « c'est bon » pour fermer, ou « raccroche ».") : Prompting ? Say.It("Claude te raconte ce qu'il a fait.") : reports || Session.State == State.Waiting ? Say.It("Je t'écoute. Dis « c'est bon » pour raccrocher, ou ne dis plus rien.") : Say.It("Demande-moi où j'en suis. Dis « c'est bon » pour raccrocher, ou ne dis plus rien."); }
         }
 
         readonly string home;
         readonly bool reports;
-        public volatile bool Asked;
+        volatile bool talked;
+
+        public bool Prompting { get { return reports && !talked && !ItemOpen && Phase == CallPhase.Live; } }
 
         public VoiceCall(Session session, string home, bool reports = false)
         {
             Session = session;
             this.home = home;
             this.reports = reports;
-            if (reports) Status = Say.It("J'ai fini. Je t'appelle pour te raconter…");
         }
 
         public void Start()
@@ -63,8 +63,6 @@ namespace Klaybou
             try
             {
                 Log(reports ? "call to report" : "call requested");
-                for (var until = DateTime.UtcNow + Warning; reports && DateTime.UtcNow < until; Thread.Sleep(80))
-                    if (hangUp) { End(Say.It("Annulé.")); return; }
                 using (var app = ClaudeApp.Connect(Log))
                 {
                     if (app == null) { End(Say.It("L'app Claude n'est pas ouverte.")); return; }
@@ -75,12 +73,6 @@ namespace Klaybou
                         Status = Say.It("J'ouvre l'appel…");
                     }
                     if (hangUp) { End(Say.It("Annulé.")); return; }
-                    if (reports)
-                    {
-                        var refusal = app.Report(Session, Say.It("Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part."));
-                        if (refusal != null) { End(refusal); return; }
-                        Asked = true;
-                    }
                     var mic = Mics.Chosen;
                     if (mic != null) Log(Mics.Route("claude", mic) ? "microphone chosen" : "microphone not changed");
                     var problem = app.StartCall(Session);
@@ -110,11 +102,9 @@ namespace Klaybou
                 Log(!hearing ? "no microphone" : ear.Understands ? "listening" : "listening, level only");
                 var lastVoice = DateTime.UtcNow;
                 var lastClaude = DateTime.MinValue;
-                var opened = DateTime.UtcNow;
-                var told = !reports;
                 var lastCheck = DateTime.UtcNow;
                 var hadItem = false;
-                var answered = false;
+                var claudeTicks = 0;
                 var subtitles = new Subtitles(home, Session.Id);
                 var orders = new Orders();
                 DateTime? farewell = null;
@@ -137,15 +127,20 @@ namespace Klaybou
                     var peak = speaker.Peak();
                     var claude = peak > 0.01f;
                     if (claude) lastClaude = lastVoice = now;
-                    told |= claude;
                     ClaudeTalking = claude;
+                    // Le petit son d'ouverture de l'appel ne compte pas comme une réponse.
+                    if (claude && ++claudeTicks > 10) talked = true;
                     Level = claude ? Math.Min(1, peak * 2.2f) : ear.Level;
                     if (now - lastRead > TimeSpan.FromSeconds(0.4))
                     {
                         lastRead = now;
                         foreach (var said in subtitles.Poll())
                         {
-                            if (now - said.At < TimeSpan.FromSeconds(5)) lastVoice = now;
+                            if (now - said.At < TimeSpan.FromSeconds(5))
+                            {
+                                lastVoice = now;
+                                talked = true;
+                            }
                             var order = orders.Judge(said, now, ItemOpen);
                             if (order == Order.None)
                             {
@@ -216,15 +211,8 @@ namespace Klaybou
                         continue;
                     }
 
-                    if (!told && now - opened < ReportWait)
-                    {
-                        Status = Say.It("Je prépare mon résumé…");
-                        lastVoice = now;
-                        continue;
-                    }
                     var silence = now - lastVoice;
-                    if (ear.IsSpeech) answered = true;
-                    var limit = ItemOpen ? SilenceLimitWithItem : reports && !answered ? SilenceAfterReport : SilenceLimit;
+                    var limit = ItemOpen ? SilenceLimitWithItem : SilenceLimit;
                     if (silence >= limit) { Log("silence"); return true; }
                     Status = silence >= limit - Countdown
                         ? string.Format(Say.It("Plus personne ? Je raccroche dans {0} s."), Math.Ceiling((limit - silence).TotalSeconds))

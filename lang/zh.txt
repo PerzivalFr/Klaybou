@@ -375,17 +375,11 @@ Télécharger	下载
 Pas de préférence, choisis pour moi.	没有偏好，请替我选择。
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	用这个版本更新 Klaybou 吗？你的设置会保留。
 Mettre à jour	更新
-J'ai fini. Je t'appelle pour te raconter…	我完成了，打电话告诉你…
-Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	请用两句话大声告诉我你刚完成了什么，以及需要我做什么。
-Je prépare mon résumé…	正在准备总结…
 M'appeler à la fin d'une tâche	任务完成后给我打电话
-Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude 会用语音总结它做了什么，如果你不说话就会挂断。仅在至少一分钟的任务之后，并且在你使用 Claude 应用时绝不拨打。
-Même pendant un vocal	语音聊天时也可以
-Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	当 Discord 或游戏正在使用你的麦克风时也会打来。其他人会听到你的回答。
 Maj	Shift
 Parler ou raccrocher	通话或挂断
 Ouvrir ou replier la liste	展开或收起列表
-Fermer la carte affichée	关闭当前卡片
+Refuser ou fermer la carte	拒接或关闭卡片
 Raccourcis clavier	键盘快捷键
 Retirer	移除
 Appuie sur une touche…	请按一个键…
@@ -396,3 +390,16 @@ Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9
 Raccourcis	快捷键
 Accessoires et tenues	配饰和套装
 Couleur et style	颜色和风格
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou 会给你打电话，接不接由你决定。说“怎么样？”，Claude 就会告诉你。仅在超过 30 秒的任务之后。
+Il a fini et t'appelle	已完成，正在呼叫你
+Décrocher	接听
+Pas maintenant	现在不
+Parler	通话
+Dis « Alors ? »	说“怎么样？”
+Claude te raconte ce qu'il a fait.	Claude 会告诉你它做了什么。
+Avec une sonnerie	播放铃声
+Coupe-la si tu préfères juste voir l'appel dans l'overlay.	如果只想在悬浮窗里看到来电，请关闭。
+Notifications	通知
+Appels	通话
+Tokens	Token
+Pour le plaisir	趣味
