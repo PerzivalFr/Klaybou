@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Avalonia.Controls.Platform;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
@@ -19,17 +20,34 @@ public abstract class Drawn : Control
 
 public class Pane : Window
 {
+    const int MoveTime = 250;
+    PixelPoint aim;
+    long aimed = -MoveTime;
+
+    // Sous X11, Position garde l'ancienne valeur tant que la fenêtre n'a pas bougé : régler Top annulait Left.
+    PixelPoint Aim
+    {
+        get => Environment.TickCount64 - aimed < MoveTime ? aim : Position;
+        set
+        {
+            aimed = Environment.TickCount64;
+            Position = aim = value;
+        }
+    }
+
     public double Left
     {
-        get => Position.X / DesktopScaling;
-        set => Position = Position.WithX((int)Math.Round(value * DesktopScaling));
+        get => Aim.X / DesktopScaling;
+        set => Aim = Aim.WithX((int)Math.Round(value * DesktopScaling));
     }
 
     public double Top
     {
-        get => Position.Y / DesktopScaling;
-        set => Position = Position.WithY((int)Math.Round(value * DesktopScaling));
+        get => Aim.Y / DesktopScaling;
+        set => Aim = Aim.WithY((int)Math.Round(value * DesktopScaling));
     }
+
+    public Vector Late => new((Position.X - Aim.X) / DesktopScaling, (Position.Y - Aim.Y) / DesktopScaling);
 }
 
 public class Glyph : Avalonia.Controls.Shapes.Path
@@ -87,9 +105,23 @@ public static class Ui
 
     public static Screen Primary => Any?.Screens.Primary ?? Any?.Screens.All.FirstOrDefault();
 
-    public static Rect Room => Scaled(Primary?.WorkingArea);
+    public static Rect Room => Scaled(Primary is { } screen ? Free(screen) : null);
 
     public static Rect Whole => Scaled(Primary?.Bounds);
+
+    // X11 n'annonce qu'une zone libre pour tous les écrans : le panneau d'un voisin moins haut coupait le nôtre bien trop tôt.
+    static PixelRect Free(Screen screen)
+    {
+        PixelRect whole = screen.Bounds, free = screen.WorkingArea;
+        if (!OperatingSystem.IsLinux() || Any.Screens.ScreenCount < 2) return free;
+        if (free.Width <= 0 || free.Height <= 0) return whole;
+        var others = Any.Screens.All.Select(s => s.Bounds).Where(b => b != whole).ToList();
+        int left = Panel(-whole.X, -free.X, others.Select(o => -o.X)), top = Panel(-whole.Y, -free.Y, others.Select(o => -o.Y));
+        int right = Panel(whole.Right, free.Right, others.Select(o => o.Right)), bottom = Panel(whole.Bottom, free.Bottom, others.Select(o => o.Bottom));
+        return new PixelRect(whole.X + left, whole.Y + top, whole.Width - left - right, whole.Height - top - bottom);
+    }
+
+    static int Panel(int edge, int free, IEnumerable<int> others) => others.Where(o => o >= free && o < edge).Select(o => o - free).DefaultIfEmpty(edge - free).Min();
 
     static Rect Scaled(PixelRect? area)
     {
@@ -105,6 +137,8 @@ public static class Ui
         window.ShowActivated = false;
         window.Topmost = true;
         window.WindowStartupLocation = WindowStartupLocation.Manual;
+        // KDE ramène une fenêtre ordinaire dans la zone libre commune à tous les écrans, loin du bas du nôtre et jamais sur la barre des tâches.
+        if (OperatingSystem.IsLinux()) X11Properties.SetNetWmWindowType(window, X11NetWmWindowType.Dock);
     }
 
     public static void Dialog(Window window)
@@ -154,14 +188,15 @@ public static class Ui
     public static void OnDrag(Control target, Action<Point> press, Action<Point> move, Action release)
     {
         var held = false;
+        Point At(PointerEventArgs e) => TopLevel.GetTopLevel(target) is Pane pane ? pane.TranslatePoint(e.GetPosition(pane) + pane.Late, target) ?? e.GetPosition(target) : e.GetPosition(target);
         target.PointerPressed += (_, e) =>
         {
             if (!Left(e, target)) return;
             held = e.Handled = true;
             e.Pointer.Capture(target);
-            press(e.GetPosition(target));
+            press(At(e));
         };
-        target.PointerMoved += (_, e) => { if (held) move(e.GetPosition(target)); };
+        target.PointerMoved += (_, e) => { if (held) move(At(e)); };
         target.PointerReleased += (_, e) =>
         {
             if (!held) return;
@@ -227,8 +262,12 @@ public static class Ui
     {
         scene.Measure(new Size(width, height));
         scene.Arrange(new Rect(0, 0, width, height));
-        var picture = new RenderTargetBitmap(new PixelSize((int)(width * sharpness), (int)(height * sharpness)), new Vector(96 * sharpness, 96 * sharpness));
-        picture.Render(scene);
+        using var drawn = new RenderTargetBitmap(new PixelSize((int)(width * sharpness), (int)(height * sharpness)), new Vector(96 * sharpness, 96 * sharpness));
+        drawn.Render(scene);
+        // Affichée telle quelle, une image de plus de 96 points par pouce serait agrandie et coupée.
+        var picture = new WriteableBitmap(drawn.PixelSize, new Vector(96, 96), drawn.Format, drawn.AlphaFormat);
+        using var target = picture.Lock();
+        drawn.CopyPixels(target);
         return picture;
     }
 
