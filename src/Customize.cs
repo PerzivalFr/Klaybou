@@ -80,7 +80,7 @@ namespace Klaybou
 
         void Build()
         {
-            Title = string.Format(Say.It("Personnaliser {0}"), Settings.Name);
+            Title = string.Format(Say.It("Paramètres de {0}"), Settings.Name);
             Resources = ScrollStyle.Load();
             Look.Detach(model);
             Look.Detach(name);

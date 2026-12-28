@@ -26,7 +26,7 @@ namespace Klaybou
         {
             new[] { "\uE76C", "Clique sur une session", "Elle s'ouvre dans l'app Claude." },
             new[] { "\uE9D2", "Le graphique", "Tes tokens, et le Klaybou qui va avec." },
-            new[] { "\uE790", "La palette, ou un clic droit", "Nom, couleur, accessoires, position et lancement." }
+            new[] { "\uE713", "L'engrenage, ou un clic droit", "Personnage, affichage, démarrage et comportement." }
         };
 
         public static void Fill(Panel page, Action<Panel, string, string> head)

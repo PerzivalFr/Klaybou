@@ -304,7 +304,7 @@ namespace Klaybou
             if (withMascot && Expanded)
             {
                 if (Settings.Free) row.Margin = new Thickness(64, 0, 0, 0);
-                bar.Children.Add(Look.HeaderButton("\uE790", Say.It("Personnaliser"), 14, () => Customizing()));
+                bar.Children.Add(Look.HeaderButton("\uE713", Say.It("Paramètres"), 14, () => Customizing()));
                 if (Settings.Tokens) bar.Children.Add(Look.HeaderButton("\uE9D2", Say.It("Voir mes tokens"), 46, () => Counting()));
             }
             header.Child = bar;
@@ -386,17 +386,18 @@ namespace Klaybou
                     texts.Children.Add(detail);
                 }
 
-                var actions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
+                // La colonne de la croix est libre à cette hauteur ; au-delà, les boutons passent à la ligne.
+                var actions = new WrapPanel { Margin = new Thickness(0, 14, -48, -8) };
                 if (c.Kind == CardKind.Waiting)
                 {
                     if (s.CanTalk && c.Answerable)
                     {
-                        actions.Children.Add(Look.Button("\uE720", Hinted("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c)));
+                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Text, Look.Glass, Look.GlassHover, () => Clicked(c), TalkKey));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
                     else if (s.CanTalk)
                     {
-                        actions.Children.Add(Look.Button("\uE720", Hinted("Répondre"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Clicked(c)));
+                        actions.Children.Add(Look.Button("\uE720", Say.It("Répondre"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Clicked(c), TalkKey));
                         actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
@@ -404,6 +405,7 @@ namespace Klaybou
                 }
                 else if (c.Kind == CardKind.Done) actions.Children.Add(Look.Button(null, Say.It("Voir le résultat"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                 if (s.CanTalk && c.Kind != CardKind.Waiting) actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
+                foreach (var button in actions.Children.OfType<Border>()) button.Margin = new Thickness(0, 0, 8, 8);
                 texts.Children.Add(actions);
             }
 
@@ -429,10 +431,14 @@ namespace Klaybou
             return grid;
         }
 
-        static string Hinted(string action)
+        // Une combinaison trop longue ferait déborder le bouton : elle reste lisible dans les réglages.
+        static string TalkKey
         {
-            var key = Ui.KeyLabel(Settings.Keys["talk"]);
-            return Say.It(action) + (key == "" ? "" : "  ·  " + key);
+            get
+            {
+                var key = Ui.KeyLabel(Settings.Keys["talk"]);
+                return key.Length > 12 ? "" : key;
+            }
         }
 
         void AddCall(Panel texts, TextBlock title, Card c)
@@ -441,6 +447,9 @@ namespace Klaybou
             if (!c.Ended)
             {
                 length = Look.Label("0:00", 13, Look.Muted);
+                length.Margin = new Thickness(12, 0, 0, 0);
+                length.MinWidth = 44;
+                length.TextAlignment = TextAlignment.Right;
                 Ui.Tabular(length);
                 DockPanel.SetDock(length, Dock.Right);
                 top.Children.Add(length);
@@ -453,11 +462,11 @@ namespace Klaybou
             if (c.Ended) return;
 
             var row = new DockPanel { Margin = new Thickness(0, 14, -8, 0) };
-            var hang = Look.Button("\uE778", Hinted("Raccrocher"), Look.Snow, Look.Red, Look.RedHover, () => HungUp());
+            var hang = Look.Button("\uE778", Say.It("Raccrocher"), Look.Snow, Look.Red, Look.RedHover, () => HungUp(), TalkKey);
             hang.Margin = new Thickness(0);
             DockPanel.SetDock(hang, Dock.Right);
             row.Children.Add(hang);
-            wave = new VoiceWave { VerticalAlignment = VerticalAlignment.Center };
+            wave = new VoiceWave { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
             row.Children.Add(wave);
             texts.Children.Add(row);
         }

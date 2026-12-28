@@ -379,7 +379,7 @@ public class App : Application
             Settings.Changed += () => item.Header = Say.It(label);
             menu.Add(item);
         }
-        Add("Personnaliser", window.Customize);
+        Add("Paramètres", window.Customize);
         Add("Voir mes tokens", window.ShowTokens);
         Add("Que lui demander ?", window.ShowGuide);
         Add("Lancer la démo", window.StartDemo);

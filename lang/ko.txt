@@ -126,8 +126,8 @@ Parler à Claude	Claude와 말하기
 Écrire à Claude	Claude에게 쓰기
 à l'instant	방금
 {0} dort	{0} 자는 중
-Personnaliser	꾸미기
-Personnaliser {0}	{0} 꾸미기
+Paramètres	설정
+Paramètres de {0}	{0} 설정
 Personnage	캐릭터
 Affichage	화면
 Démarrage	시작
@@ -211,8 +211,8 @@ Clique sur une session	세션 클릭
 Elle s'ouvre dans l'app Claude.	Claude 앱에서 열려요.
 Le graphique	차트
 Tes tokens, et le Klaybou qui va avec.	내 토큰과 거기에 어울리는 Klaybou.
-La palette, ou un clic droit	팔레트 또는 오른쪽 클릭
-Nom, couleur, accessoires, position et lancement.	이름, 색상, 액세서리, 위치, 시작.
+L'engrenage, ou un clic droit	톱니바퀴 또는 오른쪽 클릭
+Personnage, affichage, démarrage et comportement.	캐릭터, 화면, 시작, 동작.
 Voir mes tokens	내 토큰 보기
 Tes tokens	내 토큰
 tokens depuis le {0}	{0}부터의 토큰

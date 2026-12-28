@@ -126,8 +126,8 @@ Parler à Claude	Parla con Claude
 Écrire à Claude	Scrivi a Claude
 à l'instant	adesso
 {0} dort	{0} dorme
-Personnaliser	Personalizza
-Personnaliser {0}	Personalizza {0}
+Paramètres	Impostazioni
+Paramètres de {0}	Impostazioni di {0}
 Personnage	Aspetto
 Affichage	Schermo
 Démarrage	Avvio
@@ -211,8 +211,8 @@ Clique sur une session	Clicca su una sessione
 Elle s'ouvre dans l'app Claude.	Si apre nell'app Claude.
 Le graphique	Il grafico
 Tes tokens, et le Klaybou qui va avec.	I tuoi token e il Klaybou che si meritano.
-La palette, ou un clic droit	La tavolozza, o un clic destro
-Nom, couleur, accessoires, position et lancement.	Nome, colore, accessori, posizione e avvio.
+L'engrenage, ou un clic droit	L'ingranaggio, o un clic destro
+Personnage, affichage, démarrage et comportement.	Personaggio, schermo, avvio e comportamento.
 Voir mes tokens	Vedi i miei token
 Tes tokens	I tuoi token
 tokens depuis le {0}	token dal {0}

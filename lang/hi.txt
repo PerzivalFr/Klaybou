@@ -126,8 +126,8 @@ Parler à Claude	Claude से बात करें
 Écrire à Claude	Claude को लिखें
 à l'instant	अभी-अभी
 {0} dort	{0} सो रहा है
-Personnaliser	कस्टमाइज़ करें
-Personnaliser {0}	{0} को कस्टमाइज़ करें
+Paramètres	सेटिंग
+Paramètres de {0}	{0} की सेटिंग
 Personnage	किरदार
 Affichage	डिस्प्ले
 Démarrage	शुरुआत
@@ -211,8 +211,8 @@ Clique sur une session	किसी सेशन पर क्लिक कर�
 Elle s'ouvre dans l'app Claude.	यह Claude ऐप में खुलता है।
 Le graphique	चार्ट
 Tes tokens, et le Klaybou qui va avec.	आपके टोकन, और उनसे मेल खाता Klaybou।
-La palette, ou un clic droit	पैलेट, या राइट-क्लिक
-Nom, couleur, accessoires, position et lancement.	नाम, रंग, एक्सेसरी, जगह और शुरुआत।
+L'engrenage, ou un clic droit	गियर, या राइट-क्लिक
+Personnage, affichage, démarrage et comportement.	पात्र, डिस्प्ले, शुरुआत और व्यवहार।
 Voir mes tokens	मेरे टोकन देखें
 Tes tokens	आपके टोकन
 tokens depuis le {0}	{0} से अब तक के टोकन

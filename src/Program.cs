@@ -847,7 +847,7 @@ namespace Klaybou
         static void FillTray(Forms.ContextMenuStrip menu, OverlayWindow window)
         {
             menu.Items.Clear();
-            menu.Items.Add(Say.It("Personnaliser"), null, (s, e) => window.Customize());
+            menu.Items.Add(Say.It("Paramètres"), null, (s, e) => window.Customize());
             menu.Items.Add(Say.It("Voir mes tokens"), null, (s, e) => window.ShowTokens());
             menu.Items.Add(Say.It("Que lui demander ?"), null, (s, e) => window.ShowGuide());
             menu.Items.Add(Say.It("Lancer la démo"), null, (s, e) => window.StartDemo());

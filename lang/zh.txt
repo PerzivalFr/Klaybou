@@ -126,8 +126,8 @@ Parler à Claude	和 Claude 说话
 Écrire à Claude	给 Claude 写消息
 à l'instant	刚刚
 {0} dort	{0} 睡着了
-Personnaliser	个性化
-Personnaliser {0}	个性化 {0}
+Paramètres	设置
+Paramètres de {0}	{0} 的设置
 Personnage	角色
 Affichage	显示
 Démarrage	启动
@@ -211,8 +211,8 @@ Clique sur une session	点击一个会话
 Elle s'ouvre dans l'app Claude.	它会在 Claude 应用里打开。
 Le graphique	图表
 Tes tokens, et le Klaybou qui va avec.	你的词元，还有相配的 Klaybou。
-La palette, ou un clic droit	调色板，或右键点击
-Nom, couleur, accessoires, position et lancement.	名字、颜色、配饰、位置和启动。
+L'engrenage, ou un clic droit	齿轮，或右键点击
+Personnage, affichage, démarrage et comportement.	角色、显示、启动和行为。
 Voir mes tokens	查看我的词元
 Tes tokens	你的词元
 tokens depuis le {0}	词元，自 {0} 起

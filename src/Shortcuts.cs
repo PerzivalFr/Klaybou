@@ -19,6 +19,7 @@ namespace Klaybou
         [DllImport("user32.dll")] static extern uint MapVirtualKey(uint code, uint kind);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetKeyNameText(int place, StringBuilder name, int size);
 
+        static readonly Dictionary<Key, string> Pad = new Dictionary<Key, string> { { Key.Add, "+" }, { Key.Subtract, "-" }, { Key.Multiply, "*" }, { Key.Divide, "/" }, { Key.Decimal, "." } };
         static readonly HashSet<string> taken = new HashSet<string>();
         static HwndSource inbox;
         static bool paused;
@@ -118,8 +119,11 @@ namespace Klaybou
         static string NameOf(Key key)
         {
             if (key >= Key.F1 && key <= Key.F24 || key == Key.Pause) return key.ToString();
+            if (key >= Key.NumPad0 && key <= Key.NumPad9) return "Num " + (key - Key.NumPad0);
+            string sign;
+            if (Pad.TryGetValue(key, out sign)) return "Num " + sign;
             var place = MapVirtualKey((uint)KeyInterop.VirtualKeyFromKey(key), 0);
-            var extended = new[] { Key.Insert, Key.Delete, Key.Home, Key.End, Key.PageUp, Key.PageDown, Key.Left, Key.Right, Key.Up, Key.Down, Key.Divide }.Contains(key);
+            var extended = new[] { Key.Insert, Key.Delete, Key.Home, Key.End, Key.PageUp, Key.PageDown, Key.Left, Key.Right, Key.Up, Key.Down }.Contains(key);
             var name = new StringBuilder(64);
             return place != 0 && GetKeyNameText((int)(place << 16) | (extended ? 1 << 24 : 0), name, name.Capacity) > 0 ? name.ToString() : key.ToString();
         }

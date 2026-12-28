@@ -71,7 +71,7 @@ namespace Klaybou
             return new Glyph(glyph, size) { Foreground = color, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
         }
 
-        public static Border Button(string glyph, string text, Brush ink, Brush normal, Brush hover, Action action)
+        public static Border Button(string glyph, string text, Brush ink, Brush normal, Brush hover, Action action, string key = "")
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             if (glyph != null)
@@ -83,6 +83,12 @@ namespace Klaybou
             var label = Label(text, 13.5, ink);
             label.FontWeight = FontWeights.SemiBold;
             row.Children.Add(label);
+            if (key != "")
+            {
+                var cap = Label(key, 11.5, ink);
+                cap.FontWeight = FontWeights.SemiBold;
+                row.Children.Add(new Border { BorderBrush = ink, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(5), Padding = new Thickness(5, 0, 5, 1), Margin = new Thickness(9, 1, -5, 0), VerticalAlignment = VerticalAlignment.Center, Opacity = 0.75, Child = cap });
+            }
             var b = new Border { Height = 34, CornerRadius = new CornerRadius(17), Padding = new Thickness(16, 0, 17, 1), Margin = new Thickness(0, 0, 8, 0), Child = row };
             Interactive(b, normal, hover, action);
             return b;
@@ -253,16 +259,21 @@ namespace Klaybou
 
         readonly double[] levels = new double[Bars];
         readonly bool[] byClaude = new bool[Bars];
-        double current, clock, time;
+        double current, clock, time, room;
 
         public double Level;
         public bool Claude;
 
         public VoiceWave()
         {
-            Width = Bars * Step;
             Height = 30;
             HorizontalAlignment = HorizontalAlignment.Left;
+        }
+
+        protected override Size MeasureOverride(Size available)
+        {
+            room = Math.Min(available.Width, Bars * Step);
+            return new Size(room, Height);
         }
 
         public void Tick(double seconds)
@@ -283,10 +294,12 @@ namespace Klaybou
 
         protected override void OnRender(DrawingContext dc)
         {
-            for (var i = 0; i < Bars; i++)
+            // Les barres les plus récentes sont à droite : ce sont elles qu'on garde si la place manque.
+            var hidden = Math.Max(0, Bars - (int)(room / Step));
+            for (var i = hidden; i < Bars; i++)
             {
                 var h = 3 + (Height - 3) * Math.Min(1, Math.Max(0, levels[i]));
-                var bar = new Rect(i * Step, (Height - h) / 2, 3, h);
+                var bar = new Rect((i - hidden) * Step, (Height - h) / 2, 3, h);
                 var ink = byClaude[i] ? Look.Clay : Look.Text;
                 Ui.Faded(dc, 0.35 + 0.65 * i / (Bars - 1), () => dc.DrawRoundedRectangle(ink, null, bar, 1.5, 1.5));
             }
