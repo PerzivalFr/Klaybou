@@ -76,10 +76,10 @@ namespace Klaybou
         {
             if (Settings.Mic != "") Mics.Route("claude", "");
             System.IO.File.Delete(Shortcut);
-            foreach (var file in new[] { "settings.txt", "settings.bak", "settings.txt.new", "overlay.log", Archive.File, Archive.File + ".tmp" }) System.IO.File.Delete(Path.Combine(Data, file));
+            foreach (var file in new[] { "settings.txt", "settings.bak", "settings.txt.new", "overlay.log", "overlay.old.log", Archive.File, Archive.File + ".tmp" }) System.IO.File.Delete(Path.Combine(Data, file));
             if (Directory.Exists(Data) && !Directory.EnumerateFileSystemEntries(Data).Any()) Directory.Delete(Data);
             if (!Same(Path.Combine(Home, File), Running)) return;
-            Process.Start(new ProcessStartInfo("cmd.exe", "/c ping -n 3 127.0.0.1 >nul & del \"" + Running + "\" & rmdir \"" + Home + "\"") { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
+            Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), "/c ping -n 3 127.0.0.1 >nul & del \"" + Running + "\" & rmdir \"" + Home + "\"") { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Environment.SystemDirectory });
         }
 
         static void CloseOthers(string target)

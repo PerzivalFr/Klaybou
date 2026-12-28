@@ -95,7 +95,7 @@ namespace Klaybou
 
         public static void Browse(string address) { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(address) { UseShellExecute = true }); }
 
-        public static void Reveal(string path) { System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + path + "\""); }
+        public static void Reveal(string path) { System.Diagnostics.Process.Start(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), "/select,\"" + path + "\""); }
 
         public static void Tip(FrameworkElement target, string text) { target.ToolTip = text; }
 

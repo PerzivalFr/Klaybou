@@ -101,10 +101,10 @@ namespace Klaybou
             log("message to " + session.Id.Substring(0, 8));
             discreet = true;
             CloseImageViewer();
-            if (Microphone.UsedByClaude() && !Shows(session.Name)) return Say.It("Raccroche d'abord : tu es en appel avec une autre session.");
+            if (Microphone.UsedByClaude() && !Shows(session)) return Say.It("Raccroche d'abord : tu es en appel avec une autre session.");
             if (!Navigate(session)) return Say.It("L'app Claude n'a pas affiché cette session.");
             AutomationElement box = null;
-            Wait(5000, () => (box = Find(ControlType.Edit, Labels.Prompt)) != null && Shows(session.Name));
+            Wait(5000, () => (box = Find(ControlType.Edit, Labels.Prompt)) != null && Shows(session));
             if (box == null) return Say.It("Cette session attend un choix : réponds-lui par la voix ou ouvre-la.");
             if (Written(box) != "") return Say.It("Un brouillon est déjà écrit dans cette session. Envoie-le ou efface-le d'abord.");
 
@@ -117,7 +117,7 @@ namespace Klaybou
                 return Say.It("Le message n'est pas parti : l'app n'a pas proposé de l'envoyer.");
             }
             var watch = Stopwatch.StartNew();
-            var sent = Shows(session.Name) && Click(send) && Wait(4000, () => (box = Find(ControlType.Edit, Labels.Prompt)) == null || Written(box) == "");
+            var sent = Shows(session) && Click(send) && Wait(4000, () => (box = Find(ControlType.Edit, Labels.Prompt)) == null || Written(box) == "");
             log("send" + (sent ? " ok in " : " no effect in ") + watch.ElapsedMilliseconds + " ms");
             if (sent) return null;
             Erase();
@@ -263,6 +263,12 @@ namespace Klaybou
             }
             for (var attempt = 1; attempt <= 3; attempt++)
             {
+                // La carte a pu changer depuis que la demande a été lue.
+                if (!permit.Request.StillAsked())
+                {
+                    log("request no longer pending, try " + attempt);
+                    return attempt > 1 ? null : Say.It("L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.");
+                }
                 var pressed = string.Join(".", button.GetRuntimeId());
                 Click(button);
                 if (Wait(1800, () => Choice(permit.Request, allow) == null))
@@ -285,13 +291,18 @@ namespace Klaybou
                 for (var up = 0; up < 20 && card != null && !card.Current.ClassName.Contains("epitaxy-approval-card"); up++) card = TreeWalker.RawViewWalker.GetParent(card);
                 if (card == null || !card.Current.ClassName.Contains("epitaxy-approval-card")) continue;
                 var parts = card.FindAll(TreeScope.Descendants, Condition.TrueCondition).Cast<AutomationElement>().ToList();
-                if (!request.Proofs.All(p => request.Whole ? Shows(card, p) : Request.Names(Words(card), p))) continue;
+                if (!Proves(card, request) || !request.Whole && request.Rivals.Any(o => o.Whole && o.Proofs.Count > 0 && Proves(card, o))) continue;
                 if (!allow) return deny;
                 var buttons = parts.Where(p => p.Current.ControlType == ControlType.Button && p.Current.IsEnabled).ToList();
                 var once = buttons.Where(b => Named(b, Labels.AllowOnce)).Concat(buttons.Where(b => Labels.Allow.Contains(b.Current.Name))).FirstOrDefault();
                 if (once != null) return once;
             }
             return null;
+        }
+
+        static bool Proves(AutomationElement card, Request request)
+        {
+            return request.Proofs.All(p => request.Whole ? Shows(card, p) : Request.Names(Words(card), p));
         }
 
         // Le raccourci clavier peut suivre le nom : « Refuser Échap ».
@@ -404,13 +415,13 @@ namespace Klaybou
 
         bool Navigate(Session session)
         {
-            if (Shows(session.Name)) return true;
+            if (Shows(session)) return true;
             var links = new List<AutomationElement>();
             Wait(2500, () => (links = Links(session)).Count > 0);
             foreach (var link in links)
             {
                 var watch = Stopwatch.StartNew();
-                if (!Click(link) || !Wait(3000, () => Shows(session.Name))) continue;
+                if (!Click(link) || !Wait(3000, () => Shows(session))) continue;
                 log("session shown in " + watch.ElapsedMilliseconds + " ms");
                 return true;
             }
@@ -425,7 +436,7 @@ namespace Klaybou
             var front = Win.GetForegroundWindow();
             focusTaken = parked != null;
             Process.Start(session.Link);
-            var shown = Until(6000, () => { GiveFocusBack(front); return Shows(session.Name); });
+            var shown = Until(6000, () => { GiveFocusBack(front); return Shows(session); });
             Until(600, () => { GiveFocusBack(front); return false; });
             focusTaken = parked != null && parked.IsInFront;
             log("direct link" + (shown ? " ok in " : " no effect in ") + watch.ElapsedMilliseconds + " ms" + (focusTaken ? ", focus not returned" : ""));
@@ -486,9 +497,22 @@ namespace Klaybou
             return link.TryGetCurrentPattern(ValuePattern.Pattern, out pattern) ? ((ValuePattern)pattern).Current.Value ?? "" : "";
         }
 
-        bool Shows(string name)
+        // Deux sessions peuvent porter le même nom : l'adresse de la page dit laquelle est affichée.
+        bool Shows(Session session)
         {
-            return Regex.IsMatch(root.Current.Name, "^" + Regex.Escape(name) + " [—–-] ");
+            if (!Regex.IsMatch(root.Current.Name, "^" + Regex.Escape(session.Name) + " [—–-] ")) return false;
+            var told = new List<string>();
+            // L'app décrit sa page un instant après avoir changé son titre.
+            Until(1500, () => (told = Told()).Count > 0);
+            return told.Count == 0 || told.Any(id => session.Link != null && session.Link.EndsWith("=" + id, StringComparison.Ordinal));
+        }
+
+        List<string> Told()
+        {
+            return root.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Document)).Cast<AutomationElement>()
+                .Select(page => Regex.Match(Address(page), "/((local|session|cse)_[A-Za-z0-9-]+)").Groups[1].Value)
+                .Where(id => id != "")
+                .ToList();
         }
 
         AutomationElement EndButton()

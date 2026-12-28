@@ -235,9 +235,20 @@ namespace Klaybou
             Phase = CallPhase.Ended;
         }
 
+        const int MostLogged = 1 << 20;
+
         public static void Log(string line)
         {
-            try { File.AppendAllText(Path.Combine(Setup.Data, "overlay.log"), DateTime.Now.ToString("HH:mm:ss ") + line + "\r\n"); }
+            try
+            {
+                var file = Path.Combine(Setup.Data, "overlay.log");
+                if (File.Exists(file) && new FileInfo(file).Length > MostLogged)
+                {
+                    File.Copy(file, Path.Combine(Setup.Data, "overlay.old.log"), true);
+                    File.Delete(file);
+                }
+                File.AppendAllText(file, DateTime.Now.ToString("HH:mm:ss ") + line + "\r\n");
+            }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
         }

@@ -89,7 +89,7 @@ namespace Klaybou
         Session Build(Dictionary<string, object> data)
         {
             var id = Json.Text(data, "sessionId");
-            if (id == "") return null;
+            if (!Regex.IsMatch(id, @"^[A-Za-z0-9_-]+\z")) return null;
 
             var host = Json.Text(data, "hostSessionId");
             var remote = Json.Text(data, "bridgeSessionId");
@@ -98,11 +98,11 @@ namespace Klaybou
             var session = new Session
             {
                 Id = id,
-                Link = Regex.IsMatch(host, "^local_[A-Za-z0-9-]+$") ? "claude://code/continue?session=" + host : null,
+                Link = Regex.IsMatch(host, @"^local_[A-Za-z0-9-]+\z") ? "claude://code/continue?session=" + host : null,
                 Name = name != "" ? name : Path.GetFileName(Json.Text(data, "cwd")),
                 Since = Moment(data, "statusUpdatedAt")
             };
-            session.Page = session.Link ?? (Regex.IsMatch(remote, "^(session|cse)_[A-Za-z0-9]+$") ? "claude://code/" + remote : null);
+            session.Page = session.Link ?? (Regex.IsMatch(remote, @"^(session|cse)_[A-Za-z0-9]+\z") ? "claude://code/" + remote : null);
 
             var transcript = TranscriptFor(id);
             if (status == "idle" || status == "")
@@ -183,7 +183,14 @@ namespace Klaybou
         {
             Refresh();
             var first = requests.LastOrDefault();
-            if (first != null) first.Ambiguous = requests.Any(r => r != first && r.Proofs.SequenceEqual(first.Proofs));
+            if (first == null) return null;
+            first.Rivals = requests.Where(r => r != first).ToList();
+            first.Ambiguous = first.Rivals.Any(r => r.Proofs.SequenceEqual(first.Proofs));
+            first.StillAsked = () =>
+            {
+                var now = new Transcript(path).PendingRequest();
+                return now != null && now.Id == first.Id;
+            };
             return first;
         }
 

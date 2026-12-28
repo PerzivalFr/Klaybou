@@ -22,6 +22,12 @@ namespace Klaybou
 
         public bool Ambiguous;
 
+        // Les autres demandes en attente de la session : une carte qui montre la commande de l'une d'elles n'est pas la nôtre.
+        public List<Request> Rivals = new List<Request>();
+
+        // Relit la transcription : faux dès que cette demande n'est plus la première en attente.
+        public Func<bool> StillAsked = () => true;
+
         // Vrai si chaque ligne de Body commence par le signe de Changes.
         public bool Compared;
 

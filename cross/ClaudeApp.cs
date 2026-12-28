@@ -74,6 +74,8 @@ public sealed class ClaudeApp : IDisposable
         if (!await Until(5000, async () => (button = await Choice(permit, allow)) != null)) return Say.It("L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.");
         for (var attempt = 1; attempt <= 3; attempt++)
         {
+            // La carte a pu changer depuis que la demande a été lue.
+            if (!permit.Request.StillAsked()) return attempt > 1 ? null : Say.It("L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.");
             var pressed = button.Value;
             await Press(pressed);
             if (await Until(1800, async () => (button = await Choice(permit, allow)) == null)) return null;
@@ -89,14 +91,21 @@ public sealed class ClaudeApp : IDisposable
         foreach (var deny in await Named(await All(window, Button), Labels.Deny))
         {
             if (await CardOf(deny) is not { } card) continue;
-            var proven = true;
-            foreach (var proof in permit.Request.Proofs) proven &= permit.Request.Whole ? await Shows(card, proof) : Request.Names(await Words(card), proof);
-            if (!proven) continue;
+            if (!await Proves(card, permit.Request)) continue;
+            var others = false;
+            if (!permit.Request.Whole) foreach (var other in permit.Request.Rivals) others |= other.Whole && other.Proofs.Count > 0 && await Proves(card, other);
+            if (others) continue;
             if (!allow) return deny;
             var buttons = await All(card, Button);
             foreach (var once in (await Named(buttons, Labels.AllowOnce)).Concat(await Named(buttons, Labels.Allow, true))) if (await IsEnabled(once)) return once;
         }
         return null;
+    }
+
+    async Task<bool> Proves(Node card, Request request)
+    {
+        foreach (var proof in request.Proofs) if (!(request.Whole ? await Shows(card, proof) : Request.Names(await Words(card), proof))) return false;
+        return true;
     }
 
     async Task<Node?> CardOf(Node node)
