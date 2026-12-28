@@ -221,25 +221,42 @@ public sealed class ClaudeApp : IDisposable
     async Task<bool> Navigate(Session session)
     {
         if (await Showing(session) != null) return true;
-        var id = Id(session);
-        foreach (var window in windows)
-            foreach (var link in await All(window, Link))
-            {
-                if (!(await Address(link)).Contains(id)) continue;
-                await Press(link);
-                if (await Until(3000, async () => await Showing(session) != null)) return true;
-            }
+        foreach (var link in await Links(session))
+        {
+            await Press(link);
+            if (await Until(3000, async () => await Showing(session) != null)) return true;
+        }
         Ui.Open(session.Page);
         return await Until(6000, async () => await Showing(session) != null);
     }
 
+    // Sous Linux, une session de la barre latérale n'a pas d'adresse, seulement son nom suivi de son état : « Site vitrine En cours ».
+    async Task<List<Node>> Links(Session session)
+    {
+        var found = new List<(Node Node, bool Sure, int Length)>();
+        foreach (var window in windows)
+            foreach (var link in await All(window, Link))
+            {
+                var name = await Name(link);
+                var sure = (await Address(link)).Contains(Id(session));
+                if (sure || name == session.Name || name.StartsWith(session.Name + " ", StringComparison.Ordinal)) found.Add((link, sure, name.Length));
+            }
+        return found.OrderBy(l => l.Sure ? 0 : 1).ThenBy(l => l.Length).Take(3).Select(l => l.Node).ToList();
+    }
+
+    // La page de la session, et rien d'autre : la fenêtre peut aussi montrer des sites web. Le titre ne sert que si aucune page ne dit sa session.
     async Task<Node?> Showing(Session session)
     {
+        var told = false;
         foreach (var window in windows)
-        {
-            if (session.Link != null && Regex.IsMatch(await Name(window), "^" + Regex.Escape(session.Name) + " [—–-] ")) return window;
-            foreach (var page in await All(window, Document)) if ((await Location(page)).Contains(Id(session))) return window;
-        }
+            foreach (var page in await All(window, Document))
+            {
+                var address = await Location(page);
+                if (address.Contains(Id(session))) return page;
+                told |= Regex.IsMatch(address, "/(local|session|cse)_");
+            }
+        if (told || session.Link == null) return null;
+        foreach (var window in windows) if (Regex.IsMatch(await Name(window), "^" + Regex.Escape(session.Name) + " [—–-] ")) return window;
         return null;
     }
 
