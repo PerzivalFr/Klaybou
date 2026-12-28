@@ -26,7 +26,7 @@ See who is working, who is done and who needs you, then answer by voice or text.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/ask.webp" alt="A question from Claude with its choices"><br><b>Answer Claude's questions in one click</b><br>The question opens over your game, in full, with its choices. Click one, the next question follows, and Claude gets back to work.</td>
+<td width="50%" valign="top"><img src="docs/ask.webp" alt="A question from Claude with its choices"><br><b>Answer Claude's questions in one click</b><br>The question opens over your game, in full, with its choices. Click one, or skip the question: the next one follows, and Claude gets back to work.</td>
 <td width="50%" valign="top"><img src="docs/list.webp" alt="See every session"><br><b>See every session</b><br>Click the counter: who is working, since when, and what each one used today, in tokens and in money.</td>
 </tr>
 <tr>
@@ -119,7 +119,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 
 **Answer without leaving your game**
 
-- Claude's questions show in full with their choices, single or multiple, one after the other when there are several. You can go back on an answer before it is sent.
+- Claude's questions show in full with their choices, single or multiple, one after the other when there are several. You can skip one, or go back on an answer before it is sent.
 - Voice calls, with the microphone you pick. They hang up when you say "that's all" or after 30 seconds of silence, but not if you go on with a request.
 - Written messages, with the reply in the same place.
 - Pictures and code shared by Claude, shown large.
@@ -148,7 +148,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 | Opening a session in Claude | Yes | Yes |
 | Seeing Claude's questions and their choices | Yes | Yes |
 | Answering with a click, voice calls, microphone choice, messages, shared pictures and code | Yes | Not yet |
-| Dancing to music | Yes | Linux: with `playerctl`. macOS: Spotify and Music |
+| Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
 
 The macOS and Linux version is new. It starts and passes its automated tests on real macOS and Linux machines, but nobody has used it day to day yet: reports are welcome.
 

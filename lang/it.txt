@@ -357,3 +357,5 @@ Juste l'essayer	Solo una prova
 Remplacer	Sostituisci
 Désinstaller	Disinstalla
 Annuler	Annulla
+Passer	Salta
+La question n'a pas été passée. Réessaie ou ouvre la session.	La domanda non è stata saltata. Riprova o apri la sessione.

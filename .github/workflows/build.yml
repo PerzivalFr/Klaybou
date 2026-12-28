@@ -23,6 +23,17 @@ jobs:
           tar xzf dist/Klaybou-linux-x64.tar.gz
           xvfb-run -a klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/data" | tee check.txt
           grep -q "^ok bar=True" check.txt
+      - name: Music playing in a browser
+        run: |
+          python3 -c "import math,struct,wave; w=wave.open('tone.wav','wb'); w.setparams((1,2,8000,0,'NONE','')); w.writeframes(b''.join(struct.pack('<h',int(6000*math.sin(i/3))) for i in range(8000*90)))"
+          echo '<audio src="tone.wav" autoplay loop></audio>' > page.html
+          cat > music.sh <<'END'
+          klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/quiet" | grep "^music=False"
+          google-chrome --no-sandbox --no-first-run --user-data-dir="$RUNNER_TEMP/chrome" --autoplay-policy=no-user-gesture-required "file://$PWD/page.html" > /dev/null 2>&1 &
+          sleep 12
+          klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/loud" | grep "^music=True"
+          END
+          xvfb-run -a dbus-run-session -- bash -e music.sh
       - uses: actions/upload-artifact@v4
         with: { name: Klaybou-linux, path: dist/*.tar.gz }
 

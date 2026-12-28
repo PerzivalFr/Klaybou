@@ -164,6 +164,7 @@ namespace Klaybou
             { "GIF animé", "Animated GIF" }, { "Je prépare le GIF…", "Making the GIF…" }, { "GIF copié et enregistré dans tes images. Colle-le où tu veux.", "GIF copied and saved in your pictures. Paste it anywhere." },
             { "Voyageur du temps", "Time traveler" }, { "Roi des abysses", "King of the deep" }, { "Savant fou", "Mad scientist" }, { "Colosse", "Colossus" }, { "Maître des tempêtes", "Storm master" }, { "Phénix", "Phoenix" }, { "Cœur de diamant", "Diamond heart" }, { "Gardien des portails", "Portal keeper" }, { "Créateur de mondes", "World maker" }, { "Dieu des tokens", "God of tokens" }, { "Tout voir ({0})", "See all ({0})" }, { "Toutes les sessions", "All sessions" }, { "Tous les modèles", "All models" },
             { "Installer Klaybou", "Install Klaybou" }, { "Tes sessions Claude Code, sans quitter ton jeu.", "Your Claude Code sessions, without leaving your game." }, { "Installer", "Install" }, { "Juste l'essayer", "Just try it" }, { "Remplacer", "Replace" }, { "Désinstaller", "Uninstall" }, { "Annuler", "Cancel" },
+            { "Passer", "Skip" }, { "La question n'a pas été passée. Réessaie ou ouvre la session.", "The question wasn't skipped. Try again or open the session." },
             { "Afficher les tokens", "Show tokens" }, { "La consommation du jour, par session et au total, dans la liste.", "Today's use, per session and in total, in the list." }
         };
     }

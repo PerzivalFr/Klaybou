@@ -357,3 +357,5 @@ Juste l'essayer	Só experimentar
 Remplacer	Substituir
 Désinstaller	Desinstalar
 Annuler	Cancelar
+Passer	Pular
+La question n'a pas été passée. Réessaie ou ouvre la session.	A pergunta não foi pulada. Tente de novo ou abra a sessão.

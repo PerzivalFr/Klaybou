@@ -125,6 +125,7 @@ namespace Klaybou
             CloseImageViewer();
             if (Microphone.UsedByClaude() && !Shows(ask.Session.Name)) return Say.It("Raccroche d'abord : tu es en appel avec une autre session.");
             if (!Navigate(ask.Session)) return Say.It("L'app Claude n'a pas affiché cette session.");
+            var stale = 0;
             for (var i = 0; i < ask.Questions.Count; i++)
             {
                 // Après un premier essai coupé en route, l'app peut déjà être à une question suivante.
@@ -132,27 +133,75 @@ namespace Klaybou
                 var shown = -1;
                 if (!Wait(5000, () => (shown = ask.Questions.FindIndex(first, q => Rows(q) != null)) >= 0)) return Say.It("La question n'est plus affichée dans l'app Claude.");
                 i = shown;
-                var answer = ask.Answers[i];
-                var question = ask.Questions[i];
-                var corner = Corner(question);
-                var idle = corner == null ? "" : corner.Current.Name + corner.Current.IsEnabled;
-                for (var k = 0; k < question.Options.Count; k++)
+                try
                 {
-                    var rank = k;
-                    var rows = Rows(question);
-                    if (rows == null) break;
-                    if (IsOn(rows[k]) == answer.Contains(k)) continue;
-                    if (!Click(rows[k])) return Say.It("Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
-                    Wait(1500, () => (rows = Rows(question)) == null || IsOn(rows[rank]) == answer.Contains(rank));
+                    if (ask.Answers[i].Length == 0 ? Skip(ask.Questions[i]) : Give(ask.Questions[i], ask.Answers[i])) continue;
+                    return Say.It(ask.Answers[i].Length == 0 ? "La question n'a pas été passée. Réessaie ou ouvre la session." : "Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
                 }
-                if (Wait(1200, () => Rows(question) == null)) continue;
-                // Tant que rien n'est choisi, le bouton du coin est grisé ou dit « Passer » : on ne le presse que s'il a changé.
-                AutomationElement next = null;
-                if (Wait(2500, () => (next = Corner(question)) != null && next.Current.IsEnabled && next.Current.Name + true != idle)) Click(next);
-                log("question " + (i + 1) + ", button " + (next == null ? "none" : next.Current.Name));
-                if (!Wait(4000, () => Rows(question) == null)) return Say.It("Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
+                catch (ElementNotAvailableException)
+                {
+                    if (++stale > 5) throw;
+                    Thread.Sleep(200);
+                    if (Rows(ask.Questions[i]) != null) i--;
+                }
             }
             return null;
+        }
+
+        bool Give(Question question, int[] answer)
+        {
+            var corner = Corner(question);
+            var idle = corner == null ? "" : corner.Current.Name + corner.Current.IsEnabled;
+            var begun = false;
+            for (var k = 0; k < question.Options.Count; k++)
+            {
+                var rank = k;
+                var rows = Rows(question);
+                if (rows == null) break;
+                if (IsOn(rows[k])) begun = true;
+                if (IsOn(rows[k]) == answer.Contains(k)) continue;
+                if (!Click(rows[k])) return false;
+                Wait(1500, () => (rows = Rows(question)) == null || IsOn(rows[rank]) == answer.Contains(rank));
+            }
+            if (Gone(question, 1200)) return true;
+            // Tant que rien n'est choisi, le bouton du coin est grisé ou dit « Passer ».
+            AutomationElement next = null;
+            if (Wait(2500, () => (next = Corner(question)) != null && next.Current.IsEnabled && !Labels.Skip.Contains(next.Current.Name) && (begun || next.Current.Name + true != idle)))
+            {
+                log("button " + next.Current.Name);
+                Click(next);
+            }
+            return Gone(question, 4000);
+        }
+
+        // Pendant que l'app redessine sa carte, les propositions disparaissent un instant.
+        bool Gone(Question question, int milliseconds)
+        {
+            return Wait(milliseconds, () =>
+            {
+                if (Rows(question) != null) return false;
+                Thread.Sleep(250);
+                return Rows(question) == null;
+            });
+        }
+
+        // À la dernière question d'une série, l'app note « passée » puis attend « Tout envoyer ».
+        bool Skip(Question question)
+        {
+            AutomationElement skip = null;
+            if (!Wait(2000, () => (skip = Footer(question).FirstOrDefault(b => Labels.Skip.Contains(b.Current.Name) && b.Current.IsEnabled)) != null) || !Click(skip))
+            {
+                log("no skip button");
+                return false;
+            }
+            if (!Gone(question, 1200))
+            {
+                AutomationElement send = null;
+                if (Wait(2500, () => (send = Corner(question)) != null && send.Current.IsEnabled && !Labels.Skip.Contains(send.Current.Name))) Click(send);
+            }
+            var gone = Gone(question, 4000);
+            log(gone ? "question skipped" : "skip had no effect");
+            return gone;
         }
 
         static bool IsOn(AutomationElement row)
@@ -174,11 +223,15 @@ namespace Klaybou
 
         AutomationElement Corner(Question question)
         {
+            return Footer(question).OrderBy(b => b.Current.BoundingRectangle.Bottom + b.Current.BoundingRectangle.Right).LastOrDefault();
+        }
+
+        List<AutomationElement> Footer(Question question)
+        {
             var rows = Rows(question);
-            if (rows == null) return null;
+            if (rows == null) return new List<AutomationElement>();
             var last = rows.Last().Current.BoundingRectangle;
-            return PageButtons().Where(b => b.Current.BoundingRectangle.Top > last.Bottom && b.Current.BoundingRectangle.Top < last.Bottom + 140 && b.Current.BoundingRectangle.Left > last.Left - 5 && b.Current.BoundingRectangle.Right < last.Right + 20)
-                .OrderBy(b => b.Current.BoundingRectangle.Bottom + b.Current.BoundingRectangle.Right).LastOrDefault();
+            return PageButtons().Where(b => b.Current.BoundingRectangle.Top > last.Bottom && b.Current.BoundingRectangle.Top < last.Bottom + 140 && b.Current.BoundingRectangle.Left > last.Left - 5 && b.Current.BoundingRectangle.Right < last.Right + 20).ToList();
         }
 
         void Erase()

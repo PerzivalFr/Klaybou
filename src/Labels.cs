@@ -19,6 +19,8 @@ namespace Klaybou
             "Send", "Submit", "Envoyer", "Senden", "Absenden", "Übermitteln", "Enviar", "Invia", "Kirim", "भेजें", "जमा करें", "सबमिट करें", "送信", "보내기", "제출"
         };
 
+        public static readonly string[] Skip = { "Skip", "Passer", "Überspringen", "Omitir", "Salta", "Pular", "Lewati", "छोड़ें", "スキップ", "건너뛰기" };
+
         public static readonly string[] Prompt = { "Prompt", "प्रॉम्प्ट", "プロンプト", "프롬프트" };
 
         public static readonly string[] Close =

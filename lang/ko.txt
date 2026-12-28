@@ -357,3 +357,5 @@ Juste l'essayer	그냥 써 보기
 Remplacer	바꾸기
 Désinstaller	제거
 Annuler	취소
+Passer	건너뛰기
+La question n'a pas été passée. Réessaie ou ouvre la session.	질문을 건너뛰지 못했습니다. 다시 시도하거나 세션을 여세요.

@@ -357,3 +357,5 @@ Juste l'essayer	先试试
 Remplacer	替换
 Désinstaller	卸载
 Annuler	取消
+Passer	跳过
+La question n'a pas été passée. Réessaie ou ouvre la session.	问题未能跳过。请重试或打开会话。

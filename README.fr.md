@@ -26,7 +26,7 @@ Tu vois qui travaille, qui a fini et qui a besoin de toi, et tu réponds à la v
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/fr/ask.webp" alt="Une question de Claude avec ses propositions"><br><b>Répondre à Claude en un clic</b><br>La question s'ouvre par-dessus ton jeu, en entier, avec ses propositions. Clique, la suivante arrive, et Claude se remet au travail.</td>
+<td width="50%" valign="top"><img src="docs/fr/ask.webp" alt="Une question de Claude avec ses propositions"><br><b>Répondre à Claude en un clic</b><br>La question s'ouvre par-dessus ton jeu, en entier, avec ses propositions. Clique, ou passe la question : la suivante arrive, et Claude se remet au travail.</td>
 <td width="50%" valign="top"><img src="docs/fr/list.webp" alt="Voir toutes tes sessions"><br><b>Voir toutes tes sessions</b><br>Clique sur le compteur : qui travaille, depuis quand, et ce que chacune a consommé aujourd'hui, en tokens et en euros.</td>
 </tr>
 <tr>
@@ -119,7 +119,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 
 **Répondre sans quitter ton jeu**
 
-- Les questions de Claude s'affichent en entier avec leurs propositions, à choix unique ou multiple, et s'enchaînent s'il y en a plusieurs. Tu peux revenir sur une réponse avant l'envoi.
+- Les questions de Claude s'affichent en entier avec leurs propositions, à choix unique ou multiple, et s'enchaînent s'il y en a plusieurs. Tu peux en passer une, ou revenir sur une réponse avant l'envoi.
 - Appels vocaux, avec le micro de ton choix. Ils raccrochent quand tu dis « c'est bon » ou après 30 secondes de silence, mais pas si tu enchaînes avec une demande.
 - Messages écrits, avec la réponse au même endroit.
 - Images et code partagés par Claude, affichés en grand.
@@ -148,7 +148,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 | Ouvrir une session dans Claude | Oui | Oui |
 | Voir les questions de Claude et leurs propositions | Oui | Oui |
 | Répondre d'un clic, appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
-| Danser avec la musique | Oui | Linux : avec `playerctl`. macOS : Spotify et Musique |
+| Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
 
 La version macOS et Linux est récente. Elle démarre et passe ses tests automatiques sur de vraies machines macOS et Linux, mais personne ne l'a encore utilisée au quotidien : les retours sont les bienvenus.
 

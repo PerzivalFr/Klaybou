@@ -100,6 +100,7 @@ namespace Klaybou
             view.Counting += ShowTokens;
             view.Picked += Pick;
             view.Confirmed += a => { a.Confirm(); Reply(a); };
+            view.Skipped += a => { a.Skip(); Reply(a); };
             view.Reconsidered += a => { a.Back(); Render(); };
             books = new Bookkeeper(home);
             Settings.Changed += Adopt;

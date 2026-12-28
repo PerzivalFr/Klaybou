@@ -53,6 +53,7 @@ public class OverlayWindow : Pane
         view.Clicked += c => Open(c.Session);
         view.Opened += Open;
         view.Picked += (ask, _) => Open(ask.Session);
+        view.Skipped += ask => Open(ask.Session);
         view.Chosen += Open;
         view.Dismissed += c => Dismiss(c.Session);
         view.Customizing += Customize;
@@ -359,7 +360,7 @@ public class App : Application
                 Dispatcher.UIThread.Post(window.ShowGuide);
             }
             if (Options.Contains("--demo")) window.StartDemo();
-            if (Options.Contains("--check")) DispatcherTimer.RunOnce(() => { Console.WriteLine("ok bar=" + window.IsVisible + " " + window.Position + " " + window.Bounds.Size + (window.Mate == null ? "" : " free=" + window.Mate.IsVisible + " " + window.Mate.Position + " " + window.Mate.Bounds.Size)); desktop.Shutdown(); }, TimeSpan.FromSeconds(4));
+            if (Options.Contains("--check")) DispatcherTimer.RunOnce(() => { Console.WriteLine("ok bar=" + window.IsVisible + " " + window.Position + " " + window.Bounds.Size + (window.Mate == null ? "" : " free=" + window.Mate.IsVisible + " " + window.Mate.Position + " " + window.Mate.Bounds.Size)); Console.WriteLine("music=" + Music.IsPlaying()); desktop.Shutdown(); }, TimeSpan.FromSeconds(4));
         }
         base.OnFrameworkInitializationCompleted();
     }

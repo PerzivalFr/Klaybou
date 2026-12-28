@@ -68,6 +68,11 @@ namespace Klaybou
             if (!Busy && !Complete && Picked.Count > 0) Give(Picked.OrderBy(i => i).ToArray());
         }
 
+        public void Skip()
+        {
+            if (!Busy && !Complete) Give();
+        }
+
         public void Back()
         {
             if (Busy || Answers.Count == 0) return;

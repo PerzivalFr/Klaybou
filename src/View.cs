@@ -51,6 +51,7 @@ namespace Klaybou
         public event Action ItemClosed = delegate { };
         public event Action<Ask, int> Picked = delegate { };
         public event Action<Ask> Confirmed = delegate { };
+        public event Action<Ask> Skipped = delegate { };
         public event Action<Ask> Reconsidered = delegate { };
         public event Action<int> ItemTurned = delegate { };
         public event Action Customizing = delegate { };
@@ -540,6 +541,7 @@ namespace Klaybou
 
             var bottom = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
             if (question.Several && !ask.Complete) bottom.Children.Add(Look.Button(null, Say.It("Valider"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Confirmed(ask)));
+            if (!ask.Complete) bottom.Children.Add(Look.Button(null, Say.It("Passer"), Look.Text, Look.Glass, Look.GlassHover, () => Skipped(ask)));
             if (ask.Answers.Count > 0 && !ask.Busy) bottom.Children.Add(Look.Button(null, Say.It("Retour"), Look.Text, Look.Glass, Look.GlassHover, () => Reconsidered(ask)));
             if (ask.Status != "")
             {

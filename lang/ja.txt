@@ -357,3 +357,5 @@ Juste l'essayer	試すだけ
 Remplacer	置き換える
 Désinstaller	アンインストール
 Annuler	キャンセル
+Passer	スキップ
+La question n'a pas été passée. Réessaie ou ouvre la session.	質問をスキップできませんでした。もう一度試すか、セッションを開いてください。
