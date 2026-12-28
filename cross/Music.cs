@@ -9,7 +9,7 @@ namespace Klaybou;
 public static class Music
 {
     const string Player = "org.mpris.MediaPlayer2.";
-    static readonly TimeSpan Patience = TimeSpan.FromSeconds(2);
+    static readonly TimeSpan Patience = TimeSpan.FromSeconds(2), PlayerPatience = TimeSpan.FromSeconds(0.5);
     static bool missing;
     static DBusConnection bus;
 
@@ -21,8 +21,8 @@ public static class Music
             if (OperatingSystem.IsLinux()) return Task.Run(PlayersAreOn).WaitAsync(Patience).GetAwaiter().GetResult();
             if (OperatingSystem.IsMacOS()) return Ask("osascript", "-e", "if application \"Spotify\" is running then tell application \"Spotify\" to if player state is playing then return \"Playing\"", "-e", "if application \"Music\" is running then tell application \"Music\" to if player state is playing then return \"Playing\"").Contains("Playing");
         }
-        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { missing = true; }
-        catch (Exception e) when (e is DBusExceptionBase or TimeoutException or System.IO.IOException or System.Net.Sockets.SocketException)
+        catch (Exception e) when (OperatingSystem.IsMacOS() && e is (System.ComponentModel.Win32Exception or InvalidOperationException)) { missing = true; }
+        catch (Exception e) when (e is DBusExceptionBase or InvalidOperationException or TimeoutException or System.IO.IOException or System.Net.Sockets.SocketException)
         {
             bus?.Dispose();
             bus = null;
@@ -40,17 +40,29 @@ public static class Music
             await fresh.ConnectAsync();
             bus = fresh;
         }
-        foreach (var service in (await bus.ListServicesAsync()).Where(s => s.StartsWith(Player, StringComparison.Ordinal)))
+        var line = bus;
+        var players = (await line.ListServicesAsync()).Where(s => s.StartsWith(Player, StringComparison.Ordinal)).Select(s => IsOn(line, s)).ToArray();
+        var all = Task.WhenAll(players);
+        await Task.WhenAny(all, Task.Delay(PlayerPatience));
+        var playing = players.Any(p => p.IsCompletedSuccessfully && p.Result);
+        // Un lecteur figé ne répond jamais : couper la ligne évite d'empiler les demandes sans réponse.
+        if (!all.IsCompleted)
         {
-            try { if (await bus.CallMethodAsync(StatusOf(service), (Message m, object _) => m.GetBodyReader().ReadVariantValue().GetString(), null) == "Playing") return true; }
-            catch (DBusErrorReplyException) { }
+            bus = null;
+            line.Dispose();
         }
-        return false;
+        return playing;
     }
 
-    static MessageBuffer StatusOf(string service)
+    static async Task<bool> IsOn(DBusConnection line, string service)
     {
-        using var writer = bus.GetMessageWriter();
+        try { return await line.CallMethodAsync(StatusOf(line, service), (Message m, object _) => m.GetBodyReader().ReadVariantValue().GetString(), null) == "Playing"; }
+        catch (Exception e) when (e is DBusExceptionBase or InvalidOperationException) { return false; }
+    }
+
+    static MessageBuffer StatusOf(DBusConnection line, string service)
+    {
+        using var writer = line.GetMessageWriter();
         writer.WriteMethodCallHeader(service, "/org/mpris/MediaPlayer2", "org.freedesktop.DBus.Properties", "Get", "ss");
         writer.WriteString("org.mpris.MediaPlayer2.Player");
         writer.WriteString("PlaybackStatus");
