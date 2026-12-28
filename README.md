@@ -35,7 +35,7 @@ See who is working, who is done and who needs you, then answer by voice or text.
 </tr>
 </table>
 
-Answering, calls and messages work on Windows only for now: see [what works where](#what-works-where).
+Calls and messages work on Windows only for now: see [what works where](#what-works-where).
 
 ### Allow or deny
 
@@ -157,8 +157,8 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 | Sessions, tokens, mascot, positions, customization | Yes | Yes |
 | Opening a session in Claude | Yes | Yes |
 | Seeing Claude's questions and permission requests | Yes | Yes |
-| Allowing or denying a permission request | Yes | Linux: with [accessibility on](#linux). macOS: not yet |
-| Answering with a click, voice calls, microphone choice, keyboard shortcuts, messages, shared pictures and code | Yes | Not yet |
+| Answering a question, allowing or denying a request | Yes | Linux: with [accessibility on](#linux). macOS: not yet |
+| Voice calls, microphone choice, keyboard shortcuts, messages, shared pictures and code | Yes | Not yet |
 | Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
 
 The macOS and Linux version is new. It starts and passes its automated tests on real macOS and Linux machines, but nobody has used it day to day yet: reports are welcome.
@@ -192,13 +192,13 @@ tar xzf Klaybou-linux-x64.tar.gz
 
 It places windows through X11, so on Wayland it needs XWayland.
 
-To allow or deny Claude's requests from Klaybou, quit the Claude app and start it with accessibility on:
+To answer Claude's questions and permission requests from Klaybou, quit the Claude app and start it with accessibility on:
 
 ```sh
 env ACCESSIBILITY_ENABLED=1 claude-desktop --force-renderer-accessibility
 ```
 
-Klaybou then presses the button for you, as a screen reader would, and only on a card that shows the command you read. With accessibility on, other programs in your session can read and press Claude's buttons too.
+Klaybou then presses the buttons for you, as a screen reader would. It only allows or denies on a card that shows the command you read. With accessibility on, other programs in your session can read and press Claude's buttons too.
 
 ### Then
 

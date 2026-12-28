@@ -14,7 +14,8 @@ public sealed class ClaudeApp : IDisposable
     readonly record struct Node(string Bus, string Path);
 
     const string Accessible = "org.a11y.atspi.Accessible", Card = "epitaxy-approval-card";
-    const int Button = 43, Link = 88, Document = 95, Static = 116, Enabled = 8;
+    const int Button = 43, Link = 88, Document = 95, Static = 116, Enabled = 8, Checked = 4, Pressed = 20;
+    static readonly int[] Toggles = { 7, 44, 62 };
     static readonly TimeSpan Patience = TimeSpan.FromSeconds(3);
 
     readonly DBusConnection bus;
@@ -81,6 +82,113 @@ public sealed class ClaudeApp : IDisposable
             if (button != pressed) return null;
         }
         return Say.It("Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
+    }
+
+    public async Task<string> Answer(Ask ask)
+    {
+        if (!await Navigate(ask.Session)) return Say.It("L'app Claude n'a pas affiché cette session.");
+        for (var i = 0; i < ask.Questions.Count; i++)
+        {
+            // Après un premier essai coupé en route, l'app peut déjà être à une question suivante.
+            var shown = -1;
+            var first = i;
+            if (!await Until(5000, async () =>
+            {
+                for (var k = first; k < ask.Questions.Count; k++) if (await Rows(ask.Session, ask.Questions[k]) != null) { shown = k; return true; }
+                return false;
+            })) return Say.It("La question n'est plus affichée dans l'app Claude.");
+            i = shown;
+            if (ask.Answers[i].Length == 0 ? await Skip(ask.Session, ask.Questions[i]) : await Give(ask.Session, ask.Questions[i], ask.Answers[i])) continue;
+            return Say.It(ask.Answers[i].Length == 0 ? "La question n'a pas été passée. Réessaie ou ouvre la session." : "Ta réponse n'est pas partie. Réessaie ou ouvre la session.");
+        }
+        return null;
+    }
+
+    async Task<bool> Give(Session session, Question question, int[] answer)
+    {
+        var idle = await Corner(session, question) is { } before ? await Name(before) + await IsEnabled(before) : "";
+        var begun = false;
+        for (var k = 0; k < question.Options.Count; k++)
+        {
+            var rank = k;
+            if (await Rows(session, question) is not { } rows) break;
+            var on = await IsOn(rows[k]);
+            begun |= on;
+            if (on == answer.Contains(k)) continue;
+            await Press(rows[k]);
+            await Until(1500, async () => await Rows(session, question) is not { } now || await IsOn(now[rank]) == answer.Contains(rank));
+        }
+        if (await Gone(session, question, 1200)) return true;
+        // Tant que rien n'est choisi, le bouton du coin est grisé ou dit « Passer ».
+        Node? next = null;
+        if (await Until(2500, async () =>
+        {
+            next = await Corner(session, question);
+            if (next is not { } corner || !await IsEnabled(corner)) return false;
+            var name = await Name(corner);
+            return !Labels.Skip.Contains(name) && (begun || name + true != idle);
+        })) await Press(next.Value);
+        return await Gone(session, question, 4000);
+    }
+
+    async Task<bool> Skip(Session session, Question question)
+    {
+        Node? skip = null;
+        if (!await Until(1200, async () => (skip = await InFooter(session, question, Labels.Skip)) != null)) return false;
+        await Press(skip.Value);
+        if (await Gone(session, question, 1200)) return true;
+        // À la dernière question d'une série, l'app note « passée » puis attend « Tout envoyer ».
+        Node? send = null;
+        if (await Until(2500, async () => (send = await Corner(session, question)) is { } corner && await IsEnabled(corner) && Array.IndexOf(Labels.Skip, await Name(corner)) < 0)) await Press(send.Value);
+        return await Gone(session, question, 4000);
+    }
+
+    // Pendant que l'app redessine sa carte, les propositions disparaissent un instant.
+    Task<bool> Gone(Session session, Question question, int milliseconds) => Until(milliseconds, async () =>
+    {
+        if (await Showing(session) == null || await Rows(session, question) != null) return false;
+        await Task.Delay(250);
+        return await Showing(session) != null && await Rows(session, question) == null;
+    });
+
+    async Task<List<Node>> Rows(Session session, Question question)
+    {
+        if (await Showing(session) is not { } window) return null;
+        var toggles = new List<(Node Node, string Name)>();
+        foreach (var toggle in await All(window, Toggles)) toggles.Add((toggle, Bare(await Name(toggle))));
+        var rows = new List<Node>();
+        foreach (var option in question.Options)
+        {
+            var found = toggles.FindLastIndex(t => t.Name == Bare(option.Key + option.Value) || option.Value == "" && t.Name == Bare(option.Key));
+            if (found < 0) return null;
+            rows.Add(toggles[found].Node);
+        }
+        return rows;
+    }
+
+    async Task<List<(Node Node, Rect Area)>> Footer(Session session, Question question)
+    {
+        var found = new List<(Node, Rect)>();
+        if (await Showing(session) is not { } window || await Rows(session, question) is not { } rows) return found;
+        var last = await Area(rows[^1]);
+        foreach (var button in await All(window, Button))
+        {
+            var area = await Area(button);
+            if (area.Top >= last.Bottom - 2 && area.Top < last.Bottom + 140 && area.Left > last.Left - 5 && area.Right < last.Right + 20) found.Add((button, area));
+        }
+        return found;
+    }
+
+    async Task<Node?> Corner(Session session, Question question)
+    {
+        var buttons = await Footer(session, question);
+        return buttons.Count == 0 ? null : buttons.MaxBy(b => b.Area.Bottom + b.Area.Right).Node;
+    }
+
+    async Task<Node?> InFooter(Session session, Question question, string[] names)
+    {
+        foreach (var (button, _) in await Footer(session, question)) if (Array.IndexOf(names, await Name(button)) >= 0 && await IsEnabled(button)) return button;
+        return null;
     }
 
     async Task<Node?> Choice(Permit permit, bool allow)
@@ -184,6 +292,9 @@ public sealed class ClaudeApp : IDisposable
         return words;
     }
 
+    // La question vient de la transcription, en Markdown ; l'app l'affiche mise en forme.
+    static string Bare(string text) => Regex.Replace(text, @"[\s*_`]+", "");
+
     static async Task<bool> Until(int milliseconds, Func<Task<bool>> ready)
     {
         var watch = Stopwatch.StartNew();
@@ -256,7 +367,18 @@ public sealed class ClaudeApp : IDisposable
         return found;
     });
 
-    async Task<bool> IsEnabled(Node node) => ((await Call(bus, node, Accessible, "GetState", (Message m, object _) => m.GetBodyReader().ReadArrayOfUInt32(), null, null))[0] & 1u << Enabled) != 0;
+    Task<uint[]> State(Node node) => Call(bus, node, Accessible, "GetState", (Message m, object _) => m.GetBodyReader().ReadArrayOfUInt32());
+
+    async Task<bool> IsEnabled(Node node) => ((await State(node))[0] & 1u << Enabled) != 0;
+
+    async Task<bool> IsOn(Node node) => ((await State(node))[0] & (1u << Checked | 1u << Pressed)) != 0;
+
+    async Task<Rect> Area(Node node) => await Call(bus, node, "org.a11y.atspi.Component", "GetExtents", (Message m, object _) =>
+    {
+        var reader = m.GetBodyReader();
+        reader.AlignStruct();
+        return new Rect(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+    }, "u", (ref MessageWriter w) => w.WriteUInt32(1));
 
     Task<string> Address(Node link) => Call(bus, link, "org.a11y.atspi.Hyperlink", "GetURI", (Message m, object _) => m.GetBodyReader().ReadString(), "i", (ref MessageWriter w) => w.WriteInt32(0));
 
@@ -265,18 +387,18 @@ public sealed class ClaudeApp : IDisposable
     Task<bool> Press(Node node) => Call(bus, node, "org.a11y.atspi.Action", "DoAction", (Message m, object _) => m.GetBodyReader().ReadBool(), "i", (ref MessageWriter w) => w.WriteInt32(0));
 
     // Une seule question pour toute la page : la parcourir élément par élément prendrait des secondes.
-    Task<List<Node>> All(Node inside, int role) => Call(bus, inside, "org.a11y.atspi.Collection", "GetMatches", Nodes, "(aiia{ss}iaiiasib)uib", (ref MessageWriter w) =>
+    Task<List<Node>> All(Node inside, params int[] wanted) => Call(bus, inside, "org.a11y.atspi.Collection", "GetMatches", Nodes, "(aiia{ss}iaiiasib)uib", (ref MessageWriter w) =>
     {
-        const int matchAll = 1, inOrder = 1;
+        const int matchAll = 1, matchAny = 2, inOrder = 1;
         var roles = new int[4];
-        roles[role / 32] = 1 << role % 32;
+        foreach (var role in wanted) roles[role / 32] |= 1 << role % 32;
         w.WriteStructureStart();
         w.WriteArray(new[] { 0, 0 });
         w.WriteInt32(matchAll);
         w.WriteDictionaryEnd(w.WriteDictionaryStart());
         w.WriteInt32(matchAll);
         w.WriteArray(roles);
-        w.WriteInt32(matchAll);
+        w.WriteInt32(matchAny);
         w.WriteArray(Array.Empty<string>());
         w.WriteInt32(matchAll);
         w.WriteBool(false);

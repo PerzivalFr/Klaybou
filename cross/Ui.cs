@@ -82,7 +82,8 @@ public static class Ui
 
     public const bool Calls = false;
 
-    public static readonly bool DecidesByPage = OperatingSystem.IsLinux();
+    // L'app n'a pas de « Passer » pour une question seule : il faudrait lui écrire, ce qu'elle ne permet pas sous Linux.
+    public static readonly bool AnswersByPage = OperatingSystem.IsLinux(), SkipsAlone = !OperatingSystem.IsLinux();
 
     public static List<KeyValuePair<string, string>> Mics => new();
 
