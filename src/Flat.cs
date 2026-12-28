@@ -10,7 +10,7 @@ namespace Klaybou
         static readonly Brush Ink = Look.Solid(0xFF, 0x1A, 0x18, 0x17), White = Look.Solid(0xFF, 0xF4, 0xF2, 0xEC);
         static readonly Brush Gold = Look.Solid(0xFF, 0xF2, 0xB9, 0x33), Ruby = Look.Solid(0xFF, 0xC9, 0x2B, 0x3C), Denim = Look.Solid(0xFF, 0x2F, 0x5F, 0xC4), Hair = Look.Solid(0xFF, 0x4A, 0x2E, 0x20);
         static readonly Brush Night = Look.Solid(0xFF, 0x2B, 0x2B, 0x33), Teal = Look.Solid(0xFF, 0x1F, 0x8F, 0x93), Leather = Look.Solid(0xFF, 0x8A, 0x54, 0x30), Violet = Look.Solid(0xFF, 0x6A, 0x43, 0xC4), Iron = Look.Solid(0xFF, 0xA3, 0xA9, 0xB4), Blush = Look.Solid(0xFF, 0xF2, 0x8B, 0x9E);
-        static readonly Brush Leaf = Look.Solid(0xFF, 0x3F, 0x9E, 0x4D), Tangerine = Look.Solid(0xFF, 0xF2, 0x7B, 0x22), Sky = Look.Solid(0xFF, 0x5A, 0xB4, 0xF0), Candy = Look.Solid(0xFF, 0xF0, 0x5C, 0x93), Straw = Look.Solid(0xFF, 0xD9, 0xAE, 0x5E), Cream = Look.Solid(0xFF, 0xF3, 0xDD, 0xB3), Laser = Look.Solid(0xFF, 0x6B, 0xF0, 0x7C);
+        static readonly Brush Leaf = Look.Solid(0xFF, 0x3F, 0x9E, 0x4D), Tangerine = Look.Solid(0xFF, 0xF2, 0x7B, 0x22), Sky = Look.Solid(0xFF, 0x5A, 0xB4, 0xF0), Candy = Look.Solid(0xFF, 0xF0, 0x5C, 0x93), Straw = Look.Solid(0xFF, 0xD9, 0xAE, 0x5E), Cream = Look.Solid(0xFF, 0xF3, 0xDD, 0xB3), Laser = Look.Solid(0xFF, 0x6B, 0xF0, 0x7C), Fur = Look.Solid(0xFF, 0xE8, 0xA0, 0x3C);
 
         public static int Rate(string clip) { return clip == "work" || clip == "wave" || clip == "talk" || Level.Has(clip) ? 2 : 0; }
 
@@ -261,6 +261,9 @@ namespace Klaybou
                     dc.DrawGeometry(null, Line(Night, 1.2), Ui.Path("M39,29 L36,32 L31,32"));
                     dc.DrawEllipse(Sky, null, new Point(30.5, 32), 1.5, 1.5);
                     break;
+                case "jungle":
+                    Fill(dc, Hair, "M8,30 L8,17 Q8,8 24,8 Q40,8 40,17 L40,30 L36.5,30 L36.5,20 L33,16.5 L30,20 L27,16.5 L24,19.5 L21,16.5 L18,20 L15,16.5 L11.5,20 L11.5,30 Z");
+                    break;
                 case "sunnies":
                     dc.DrawRectangle(Ink, null, new Rect(10, 20, 28, 2));
                     foreach (var x in new[] { 13, 26 })
@@ -323,6 +326,10 @@ namespace Klaybou
                     dc.DrawEllipse(Gold, null, new Point(24, 31.7), 4.4, 4);
                     dc.DrawEllipse(Ruby, null, new Point(24, 31.7), 1.7, 1.7);
                     break;
+                case "loincloth":
+                    Fill(dc, Fur, "M9.5,29.5 L38.5,29.5 L38.5,33.5 L33,33.5 L32,37 L29,36 L27,40 L24,36.5 L21,40 L19,36 L16,37 L15,33.5 L9.5,33.5 Z");
+                    Dots(dc, 0.9, Hair, 12.5, 31.5, Hair, 18, 32.5, Hair, 22, 35.5, Hair, 26, 32, Hair, 28.5, 34.8, Hair, 35, 31.5);
+                    break;
                 case "tutu":
                     Fill(dc, Candy, "M10,30 L38,30 L44,36 L41,37.5 L38,36 L34.5,38 L31,36 L27.5,38 L24,36 L20.5,38 L17,36 L13.5,38 L10,36 L7,37.5 L4,36 Z");
                     dc.DrawRectangle(White, null, new Rect(10, 29, 28, 1.6));
@@ -355,6 +362,10 @@ namespace Klaybou
                 case "pickaxe":
                     dc.DrawLine(Line(Hair, 1.8), new Point(43.4, 31), new Point(43.4, 13));
                     dc.DrawGeometry(null, Line(Sky, 2.4), Ui.Path("M38.4,17 Q43.4,8.5 47,16"));
+                    break;
+                case "vine":
+                    dc.DrawGeometry(null, Line(Leaf, 1.8), Ui.Path("M42.5,34 Q46,28 43.4,23 Q41,18 44,11"));
+                    foreach (var y in new[] { 13.5, 18.5, 24.5, 30.5 }) dc.DrawEllipse(Leaf, null, new Point(y == 13.5 || y == 24.5 ? 45.4 : 40.8, y), 2.3, 1.3);
                     break;
                 case "pad":
                     dc.DrawRoundedRectangle(Night, null, new Rect(37.5, 24, 10.4, 6), 2.5, 2.5);

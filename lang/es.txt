@@ -325,6 +325,10 @@ Ninja	Ninja
 Pilote du futur	Piloto del futuro
 Rappeur	Rapero
 Père Noël	Papá Noel
+Cheveux de Tarzan	Pelo de Tarzán
+Pagne léopard	Taparrabos de leopardo
+Liane	Liana
+Tarzan	Tarzán
 Coût estimé	Coste estimado
 Masqué	Oculto
 Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Lo que costarían tus tokens al precio público de la API de Claude. Con una suscripción, no es lo que pagas.

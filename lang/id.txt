@@ -325,6 +325,10 @@ Ninja	Ninja
 Pilote du futur	Pilot masa depan
 Rappeur	Rapper
 Père Noël	Sinterklas
+Cheveux de Tarzan	Rambut Tarzan
+Pagne léopard	Cawat macan tutul
+Liane	Sulur
+Tarzan	Tarzan
 Coût estimé	Perkiraan biaya
 Masqué	Sembunyikan
 Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Biaya tokenmu dengan harga publik API Claude. Jika berlangganan, bukan ini yang kamu bayar.

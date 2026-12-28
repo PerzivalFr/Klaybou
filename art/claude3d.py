@@ -10,7 +10,8 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 TAU = 2 * math.pi
 FLOOR = -0.52
-LENGTHS = {"enter": 22, "raise": 9, "wave": 32, "happy": 30, "work": 48, "talk": 40, "sleep": 48, "wake": 48, "sigma": 108, "flip": 48, "confetti": 60, "trophy": 60, "lift": 72, "groove": 48, "disco": 48, "rave": 48, "robot": 48, "party": 48}
+ROPE = (0.53, -0.10, 2.25)
+LENGTHS = {"enter": 22, "raise": 9, "wave": 32, "happy": 30, "work": 48, "talk": 40, "sleep": 48, "wake": 48, "sigma": 108, "swing": 96, "flip": 48, "confetti": 60, "trophy": 60, "lift": 72, "groove": 48, "disco": 48, "rave": 48, "robot": 48, "party": 48}
 
 
 def material(name, color, roughness, subsurface=0.0, coat=0.0):
@@ -149,6 +150,7 @@ class Character:
         self.props = {"headset": self.headset, "headphones": self.headphones(), "shades": self.shades(), "sticks": self.sticks(), "visor": self.visor(), "hat": self.hat()}
         self.boss()
         self.prizes()
+        self.liana()
         self.wardrobe()
         self.bed = empty("bed", (0, 0, FLOOR + 0.09))
         self.furniture()
@@ -321,6 +323,30 @@ class Character:
             side = -1 if k % 2 else 1
             self.confetti.append((bit, side, dice.uniform(0.6, 3.6), dice.uniform(2.3, 4.1), dice.uniform(-0.5, 0.35), [dice.uniform(-14, 14) for _ in range(3)], dice.uniform(0, 5)))
 
+    def liana(self):
+        stem = material("liana", (0.10, 0.20, 0.035), 0.65)
+        leaf = material("leaf", (0.09, 0.50, 0.07), 0.5, 0, 0.3)
+        self.rope = empty("rope", ROPE)
+        self.rope_parts = [arc([(0.02 * math.sin(2.1 * k), 0, -0.32 * k) for k in range(8)] + [(0.05, 0, -2.42), (0.0, 0, -2.50)], 0.038, stem, self.rope)]
+        for k in range(8):
+            side = -1 if k % 2 else 1
+            blade = ball((0.20, 0.04, 0.10), (0.095 * side, -0.02, -0.72 - 0.23 * k), leaf, self.rope)
+            blade.rotation_euler = (0, math.radians(-side * 28), 0)
+            self.rope_parts.append(blade)
+
+    def hang(self, rope=None, sway=0.0):
+        for part in self.rope_parts:
+            part.hide_render = rope is None
+        if rope is None:
+            return
+        angle = math.radians(sway)
+        self.rope.location = (ROPE[0], ROPE[1], ROPE[2] + rope)
+        self.rope.rotation_euler = (0, angle, 0)
+        across, down = self.root.location.x - ROPE[0], self.root.location.z - ROPE[2]
+        self.root.location.x = ROPE[0] + across * math.cos(angle) + down * math.sin(angle)
+        self.root.location.z = ROPE[2] - across * math.sin(angle) + down * math.cos(angle)
+        self.root.rotation_euler.y = angle
+
     def celebrate(self, trophy=0.0, barbell=None, burst=None):
         self.trophy.scale = (max(trophy, 0.001),) * 3
         self.trophy.location.z = 0.36
@@ -463,7 +489,7 @@ class Character:
         parts.append(ball((0.15, 0.15, 0.15), (0, 0, base + 0.36), yellow, self.body))
         return parts
 
-    def pose(self, lift=0.0, squash=1.0, scale=1.0, tilt=0.0, turn=0.0, left=0.0, right=0.0, eyes=1.0, smile=False, prop=None, blind=False, tuck=0.0, bob=0.0, reach=1.0, slide=0.0, spin=0.0, depth=0.0, recline=0.0, bed=0.0, open_quilt=0.0, snore=None, suit=0.0, specs=None, flash=None, brow=False, flip=0.0, trophy=0.0, barbell=None, burst=None):
+    def pose(self, lift=0.0, squash=1.0, scale=1.0, tilt=0.0, turn=0.0, left=0.0, right=0.0, eyes=1.0, smile=False, prop=None, blind=False, tuck=0.0, bob=0.0, reach=1.0, slide=0.0, spin=0.0, depth=0.0, recline=0.0, bed=0.0, open_quilt=0.0, snore=None, suit=0.0, specs=None, flash=None, brow=False, flip=0.0, trophy=0.0, barbell=None, burst=None, rope=None, sway=0.0):
         self.celebrate(trophy, barbell, burst)
         self.rest(bed, open_quilt, snore)
         self.swagger(suit, specs, flash, brow)
@@ -475,6 +501,7 @@ class Character:
             self.root.location.y += middle * math.sin(math.radians(flip))
             self.root.location.z += middle * (1 - math.cos(math.radians(flip)))
         self.root.scale = (wide, wide, scale * squash)
+        self.hang(rope, sway)
         self.body.location = (0, 0, 0.52 + bob)
         self.body.rotation_euler = (-math.radians(recline), math.radians(tilt), math.radians(turn))
         self.arms[0].rotation_euler = (0, math.radians(left), 0)
@@ -583,6 +610,24 @@ def sigma(i):
     return pose
 
 
+def ride(i):
+    if i < 14:
+        k = smooth((i - 4) / 9)
+        return dict(rope=1.9 * (1 - smooth(i / 12)), squash=1 - 0.20 * math.sin(math.pi * k), right=36 * k, left=-14 * k, slide=-0.05 * k, scale=1 - 0.20 * k)
+    if i < 78:
+        k = (i - 14) / 64
+        held = smooth(k * 6)
+        push = held * (1 - smooth((k - 0.90) / 0.10))
+        wave = math.sin(TAU * 2 * k)
+        return dict(rope=0, sway=9 * wave * push, lift=0.26 * held, right=36, left=mix(-14, 56 + 12 * math.sin(TAU * 4 * k), held), tuck=(10 + 14 * abs(wave)) * held, slide=-0.05, scale=0.80, smile=True)
+    if i < 86:
+        k = (i - 78) / 8
+        return dict(rope=1.9 * k * k, lift=0.26 * (1 - k * k), right=mix(36, 40, k), left=mix(56, 40, k), tuck=10 * (1 - k), slide=-0.05 * (1 - k), scale=0.80 + 0.12 * k, smile=True)
+    k = (i - 86) / 10
+    dip = math.exp(-3.4 * k) * (1 - smooth((k - 0.7) / 0.3))
+    return dict(rope=1.9 + k, squash=1 - 0.24 * dip * math.cos(7 * k), left=40 * dip, right=40 * dip, scale=0.92 + 0.08 * smooth(k), smile=k < 0.7)
+
+
 def flip(i):
     if i < 8:
         k = math.sin(math.pi / 2 * i / 8)
@@ -682,6 +727,8 @@ def pose_for(name, i):
         return FINALES[name](i)
     if name == "sigma":
         return sigma(i)
+    if name == "swing":
+        return ride(i)
     return wake(i)
 
 

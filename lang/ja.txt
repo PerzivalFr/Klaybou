@@ -325,6 +325,10 @@ Ninja	忍者
 Pilote du futur	未来のパイロット
 Rappeur	ラッパー
 Père Noël	サンタクロース
+Cheveux de Tarzan	ターザンの髪
+Pagne léopard	ヒョウ柄の腰巻き
+Liane	つる
+Tarzan	ターザン
 Coût estimé	推定コスト
 Masqué	表示しない
 Ce que tes tokens coûteraient au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude APIの公開価格で計算した場合の金額です。サブスクリプションの場合、実際の支払額ではありません。
