@@ -402,6 +402,7 @@ namespace Klaybou
                         actions.Children.Add(Look.Button("\uE70F", Say.It("Écrire"), Look.Text, Look.Glass, Look.GlassHover, () => Writing(s)));
                         actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     }
+                    else if (CanAnswer(s) && c.Answerable) actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Text, Look.Glass, Look.GlassHover, () => Opened(s)));
                     else actions.Children.Add(Look.Button(null, Say.It("Ouvrir"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Opened(s)));
                 }
                 else if (c.Ringing)
@@ -598,7 +599,7 @@ namespace Klaybou
 
             var bottom = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
             if (question.Several && !ask.Complete) bottom.Children.Add(Look.Button(null, Say.It("Valider"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Confirmed(ask)));
-            if (!ask.Complete) bottom.Children.Add(Look.Button(null, Say.It("Passer"), Look.Text, Look.Glass, Look.GlassHover, () => Skipped(ask)));
+            if (!ask.Complete && (Ui.SkipsAlone || question.Several || ask.Questions.Count > 1)) bottom.Children.Add(Look.Button(null, Say.It("Passer"), Look.Text, Look.Glass, Look.GlassHover, () => Skipped(ask)));
             if (ask.Answers.Count > 0 && !ask.Busy) bottom.Children.Add(Look.Button(null, Say.It("Retour"), Look.Text, Look.Glass, Look.GlassHover, () => Reconsidered(ask)));
             if (ask.Status != "")
             {
@@ -642,7 +643,7 @@ namespace Klaybou
                 });
 
             var bottom = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 0) };
-            if ((permit.Session.CanTalk || Ui.DecidesByPage && permit.Session.Page != null) && request.Complete && !permit.Busy)
+            if (CanAnswer(permit.Session) && request.Complete && !permit.Busy)
             {
                 bottom.Children.Add(Look.Button(null, Say.It("Autoriser une fois"), Look.Ink, Look.ClayFill, Look.ClayHover, () => Decided(permit, true)));
                 bottom.Children.Add(Look.Button(null, Say.It("Refuser"), Look.Text, Look.Glass, Look.GlassHover, () => Decided(permit, false)));
@@ -806,6 +807,8 @@ namespace Klaybou
             Look.Interactive(row, Brushes.Transparent, Look.RowHover, () => Chosen(s));
             return row;
         }
+
+        static bool CanAnswer(Session s) { return s.CanTalk || Ui.AnswersByPage && s.Page != null; }
 
         static TextBlock Paragraph(string text)
         {

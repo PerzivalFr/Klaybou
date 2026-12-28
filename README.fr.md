@@ -35,7 +35,7 @@ Tu vois qui travaille, qui a fini et qui a besoin de toi, et tu réponds à la v
 </tr>
 </table>
 
-Répondre, appeler et écrire ne marche que sous Windows pour l'instant : voir [ce qui marche, et où](#ce-qui-marche-et-où).
+Appeler et écrire ne marche que sous Windows pour l'instant : voir [ce qui marche, et où](#ce-qui-marche-et-où).
 
 ### Autoriser ou refuser
 
@@ -157,8 +157,9 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 | Sessions, tokens, mascotte, positions, personnalisation | Oui | Oui |
 | Ouvrir une session dans Claude | Oui | Oui |
 | Voir les questions et les demandes d'autorisation de Claude | Oui | Oui |
-| Autoriser ou refuser une demande | Oui | Linux : avec [l'accessibilité](#linux). macOS : pas encore |
-| Répondre d'un clic, appels, choix du micro, raccourcis clavier, messages, images et code partagés | Oui | Pas encore |
+| Répondre à une question, autoriser ou refuser une demande | Oui | Linux : avec [l'accessibilité](#linux). macOS : pas encore |
+| Appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
+| Raccourcis clavier | Oui | Linux : sous KDE, pour la liste et la carte. macOS : pas encore |
 | Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
 
 La version macOS et Linux est récente. Elle démarre et passe ses tests automatiques sur de vraies machines macOS et Linux, mais personne ne l'a encore utilisée au quotidien : les retours sont les bienvenus.
@@ -192,13 +193,13 @@ tar xzf Klaybou-linux-x64.tar.gz
 
 Les fenêtres sont placées avec X11 : sous Wayland, il faut XWayland.
 
-Pour autoriser ou refuser les demandes de Claude depuis Klaybou, quitte l'app Claude et lance-la avec l'accessibilité :
+Pour répondre aux questions et aux demandes d'autorisation de Claude depuis Klaybou, quitte l'app Claude et lance-la avec l'accessibilité :
 
 ```sh
 env ACCESSIBILITY_ENABLED=1 claude-desktop --force-renderer-accessibility
 ```
 
-Klaybou presse alors le bouton à ta place, comme un lecteur d'écran, et seulement sur une carte qui montre la commande que tu as lue. Avec l'accessibilité, les autres programmes de ta session peuvent aussi lire et presser les boutons de Claude.
+Klaybou presse alors les boutons à ta place, comme un lecteur d'écran. Il n'autorise ou ne refuse que sur une carte qui montre la commande que tu as lue. Avec l'accessibilité, les autres programmes de ta session peuvent aussi lire et presser les boutons de Claude.
 
 ### Ensuite
 

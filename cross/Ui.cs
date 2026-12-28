@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using Avalonia.Controls.Platform;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
@@ -83,19 +82,20 @@ public static class Ui
 
     public const bool Calls = false;
 
-    public static readonly bool DecidesByPage = OperatingSystem.IsLinux();
+    // L'app n'a pas de « Passer » pour une question seule : il faudrait lui écrire, ce qu'elle ne permet pas sous Linux.
+    public static readonly bool AnswersByPage = OperatingSystem.IsLinux(), SkipsAlone = !OperatingSystem.IsLinux();
 
     public static List<KeyValuePair<string, string>> Mics => new();
 
-    public static readonly KeyValuePair<string, string>[] Shortcuts = Array.Empty<KeyValuePair<string, string>>();
+    public static readonly KeyValuePair<string, string>[] Shortcuts = Klaybou.Shortcuts.Works ? new KeyValuePair<string, string>[] { new("list", "Ouvrir ou replier la liste"), new("close", "Fermer la carte") } : Array.Empty<KeyValuePair<string, string>>();
 
-    public static string KeyLabel(string text) => "";
+    public static string KeyLabel(string text) => Klaybou.Shortcuts.Label(text);
 
-    public static bool KeyTaken(string name) => false;
+    public static bool KeyTaken(string name) => Klaybou.Shortcuts.IsTaken(name);
 
-    public static void PauseKeys(bool on) { }
+    public static void PauseKeys(bool on) => Klaybou.Shortcuts.Pause(on);
 
-    public static void OnShortcut(Window window, Func<string, bool> use) { }
+    public static void OnShortcut(Window window, Func<string, bool> use) => Klaybou.Shortcuts.Catch(window, use);
 
     public static Window Any;
 
@@ -140,7 +140,8 @@ public static class Ui
         window.Topmost = true;
         window.WindowStartupLocation = WindowStartupLocation.Manual;
         // KDE ramène une fenêtre ordinaire dans la zone libre commune à tous les écrans. Ailleurs, Cinnamon cacherait un Dock sous un jeu en plein écran.
-        if (OperatingSystem.IsLinux() && (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE")) X11Properties.SetNetWmWindowType(window, X11NetWmWindowType.Dock);
+        if (!OperatingSystem.IsLinux() || !(Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Contains("KDE")) return;
+        Foremost.Make(window);
     }
 
     public static void Dialog(Window window)

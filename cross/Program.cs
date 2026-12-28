@@ -28,6 +28,8 @@ public class OverlayWindow : Pane
     List<Session> live = new();
     Session toast;
     Permit permit;
+    Ask ask;
+    Card shown;
     DateTime toastEnd;
     static readonly TimeSpan ShortestFrame = TimeSpan.FromMilliseconds(7);
     TimeSpan lastMove;
@@ -53,15 +55,18 @@ public class OverlayWindow : Pane
         Content = holder;
         view.Clicked += c => Open(c.Session);
         view.Opened += Open;
-        view.Picked += (ask, _) => Open(ask.Session);
+        view.Picked += (a, option) => { a.Pick(option); Reply(a); };
+        view.Confirmed += a => { a.Confirm(); Reply(a); };
+        view.Reconsidered += a => { a.Back(); Draw(); };
         view.Decided += (p, allow) => { if (p.Ready) Answer.Decide(p, allow); Draw(); };
-        view.Skipped += ask => Open(ask.Session);
+        view.Skipped += a => { a.Skip(); Reply(a); };
         view.Chosen += Open;
         view.Dismissed += c => Dismiss(c.Session);
         view.Customizing += Customize;
         view.Toggled += Pace;
         view.Counting += ShowTokens;
         books = new Bookkeeper(home);
+        Shortcuts.Pressed += OnShortcut;
         Settings.Changed += Adopt;
         Opened += (_, _) => Adopt();
         animation.Tick += seconds => Advance(seconds, Settings.Flat ? seconds : Math.Min(seconds, 0.1));
@@ -312,11 +317,33 @@ public class OverlayWindow : Pane
         }
         if (toast != null && DateTime.UtcNow > toastEnd) toast = null;
         var waiting = sessions.LastOrDefault(s => s.State == State.Waiting && !hidden.Contains(AlertKey(s)));
-        var card = waiting != null ? new Card { Kind = CardKind.Waiting, Session = waiting, Ask = waiting.Questions.Count > 0 ? new Ask(waiting) : null } : toast != null ? new Card { Kind = CardKind.Done, Session = toast } : null;
-        card = WithPermit(card);
+        var card = waiting != null ? WithPermit(WithAsk(new Card { Kind = CardKind.Waiting, Session = waiting }))
+            : toast != null ? new Card { Kind = CardKind.Done, Session = toast } : null;
+        shown = card;
         view.Update(sessions, card);
         companion?.Update(sessions, card, view.Music);
         Pace();
+    }
+
+    // Une même question garde ses réponses déjà données tant que Claude attend.
+    Card WithAsk(Card card)
+    {
+        if (card.Session.Questions.Count == 0) return card;
+        if (ask == null || ask.Id != card.Session.AskId) ask = new Ask(card.Session);
+        if (ask.Sent)
+        {
+            hidden.Add(AlertKey(card.Session));
+            return null;
+        }
+        card.Ask = ask;
+        return card;
+    }
+
+    void Reply(Ask given)
+    {
+        if (!Ui.AnswersByPage || given.Session.Page == null) Open(given.Session);
+        else if (given.Complete) Answer.Send(given);
+        Draw();
     }
 
     // La même demande garde son état tant que Claude attend.
@@ -339,6 +366,15 @@ public class OverlayWindow : Pane
     {
         if (s.State == State.Waiting) hidden.Add(AlertKey(s));
         else toast = null;
+        Draw();
+    }
+
+    void OnShortcut(string name)
+    {
+        if (demo.IsRunning) return;
+        if (name == "list") view.Expanded = !view.Expanded;
+        else if (shown != null) Dismiss(shown.Session);
+        else view.Expanded = false;
         Draw();
     }
 
@@ -380,6 +416,7 @@ public class App : Application
                 Dispatcher.UIThread.Post(window.ShowGuide);
             }
             if (Options.Contains("--demo")) window.StartDemo();
+            if (!Options.Contains("--check")) Shortcuts.Listen();
             if (Options.Contains("--check")) DispatcherTimer.RunOnce(() => { Console.WriteLine("ok bar=" + window.IsVisible + " " + window.Position + " " + window.Bounds.Size + (window.Mate == null ? "" : " free=" + window.Mate.IsVisible + " " + window.Mate.Position + " " + window.Mate.Bounds.Size)); Console.WriteLine("music=" + Music.IsPlaying()); desktop.Shutdown(); }, TimeSpan.FromSeconds(4));
         }
         base.OnFrameworkInitializationCompleted();

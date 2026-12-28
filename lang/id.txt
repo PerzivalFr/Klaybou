@@ -384,6 +384,7 @@ Maj	Shift
 Parler ou raccrocher	Bicara atau tutup telepon
 Ouvrir ou replier la liste	Buka atau lipat daftar
 Refuser ou fermer la carte	Tolak atau tutup kartu
+Fermer la carte	Tutup kartu
 Raccourcis clavier	Pintasan keyboard
 Retirer	Hapus
 Appuie sur une touche…	Tekan sebuah tombol…

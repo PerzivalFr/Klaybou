@@ -384,6 +384,7 @@ Maj	Umschalt
 Parler ou raccrocher	Sprechen oder auflegen
 Ouvrir ou replier la liste	Liste öffnen oder einklappen
 Refuser ou fermer la carte	Ablehnen oder Karte schließen
+Fermer la carte	Karte schließen
 Raccourcis clavier	Tastenkürzel
 Retirer	Entfernen
 Appuie sur une touche…	Taste drücken…

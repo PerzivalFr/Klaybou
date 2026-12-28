@@ -384,6 +384,7 @@ Maj	Shift
 Parler ou raccrocher	बात करें या कॉल काटें
 Ouvrir ou replier la liste	सूची खोलें या समेटें
 Refuser ou fermer la carte	मना करें या कार्ड बंद करें
+Fermer la carte	कार्ड बंद करो
 Raccourcis clavier	कीबोर्ड शॉर्टकट
 Retirer	हटाएँ
 Appuie sur une touche…	कोई कुंजी दबाएँ…

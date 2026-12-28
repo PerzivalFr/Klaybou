@@ -384,6 +384,7 @@ Maj	Shift
 Parler ou raccrocher	通话或挂断
 Ouvrir ou replier la liste	展开或收起列表
 Refuser ou fermer la carte	拒接或关闭卡片
+Fermer la carte	关闭卡片
 Raccourcis clavier	键盘快捷键
 Retirer	移除
 Appuie sur une touche…	请按一个键…

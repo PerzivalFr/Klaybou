@@ -37,7 +37,7 @@ namespace Klaybou
 
         public const bool Calls = true;
 
-        public static readonly bool DecidesByPage = false;
+        public static readonly bool AnswersByPage = false, SkipsAlone = true;
 
         public static readonly KeyValuePair<string, string>[] Shortcuts =
         {

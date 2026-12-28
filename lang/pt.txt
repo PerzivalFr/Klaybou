@@ -384,6 +384,7 @@ Maj	Shift
 Parler ou raccrocher	Falar ou desligar
 Ouvrir ou replier la liste	Abrir ou recolher a lista
 Refuser ou fermer la carte	Recusar ou fechar o cartão
+Fermer la carte	Fechar o cartão
 Raccourcis clavier	Atalhos de teclado
 Retirer	Remover
 Appuie sur une touche…	Pressione uma tecla…
