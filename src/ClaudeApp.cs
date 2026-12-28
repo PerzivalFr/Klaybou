@@ -43,6 +43,12 @@ namespace Klaybou
             return pids.Count > 0 && Win.HasAppWindow(pids);
         }
 
+        public static bool IsInFront()
+        {
+            var window = MainWindow();
+            return window != IntPtr.Zero && Win.GetForegroundWindow() == window;
+        }
+
         public static IntPtr MainWindow()
         {
             foreach (var p in Process.GetProcessesByName("claude"))
@@ -88,6 +94,14 @@ namespace Klaybou
                 if (button == null) break;
             }
             return Say.It("L'appel n'a pas démarré. Réessaie depuis l'app Claude.");
+        }
+
+        // Claude ne parle jamais en premier, mais il annonce à voix haute ce qu'il finit pendant un appel.
+        public string Report(Session session, string request)
+        {
+            var problem = SendMessage(session, request);
+            discreet = false;
+            return problem;
         }
 
         public string SendMessage(Session session, string text)
@@ -710,7 +724,12 @@ namespace Klaybou
 
     public static class Microphone
     {
-        public static bool UsedByClaude()
+        public static bool UsedByClaude() { return Used(true); }
+
+        // Discord, un jeu avec le vocal ouvert… Notre propre écoute ne compte pas.
+        public static bool UsedByOthers() { return Used(false); }
+
+        static bool Used(bool byClaude)
         {
             try
             {
@@ -721,7 +740,7 @@ namespace Klaybou
                 for (var i = 0; i < count; i++)
                 {
                     IMMDevice device;
-                    if (devices.Item(i, out device) == 0 && AudioSessions.Of(device).Any(s => s.Active)) return true;
+                    if (devices.Item(i, out device) == 0 && AudioSessions.Of(device, byClaude).Any(s => s.Active)) return true;
                 }
             }
             catch (COMException) { }
@@ -737,11 +756,12 @@ namespace Klaybou
 
     static class AudioSessions
     {
-        public static List<AudioSession> Of(IMMDevice device)
+        public static List<AudioSession> Of(IMMDevice device, bool ofClaude = true)
         {
             var found = new List<AudioSession>();
             var pids = new HashSet<uint>();
             foreach (var p in Process.GetProcessesByName("claude")) using (p) pids.Add((uint)p.Id);
+            var self = (uint)Process.GetCurrentProcess().Id;
 
             var id = typeof(IAudioSessionManager2).GUID;
             object raw;
@@ -759,7 +779,7 @@ namespace Klaybou
                 int state;
                 control.GetProcessId(out pid);
                 control.GetState(out state);
-                if (pids.Contains(pid)) found.Add(new AudioSession { Active = state == 1, Meter = session as IAudioMeterInformation });
+                if (ofClaude ? pids.Contains(pid) : pid != 0 && pid != self && !pids.Contains(pid)) found.Add(new AudioSession { Active = state == 1, Meter = session as IAudioMeterInformation });
             }
             return found;
         }

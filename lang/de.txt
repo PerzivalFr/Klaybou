@@ -375,3 +375,10 @@ Télécharger	Herunterladen
 Pas de préférence, choisis pour moi.	Keine Vorliebe, entscheide du für mich.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Klaybou mit dieser Version aktualisieren? Deine Einstellungen bleiben erhalten.
 Mettre à jour	Aktualisieren
+J'ai fini. Je t'appelle pour te raconter…	Ich bin fertig. Ich rufe dich an und erzähle…
+Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	Sag mir laut in zwei Sätzen, was du gerade fertiggestellt hast und was du von mir brauchst.
+Je prépare mon résumé…	Ich bereite meine Zusammenfassung vor…
+M'appeler à la fin d'une tâche	Mich am Ende einer Aufgabe anrufen
+Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude fasst laut zusammen, was er gemacht hat, und legt auf, wenn du nichts sagst. Nach einer Aufgabe von mindestens einer Minute und nie, wenn du in der Claude-App bist.
+Même pendant un vocal	Auch während eines Voice-Chats
+Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Er ruft auch an, wenn Discord oder ein Spiel dein Mikrofon benutzt. Die anderen hören dann deine Antwort.

@@ -321,6 +321,8 @@ namespace Klaybou
             Switch(page, "Danser avec la musique", "Quand il travaille et qu'une appli joue de la musique.", Settings.Dances, () => Settings.Dances = !Settings.Dances);
             Switch(page, "Mode Sigma", "De temps en temps, pendant qu'il travaille.", Settings.Sigma, () => Settings.Sigma = !Settings.Sigma);
             Switch(page, "Annoncer les tâches finies", "Une carte s'ouvre quelques secondes à la fin de chaque tâche.", Settings.Toasts, () => Settings.Toasts = !Settings.Toasts);
+            if (Ui.Calls) Switch(page, "M'appeler à la fin d'une tâche", "Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.", Settings.Rings, () => Settings.Rings = !Settings.Rings);
+            if (Ui.Calls && Settings.Rings) Switch(page, "Même pendant un vocal", "Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.", Settings.RingsOver, () => Settings.RingsOver = !Settings.RingsOver);
             Switch(page, "Afficher les tokens", "La consommation du jour, par session et au total, dans la liste.", Settings.Tokens, () => Settings.Tokens = !Settings.Tokens);
             Switch(page, "Annoncer les mises à jour", "Une fois par jour, il demande à GitHub si une nouvelle version est sortie.", Settings.Updates, () => Settings.Updates = !Settings.Updates);
             Head(page, "Coût estimé", null);

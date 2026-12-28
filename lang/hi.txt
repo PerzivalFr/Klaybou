@@ -375,3 +375,10 @@ Télécharger	डाउनलोड करें
 Pas de préférence, choisis pour moi.	कोई पसंद नहीं, मेरे लिए आप चुनें।
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Klaybou को इस वर्शन से अपडेट करें? आपकी सेटिंग बनी रहेंगी।
 Mettre à jour	अपडेट करें
+J'ai fini. Je t'appelle pour te raconter…	काम हो गया। बताने के लिए कॉल कर रहा हूँ…
+Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	दो वाक्यों में बोलकर बताओ कि तुमने अभी क्या पूरा किया और तुम्हें मुझसे क्या चाहिए।
+Je prépare mon résumé…	सारांश तैयार कर रहा हूँ…
+M'appeler à la fin d'une tâche	काम पूरा होने पर मुझे कॉल करें
+Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude बोलकर बताता है कि उसने क्या किया, और आप कुछ न कहें तो कॉल काट देता है। कम से कम एक मिनट के काम के बाद, और तब कभी नहीं जब आप Claude ऐप में हों।
+Même pendant un vocal	वॉइस चैट के दौरान भी
+Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord या कोई गेम आपका माइक्रोफ़ोन इस्तेमाल कर रहा हो तब भी कॉल करता है। बाकी लोग आपका जवाब सुनेंगे।

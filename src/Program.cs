@@ -26,6 +26,7 @@ namespace Klaybou
         static readonly TimeSpan SentLength = TimeSpan.FromSeconds(2.5);
         static readonly TimeSpan FeedLength = TimeSpan.FromMinutes(20);
         static readonly TimeSpan FarewellLength = TimeSpan.FromSeconds(4);
+        static readonly TimeSpan ShortestReported = TimeSpan.FromMinutes(1);
 
         readonly string home;
         readonly SessionReader reader;
@@ -34,6 +35,8 @@ namespace Klaybou
         readonly OverlayView view = new OverlayView();
         readonly HashSet<string> hidden = new HashSet<string>();
         readonly Dictionary<string, State> previous = new Dictionary<string, State>();
+        readonly Dictionary<string, DateTime> began = new Dictionary<string, DateTime>();
+        readonly Dictionary<string, VoiceCall> reports = new Dictionary<string, VoiceCall>();
         readonly Beat animation = new Beat();
         readonly Stopwatch demo = new Stopwatch();
         List<Session> live = new List<Session>();
@@ -315,7 +318,14 @@ namespace Klaybou
             foreach (var s in sessions)
             {
                 State before;
-                if (previous.TryGetValue(s.Id, out before) && s.State == State.Done && before == State.Working && (Settings.Toasts || demo.IsRunning))
+                var known = previous.TryGetValue(s.Id, out before);
+                if (s.State == State.Working && !(known && (before == State.Working || before == State.Waiting))) began[s.Id] = DateTime.UtcNow;
+                if (known && s.State == State.Done && before != State.Done && !demo.IsRunning && Report(s))
+                {
+                    previous[s.Id] = s.State;
+                    continue;
+                }
+                if (known && s.State == State.Done && before == State.Working && (Settings.Toasts || demo.IsRunning))
                 {
                     toast = s;
                     toastEnd = DateTime.UtcNow + ToastLength;
@@ -498,6 +508,25 @@ namespace Klaybou
             call = new VoiceCall(s, home);
             call.Start();
             Render();
+        }
+
+        bool Report(Session s)
+        {
+            VoiceCall earlier;
+            if (reports.TryGetValue(s.Id, out earlier))
+            {
+                reports.Remove(s.Id);
+                // Ce tour-ci n'était que le résumé demandé par Klaybou.
+                if (earlier.Asked) return true;
+            }
+            DateTime start;
+            if (!Settings.Rings || test || !s.CanTalk || !began.TryGetValue(s.Id, out start) || DateTime.UtcNow - start < ShortestReported) return false;
+            if (call != null && call.Phase != CallPhase.Ended || message != null || ClaudeApp.IsInFront() || Microphone.UsedByClaude() || !Settings.RingsOver && Microphone.UsedByOthers()) return false;
+            Follow(s);
+            callEnded = null;
+            reports[s.Id] = call = new VoiceCall(s, home, true);
+            call.Start();
+            return true;
         }
 
         void Leave(Session s)

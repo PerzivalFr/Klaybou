@@ -128,6 +128,7 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 - Les questions de Claude s'affichent en entier avec leurs propositions, à choix unique ou multiple, et s'enchaînent s'il y en a plusieurs. Tu peux en passer une, ou revenir sur une réponse avant l'envoi.
 - Les demandes d'autorisation montrent la commande ou la modification en entier : tu l'autorises une fois, ou tu la refuses. Klaybou ne décide jamais à ta place.
 - Appels vocaux, avec le micro de ton choix. Ils raccrochent quand tu dis « c'est bon » ou après 30 secondes de silence, mais pas si tu enchaînes avec une demande.
+- En option, Claude t'appelle à la fin d'une tâche et te résume à voix haute ce qu'il a fait. Pour ça, Klaybou lui envoie un court message dans la session, ce qui consomme quelques tokens.
 - Messages écrits, avec la réponse au même endroit.
 - Images et code partagés par Claude, affichés en grand.
 

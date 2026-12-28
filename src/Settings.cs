@@ -161,7 +161,7 @@ namespace Klaybou
 
         public static string Name;
         public static Choice Color, Hat, Face, Body, Back, Hand;
-        public static bool Flat, White, OnTaskbar, Dances, Sigma, Toasts, Tokens, Updates, Guided;
+        public static bool Flat, White, OnTaskbar, Dances, Sigma, Toasts, Tokens, Updates, Rings, RingsOver, Guided;
         public static string Mic, Language, Money;
         public static double Size, FreeX, FreeY;
         public static Spot Spot;
@@ -196,7 +196,7 @@ namespace Klaybou
             Hand = Hands[0];
             Flat = White = OnTaskbar = false;
             Dances = Sigma = Toasts = Tokens = Updates = true;
-            Guided = false;
+            Guided = Rings = RingsOver = false;
             Mic = Language = Money = "";
             Size = 1;
             FreeX = 0.97;
@@ -256,6 +256,8 @@ namespace Klaybou
             Sigma = flag("sigma", Sigma);
             Toasts = flag("toasts", Toasts);
             Updates = flag("updates", Updates);
+            Rings = flag("rings", Rings);
+            RingsOver = flag("ringsover", RingsOver);
             Tokens = flag("tokens", Tokens);
             Guided = flag("guided", true);
             Mic = read("mic");
@@ -296,7 +298,7 @@ namespace Klaybou
             {
                 "name=" + Name, "color=" + Color.Id, "hat=" + Hat.Id, "face=" + Face.Id, "body=" + Body.Id, "back=" + Back.Id, "hand=" + Hand.Id, "flat=" + flag(Flat), "white=" + flag(White), "size=" + number(Size),
                 "spot=" + Spot, "taskbar=" + flag(OnTaskbar), "x=" + number(FreeX), "y=" + number(FreeY), "launch=" + Launch,
-                "dances=" + flag(Dances), "sigma=" + flag(Sigma), "toasts=" + flag(Toasts), "tokens=" + flag(Tokens), "updates=" + flag(Updates), "guided=" + flag(Guided), "mic=" + Mic, "language=" + Language, "money=" + Money
+                "dances=" + flag(Dances), "sigma=" + flag(Sigma), "toasts=" + flag(Toasts), "tokens=" + flag(Tokens), "updates=" + flag(Updates), "rings=" + flag(Rings), "ringsover=" + flag(RingsOver), "guided=" + flag(Guided), "mic=" + Mic, "language=" + Language, "money=" + Money
             };
             try
             {

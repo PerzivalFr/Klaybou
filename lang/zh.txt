@@ -375,3 +375,10 @@ Télécharger	下载
 Pas de préférence, choisis pour moi.	没有偏好，请替我选择。
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	用这个版本更新 Klaybou 吗？你的设置会保留。
 Mettre à jour	更新
+J'ai fini. Je t'appelle pour te raconter…	我完成了，打电话告诉你…
+Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	请用两句话大声告诉我你刚完成了什么，以及需要我做什么。
+Je prépare mon résumé…	正在准备总结…
+M'appeler à la fin d'une tâche	任务完成后给我打电话
+Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude 会用语音总结它做了什么，如果你不说话就会挂断。仅在至少一分钟的任务之后，并且在你使用 Claude 应用时绝不拨打。
+Même pendant un vocal	语音聊天时也可以
+Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	当 Discord 或游戏正在使用你的麦克风时也会打来。其他人会听到你的回答。

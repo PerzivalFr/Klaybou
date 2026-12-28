@@ -128,6 +128,7 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 - Claude's questions show in full with their choices, single or multiple, one after the other when there are several. You can skip one, or go back on an answer before it is sent.
 - Permission requests show the whole command or change: you allow it once, or deny it. Klaybou never decides for you.
 - Voice calls, with the microphone you pick. They hang up when you say "that's all" or after 30 seconds of silence, but not if you go on with a request.
+- Optionally, Claude calls you when a task is done and tells you out loud what it did. To do so, Klaybou sends it a short message in the session, which uses a few tokens.
 - Written messages, with the reply in the same place.
 - Pictures and code shared by Claude, shown large.
 

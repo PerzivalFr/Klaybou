@@ -375,3 +375,10 @@ Télécharger	다운로드
 Pas de préférence, choisis pour moi.	선호하는 것이 없으니 대신 골라 주세요.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	이 버전으로 Klaybou를 업데이트할까요? 설정은 그대로 유지됩니다.
 Mettre à jour	업데이트
+J'ai fini. Je t'appelle pour te raconter…	끝났습니다. 알려 드리려고 전화합니다…
+Résume-moi à voix haute, en deux phrases, ce que tu viens de finir et ce dont tu as besoin de ma part.	방금 끝낸 일과 나에게 필요한 것을 두 문장으로 소리 내어 말해 줘.
+Je prépare mon résumé…	요약을 준비하는 중…
+M'appeler à la fin d'une tâche	작업이 끝나면 전화하기
+Claude te résume à voix haute ce qu'il a fait, puis ça raccroche si tu ne dis rien. Après une tâche d'au moins une minute, et jamais si tu es dans l'app Claude.	Claude가 한 일을 음성으로 요약하고, 아무 말이 없으면 전화를 끊습니다. 1분 이상 걸린 작업 뒤에만 걸고, Claude 앱을 쓰는 중이면 걸지 않습니다.
+Même pendant un vocal	음성 채팅 중에도
+Il t'appelle aussi quand Discord ou un jeu utilise ton micro. Les autres t'entendront lui répondre.	Discord나 게임이 마이크를 쓰는 중에도 전화합니다. 다른 사람들에게 내 대답이 들립니다.
