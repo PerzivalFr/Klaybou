@@ -193,6 +193,14 @@ It places windows through X11, so on Wayland it needs XWayland.
 
 Right-click the mascot, or its orange icon near the clock or in the menu bar, to customize it. That icon also lets you quit, and uninstall on Windows.
 
+### Updating
+
+Your settings and your customized Klaybou are kept. There is no need to uninstall the old version.
+
+- **Windows**: open the new `Klaybou.exe` and agree to replace the old one.
+- **macOS**: quit Klaybou, then replace `Klaybou.app` in Applications.
+- **Linux**: run `install.sh` again, then open Klaybou.
+
 ## Good to know
 
 On Windows:

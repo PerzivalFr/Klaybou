@@ -193,6 +193,14 @@ Les fenêtres sont placées avec X11 : sous Wayland, il faut XWayland.
 
 Fais un clic droit sur la mascotte, ou sur son icône orange près de l'horloge ou dans la barre des menus, pour la personnaliser. Cette icône permet aussi de quitter, et de désinstaller sous Windows.
 
+### Mettre à jour
+
+Tes réglages et ton Klaybou personnalisé sont gardés. Pas besoin de désinstaller l'ancienne version.
+
+- **Windows** : ouvre le nouveau `Klaybou.exe` et accepte de remplacer l'ancien.
+- **macOS** : quitte Klaybou, puis remplace `Klaybou.app` dans Applications.
+- **Linux** : relance `install.sh`, puis ouvre Klaybou.
+
 ## Bon à savoir
 
 Sous Windows :
