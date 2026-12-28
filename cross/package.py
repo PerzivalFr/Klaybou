@@ -27,7 +27,7 @@ echo "Klaybou is installed. Start it from your applications menu, or run: $bin/k
 
 PLIST = {
     "CFBundleName": "Klaybou", "CFBundleDisplayName": "Klaybou", "CFBundleIdentifier": "io.github.klaybou", "CFBundleExecutable": "Klaybou",
-    "CFBundlePackageType": "APPL", "CFBundleIconFile": "klaybou", "CFBundleShortVersionString": "1.4.2", "CFBundleVersion": "7", "LSMinimumSystemVersion": "14.0",
+    "CFBundlePackageType": "APPL", "CFBundleIconFile": "klaybou", "CFBundleShortVersionString": "1.4.3", "CFBundleVersion": "8", "LSMinimumSystemVersion": "14.0",
     "LSUIElement": True, "NSHighResolutionCapable": True, "NSAppleEventsUsageDescription": "Klaybou checks whether music is playing so it can dance.",
 }
 
