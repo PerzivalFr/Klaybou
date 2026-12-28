@@ -87,15 +87,15 @@ public static class Ui
 
     public static List<KeyValuePair<string, string>> Mics => new();
 
-    public static readonly KeyValuePair<string, string>[] Shortcuts = Array.Empty<KeyValuePair<string, string>>();
+    public static readonly KeyValuePair<string, string>[] Shortcuts = Klaybou.Shortcuts.Works ? new KeyValuePair<string, string>[] { new("list", "Ouvrir ou replier la liste"), new("close", "Fermer la carte") } : Array.Empty<KeyValuePair<string, string>>();
 
-    public static string KeyLabel(string text) => "";
+    public static string KeyLabel(string text) => Klaybou.Shortcuts.Label(text);
 
-    public static bool KeyTaken(string name) => false;
+    public static bool KeyTaken(string name) => Klaybou.Shortcuts.IsTaken(name);
 
-    public static void PauseKeys(bool on) { }
+    public static void PauseKeys(bool on) => Klaybou.Shortcuts.Pause(on);
 
-    public static void OnShortcut(Window window, Func<string, bool> use) { }
+    public static void OnShortcut(Window window, Func<string, bool> use) => Klaybou.Shortcuts.Catch(window, use);
 
     public static Window Any;
 

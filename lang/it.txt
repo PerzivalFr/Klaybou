@@ -384,6 +384,7 @@ Maj	Maiusc
 Parler ou raccrocher	Parlare o riagganciare
 Ouvrir ou replier la liste	Aprire o chiudere l'elenco
 Refuser ou fermer la carte	Rifiutare o chiudere la scheda
+Fermer la carte	Chiudi la scheda
 Raccourcis clavier	Scorciatoie da tastiera
 Retirer	Rimuovi
 Appuie sur une touche…	Premi un tasto…

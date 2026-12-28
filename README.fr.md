@@ -158,7 +158,8 @@ Elle travaille quand Claude travaille, fait la sieste quand il ne se passe rien,
 | Ouvrir une session dans Claude | Oui | Oui |
 | Voir les questions et les demandes d'autorisation de Claude | Oui | Oui |
 | Répondre à une question, autoriser ou refuser une demande | Oui | Linux : avec [l'accessibilité](#linux). macOS : pas encore |
-| Appels, choix du micro, raccourcis clavier, messages, images et code partagés | Oui | Pas encore |
+| Appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
+| Raccourcis clavier | Oui | Linux : sous KDE, pour la liste et la carte. macOS : pas encore |
 | Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
 
 La version macOS et Linux est récente. Elle démarre et passe ses tests automatiques sur de vraies machines macOS et Linux, mais personne ne l'a encore utilisée au quotidien : les retours sont les bienvenus.

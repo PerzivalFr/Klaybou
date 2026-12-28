@@ -384,6 +384,7 @@ Maj	Mayús
 Parler ou raccrocher	Hablar o colgar
 Ouvrir ou replier la liste	Abrir o plegar la lista
 Refuser ou fermer la carte	Rechazar o cerrar la tarjeta
+Fermer la carte	Cerrar la tarjeta
 Raccourcis clavier	Atajos de teclado
 Retirer	Quitar
 Appuie sur une touche…	Pulsa una tecla…

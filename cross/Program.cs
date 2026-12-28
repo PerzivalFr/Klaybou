@@ -29,6 +29,7 @@ public class OverlayWindow : Pane
     Session toast;
     Permit permit;
     Ask ask;
+    Card shown;
     DateTime toastEnd;
     static readonly TimeSpan ShortestFrame = TimeSpan.FromMilliseconds(7);
     TimeSpan lastMove;
@@ -65,6 +66,7 @@ public class OverlayWindow : Pane
         view.Toggled += Pace;
         view.Counting += ShowTokens;
         books = new Bookkeeper(home);
+        Shortcuts.Pressed += OnShortcut;
         Settings.Changed += Adopt;
         Opened += (_, _) => Adopt();
         animation.Tick += seconds => Advance(seconds, Settings.Flat ? seconds : Math.Min(seconds, 0.1));
@@ -317,6 +319,7 @@ public class OverlayWindow : Pane
         var waiting = sessions.LastOrDefault(s => s.State == State.Waiting && !hidden.Contains(AlertKey(s)));
         var card = waiting != null ? WithPermit(WithAsk(new Card { Kind = CardKind.Waiting, Session = waiting }))
             : toast != null ? new Card { Kind = CardKind.Done, Session = toast } : null;
+        shown = card;
         view.Update(sessions, card);
         companion?.Update(sessions, card, view.Music);
         Pace();
@@ -366,6 +369,15 @@ public class OverlayWindow : Pane
         Draw();
     }
 
+    void OnShortcut(string name)
+    {
+        if (demo.IsRunning) return;
+        if (name == "list") view.Expanded = !view.Expanded;
+        else if (shown != null) Dismiss(shown.Session);
+        else view.Expanded = false;
+        Draw();
+    }
+
     void Open(Session s)
     {
         view.Expanded = false;
@@ -404,6 +416,7 @@ public class App : Application
                 Dispatcher.UIThread.Post(window.ShowGuide);
             }
             if (Options.Contains("--demo")) window.StartDemo();
+            if (!Options.Contains("--check")) Shortcuts.Listen();
             if (Options.Contains("--check")) DispatcherTimer.RunOnce(() => { Console.WriteLine("ok bar=" + window.IsVisible + " " + window.Position + " " + window.Bounds.Size + (window.Mate == null ? "" : " free=" + window.Mate.IsVisible + " " + window.Mate.Position + " " + window.Mate.Bounds.Size)); Console.WriteLine("music=" + Music.IsPlaying()); desktop.Shutdown(); }, TimeSpan.FromSeconds(4));
         }
         base.OnFrameworkInitializationCompleted();

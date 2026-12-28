@@ -384,6 +384,7 @@ Maj	Shift
 Parler ou raccrocher	話す・電話を切る
 Ouvrir ou replier la liste	リストを開く・たたむ
 Refuser ou fermer la carte	断る・カードを閉じる
+Fermer la carte	カードを閉じる
 Raccourcis clavier	キーボードショートカット
 Retirer	解除
 Appuie sur une touche…	キーを押してください…

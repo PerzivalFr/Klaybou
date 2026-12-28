@@ -158,7 +158,8 @@ It works when Claude works, naps when nothing is going on, dances when music pla
 | Opening a session in Claude | Yes | Yes |
 | Seeing Claude's questions and permission requests | Yes | Yes |
 | Answering a question, allowing or denying a request | Yes | Linux: with [accessibility on](#linux). macOS: not yet |
-| Voice calls, microphone choice, keyboard shortcuts, messages, shared pictures and code | Yes | Not yet |
+| Voice calls, microphone choice, messages, shared pictures and code | Yes | Not yet |
+| Keyboard shortcuts | Yes | Linux: on KDE, for the list and the card. macOS: not yet |
 | Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
 
 The macOS and Linux version is new. It starts and passes its automated tests on real macOS and Linux machines, but nobody has used it day to day yet: reports are welcome.

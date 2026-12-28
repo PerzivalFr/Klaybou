@@ -384,6 +384,7 @@ Maj	Shift
 Parler ou raccrocher	말하기 또는 끊기
 Ouvrir ou replier la liste	목록 열기 또는 접기
 Refuser ou fermer la carte	거절 또는 카드 닫기
+Fermer la carte	카드 닫기
 Raccourcis clavier	키보드 단축키
 Retirer	해제
 Appuie sur une touche…	키를 누르세요…
