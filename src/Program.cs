@@ -709,7 +709,7 @@ namespace Klaybou
             AppDomain.CurrentDomain.ProcessExit += (s, e) => ParkedWindow.RestoreAny();
             using (var gate = new Mutex(true, "Klaybou" + (test ? "-test" : ""), out first))
             {
-                if (!first && (test || Setup.IsInstalled || !Prompt.Ask("Klaybou est déjà lancé. Le remplacer par cette version ?", "Remplacer"))) return 1;
+                if (!first && (test || Setup.IsInstalled || !Prompt.Ask("Klaybou est déjà lancé. Le remplacer par cette version ? Tes réglages sont gardés.", "Remplacer"))) return 1;
                 if (!first) return Install() ? 0 : 1;
                 if (!test && !Settings.Saved)
                 {
@@ -725,6 +725,12 @@ namespace Klaybou
                         gate.Dispose();
                         return Install() ? 0 : 1;
                     }
+                }
+                else if (!test && !Setup.IsInstalled && Setup.HasOlderCopy && Prompt.Ask("Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.", "Mettre à jour"))
+                {
+                    gate.ReleaseMutex();
+                    gate.Dispose();
+                    return Install() ? 0 : 1;
                 }
                 var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
                 var window = new OverlayWindow(home, args.Contains("--demo"), test);

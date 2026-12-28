@@ -62,7 +62,7 @@ Corps	शरीर
 Lancer la démo	डेमो चलाएँ
 Désinstaller…	अनइंस्टॉल करें…
 Quitter	बंद करें
-Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou पहले से चल रहा है। इस वर्शन से बदलें?
+Klaybou est déjà lancé. Le remplacer par cette version ? Tes réglages sont gardés.	Klaybou पहले से चल रहा है। इस वर्शन से बदलें? आपकी सेटिंग बनी रहेंगी।
 Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	Klaybou अनइंस्टॉल करें? आपकी सेटिंग भी मिट जाएँगी।
 L'installation n'a pas marché : 	इंस्टॉल नहीं हो सका: 
 Il attend ta réponse.	आपके जवाब का इंतज़ार है।
@@ -372,3 +372,6 @@ Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	द�
 Télécharger la version {0}	वर्शन {0} डाउनलोड करें
 Klaybou {0} est sorti	Klaybou {0} आ गया है
 Télécharger	डाउनलोड करें
+Pas de préférence, choisis pour moi.	कोई पसंद नहीं, मेरे लिए आप चुनें।
+Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Klaybou को इस वर्शन से अपडेट करें? आपकी सेटिंग बनी रहेंगी।
+Mettre à jour	अपडेट करें

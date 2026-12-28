@@ -62,7 +62,7 @@ Corps	身体
 Lancer la démo	播放演示
 Désinstaller…	卸载…
 Quitter	退出
-Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou 已在运行。替换成这个版本？
+Klaybou est déjà lancé. Le remplacer par cette version ? Tes réglages sont gardés.	Klaybou 已在运行。替换成这个版本？你的设置会保留。
 Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	卸载 Klaybou？你的设置也会被删除。
 L'installation n'a pas marché : 	安装失败：
 Il attend ta réponse.	在等你回复。
@@ -372,3 +372,6 @@ Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	每�
 Télécharger la version {0}	下载版本 {0}
 Klaybou {0} est sorti	Klaybou {0} 已发布
 Télécharger	下载
+Pas de préférence, choisis pour moi.	没有偏好，请替我选择。
+Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	用这个版本更新 Klaybou 吗？你的设置会保留。
+Mettre à jour	更新

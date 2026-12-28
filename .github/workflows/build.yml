@@ -35,6 +35,24 @@ jobs:
           klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/loud" | grep "^music=True"
           END
           xvfb-run -a dbus-run-session -- bash -e music.sh
+      - name: Updating keeps the settings
+        run: |
+          curl -sSfL https://github.com/PerzivalFr/klaybou/releases/download/1.1/Klaybou-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP"
+          cat > update.sh <<'END'
+          "$RUNNER_TEMP/klaybou/install.sh"
+          mkdir -p ~/.config/klaybou
+          printf 'name=Bob\ncolor=#12AB9F\nhat=santa\nface=moustache\nhand=mug\nguided=no\n' > ~/.config/klaybou/settings.txt
+          ~/.local/bin/klaybou & sleep 6
+          pgrep -x klaybou
+          klaybou/install.sh
+          ! pgrep -x klaybou
+          ~/.local/bin/klaybou & sleep 6
+          [ "$(pgrep -cx klaybou)" = 1 ]
+          pkill -x klaybou; sleep 2
+          cat ~/.config/klaybou/settings.txt
+          for kept in name=Bob color=#12AB9F hat=santa face=moustache hand=mug updates=yes; do grep -qx "$kept" ~/.config/klaybou/settings.txt; done
+          END
+          xvfb-run -a dbus-run-session -- bash -e update.sh
       - uses: actions/upload-artifact@v4
         with: { name: Klaybou-linux, path: dist/*.tar.gz }
 

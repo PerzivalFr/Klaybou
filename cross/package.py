@@ -18,6 +18,7 @@ bin="$HOME/.local/bin"
 apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps"
 mkdir -p "$bin" "$apps" "$icons"
+pkill -u "$(id -u)" -x klaybou 2>/dev/null && sleep 1 || true
 install -m 755 Klaybou "$bin/klaybou"
 install -m 644 klaybou.png "$icons/klaybou.png"
 printf '[Desktop Entry]\\nType=Application\\nName=Klaybou\\nComment=See what your Claude Code sessions are doing\\nExec="%s/klaybou"\\nIcon=klaybou\\nTerminal=false\\nCategories=Utility;\\n' "$bin" > "$apps/klaybou.desktop"
@@ -26,7 +27,7 @@ echo "Klaybou is installed. Start it from your applications menu, or run: $bin/k
 
 PLIST = {
     "CFBundleName": "Klaybou", "CFBundleDisplayName": "Klaybou", "CFBundleIdentifier": "io.github.klaybou", "CFBundleExecutable": "Klaybou",
-    "CFBundlePackageType": "APPL", "CFBundleIconFile": "klaybou", "CFBundleShortVersionString": "1.1", "CFBundleVersion": "2", "LSMinimumSystemVersion": "14.0",
+    "CFBundlePackageType": "APPL", "CFBundleIconFile": "klaybou", "CFBundleShortVersionString": "1.2", "CFBundleVersion": "3", "LSMinimumSystemVersion": "14.0",
     "LSUIElement": True, "NSHighResolutionCapable": True, "NSAppleEventsUsageDescription": "Klaybou checks whether music is playing so it can dance.",
 }
 

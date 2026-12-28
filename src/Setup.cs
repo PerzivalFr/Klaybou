@@ -51,13 +51,22 @@ namespace Klaybou
             worker.Start();
         }
 
+        public static bool HasOlderCopy
+        {
+            get
+            {
+                var target = Target() ?? Path.Combine(Home, File);
+                return !Same(target, Running) && System.IO.File.Exists(target);
+            }
+        }
+
         public static bool IsInstalled { get { return StartsWithWindows || Same(Path.Combine(Home, File), Running); } }
 
         public static string Install()
         {
             var target = Target() ?? Path.Combine(Home, File);
             Directory.CreateDirectory(Path.GetDirectoryName(target));
-            CloseOthers();
+            CloseOthers(target);
             if (!Same(target, Running)) Copy(Running, target);
             Point(target);
             return target;
@@ -67,22 +76,31 @@ namespace Klaybou
         {
             if (Settings.Mic != "") Mics.Route("claude", "");
             System.IO.File.Delete(Shortcut);
-            foreach (var file in new[] { "settings.txt", "overlay.log", Archive.File, Archive.File + ".tmp" }) System.IO.File.Delete(Path.Combine(Data, file));
+            foreach (var file in new[] { "settings.txt", "settings.bak", "settings.txt.new", "overlay.log", Archive.File, Archive.File + ".tmp" }) System.IO.File.Delete(Path.Combine(Data, file));
             if (Directory.Exists(Data) && !Directory.EnumerateFileSystemEntries(Data).Any()) Directory.Delete(Data);
             if (!Same(Path.Combine(Home, File), Running)) return;
             Process.Start(new ProcessStartInfo("cmd.exe", "/c ping -n 3 127.0.0.1 >nul & del \"" + Running + "\" & rmdir \"" + Home + "\"") { CreateNoWindow = true, UseShellExecute = false, WorkingDirectory = Path.GetTempPath() });
         }
 
-        static void CloseOthers()
+        static void CloseOthers(string target)
         {
             using (var self = Process.GetCurrentProcess())
-                foreach (var other in Process.GetProcessesByName(self.ProcessName))
+                foreach (var other in Process.GetProcesses())
                     using (other)
                     {
                         if (other.Id == self.Id || other.SessionId != self.SessionId) continue;
+                        // Un second téléchargement s'appelle « Klaybou (1).exe » : le nom ne suffit pas.
+                        if (other.ProcessName != self.ProcessName && !(other.ProcessName.StartsWith(Name, StringComparison.OrdinalIgnoreCase) && Same(PathOf(other), target))) continue;
                         if (!other.CloseMainWindow() || !other.WaitForExit(3000)) other.Kill();
                         other.WaitForExit(3000);
                     }
+        }
+
+        static string PathOf(Process process)
+        {
+            try { return process.MainModule.FileName; }
+            catch (System.ComponentModel.Win32Exception) { return null; }
+            catch (InvalidOperationException) { return null; }
         }
 
         static void Copy(string from, string to)

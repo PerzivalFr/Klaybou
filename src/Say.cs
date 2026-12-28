@@ -86,7 +86,7 @@ namespace Klaybou
             { "Lancer la démo", "Play the demo" },
             { "Désinstaller…", "Uninstall…" },
             { "Quitter", "Quit" },
-            { "Klaybou est déjà lancé. Le remplacer par cette version ?", "Klaybou is already running. Replace it with this version?" },
+            { "Klaybou est déjà lancé. Le remplacer par cette version ? Tes réglages sont gardés.", "Klaybou is already running. Replace it with this version? Your settings are kept." },
             { "Désinstaller Klaybou ? Tes réglages seront supprimés aussi.", "Uninstall Klaybou? Your settings will be deleted too." },
             { "L'installation n'a pas marché : ", "Installation failed: " },
             { "Il attend ta réponse.", "It's waiting for your answer." },
@@ -167,6 +167,8 @@ namespace Klaybou
             { "Passer", "Skip" }, { "La question n'a pas été passée. Réessaie ou ouvre la session.", "The question wasn't skipped. Try again or open the session." },
             { "Claude veut lancer cette commande", "Claude wants to run this command" }, { "Claude veut modifier ce fichier", "Claude wants to change this file" }, { "Claude veut lire ce fichier", "Claude wants to read this file" }, { "Claude veut utiliser {0}", "Claude wants to use {0}" }, { "Autoriser une fois", "Allow once" }, { "Refuser", "Deny" }, { "Ouvre la session pour répondre à cette demande.", "Open the session to answer this request." }, { "L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.", "The Claude app isn't showing this request. Open the session to answer." },
             { "Annoncer les mises à jour", "Announce updates" }, { "Une fois par jour, il demande à GitHub si une nouvelle version est sortie.", "Once a day, it asks GitHub whether a new version is out." }, { "Télécharger la version {0}", "Download version {0}" }, { "Klaybou {0} est sorti", "Klaybou {0} is out" }, { "Télécharger", "Download" },
+            { "Pas de préférence, choisis pour moi.", "No preference, choose for me." },
+            { "Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.", "Update Klaybou with this version? Your settings are kept." }, { "Mettre à jour", "Update" },
             { "Afficher les tokens", "Show tokens" }, { "La consommation du jour, par session et au total, dans la liste.", "Today's use, per session and in total, in the list." }
         };
     }

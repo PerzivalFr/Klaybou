@@ -62,7 +62,7 @@ Corps	몸
 Lancer la démo	데모 보기
 Désinstaller…	제거…
 Quitter	종료
-Klaybou est déjà lancé. Le remplacer par cette version ?	Klaybou가 이미 실행 중이에요. 이 버전으로 바꿀까요?
+Klaybou est déjà lancé. Le remplacer par cette version ? Tes réglages sont gardés.	Klaybou가 이미 실행 중이에요. 이 버전으로 바꿀까요? 설정은 그대로 유지됩니다.
 Désinstaller Klaybou ? Tes réglages seront supprimés aussi.	Klaybou를 제거할까요? 설정도 함께 지워져요.
 L'installation n'a pas marché : 	설치하지 못했어요: 
 Il attend ta réponse.	답을 기다려요.
@@ -372,3 +372,6 @@ Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	하�
 Télécharger la version {0}	버전 {0} 다운로드
 Klaybou {0} est sorti	Klaybou {0} 출시
 Télécharger	다운로드
+Pas de préférence, choisis pour moi.	선호하는 것이 없으니 대신 골라 주세요.
+Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	이 버전으로 Klaybou를 업데이트할까요? 설정은 그대로 유지됩니다.
+Mettre à jour	업데이트

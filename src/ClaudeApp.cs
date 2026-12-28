@@ -123,7 +123,6 @@ namespace Klaybou
             log("answer to " + ask.Session.Id.Substring(0, 8) + ", " + ask.Questions.Count + " questions");
             discreet = true;
             CloseImageViewer();
-            if (Microphone.UsedByClaude() && !Shows(ask.Session.Name)) return Say.It("Raccroche d'abord : tu es en appel avec une autre session.");
             if (!Navigate(ask.Session)) return Say.It("L'app Claude n'a pas affiché cette session.");
             var stale = 0;
             for (var i = 0; i < ask.Questions.Count; i++)
@@ -185,15 +184,16 @@ namespace Klaybou
             });
         }
 
-        // À la dernière question d'une série, l'app note « passée » puis attend « Tout envoyer ».
         bool Skip(Question question)
         {
             AutomationElement skip = null;
-            if (!Wait(2000, () => (skip = Footer(question).FirstOrDefault(b => Labels.Skip.Contains(b.Current.Name) && b.Current.IsEnabled)) != null) || !Click(skip))
+            if (!Wait(1200, () => (skip = Footer(question).FirstOrDefault(b => Labels.Skip.Contains(b.Current.Name) && b.Current.IsEnabled)) != null)) return SkipInWords(question);
+            if (!Click(skip))
             {
-                log("no skip button");
+                log("skip button out of reach");
                 return false;
             }
+            // À la dernière question d'une série, l'app note « passée » puis attend « Tout envoyer ».
             if (!Gone(question, 1200))
             {
                 AutomationElement send = null;
@@ -204,12 +204,50 @@ namespace Klaybou
             return gone;
         }
 
+        // L'app n'a pas de bouton « Passer » pour une question seule à choix unique.
+        bool SkipInWords(Question question)
+        {
+            var field = FreeField(question);
+            if (field == null || Written(field) != "")
+            {
+                log(field == null ? "no free field" : "free field already used");
+                return false;
+            }
+            ((ValuePattern)field.GetCurrentPattern(ValuePattern.Pattern)).SetValue(Say.It("Pas de préférence, choisis pour moi."));
+            KeepFocusOut(400);
+            AutomationElement send = null;
+            var sent = Wait(3000, () => (send = SendBeside(question)) != null) && Click(send) && Gone(question, 4000);
+            log(sent ? "question skipped in words" : send == null ? "no send button beside the field" : "send had no effect");
+            if (!sent && (field = FreeField(question)) != null)
+            {
+                ((ValuePattern)field.GetCurrentPattern(ValuePattern.Pattern)).SetValue("");
+                KeepFocusOut(400);
+            }
+            return sent;
+        }
+
+        AutomationElement FreeField(Question question)
+        {
+            var rows = Rows(question);
+            if (rows == null) return null;
+            var last = rows.Last().Current.BoundingRectangle;
+            return root.FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Edit)).Cast<AutomationElement>()
+                .FirstOrDefault(e => e.Current.BoundingRectangle.Top >= last.Bottom - 2 && e.Current.BoundingRectangle.Top < last.Bottom + 60 && e.Current.BoundingRectangle.Left >= last.Left && e.Current.BoundingRectangle.Right <= last.Right + 5);
+        }
+
+        AutomationElement SendBeside(Question question)
+        {
+            var field = FreeField(question);
+            if (field == null) return null;
+            var line = field.Current.BoundingRectangle;
+            return Footer(question).FirstOrDefault(b => Labels.Send.Contains(b.Current.Name) && b.Current.IsEnabled && b.Current.BoundingRectangle.Left >= line.Right - 10 && b.Current.BoundingRectangle.Top < line.Bottom + 40);
+        }
+
         public string Decide(Permit permit, bool allow)
         {
             log((allow ? "allow" : "deny") + " asked for " + permit.Session.Id.Substring(0, 8));
             discreet = true;
             CloseImageViewer();
-            if (Microphone.UsedByClaude() && !Shows(permit.Session.Name)) return Say.It("Raccroche d'abord : tu es en appel avec une autre session.");
             if (!Navigate(permit.Session)) return Say.It("L'app Claude n'a pas affiché cette session.");
             AutomationElement button = null;
             if (!Wait(5000, () => (button = Choice(permit.Request, allow)) != null))

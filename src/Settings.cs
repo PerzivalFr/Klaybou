@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Windows.Media;
 
 namespace Klaybou
@@ -168,7 +169,9 @@ namespace Klaybou
 
         static string File { get { return Path.Combine(Setup.Data, "settings.txt"); } }
 
-        public static bool Saved { get { return System.IO.File.Exists(File); } }
+        static string Spare { get { return Path.Combine(Setup.Data, "settings.bak"); } }
+
+        public static bool Saved { get { return System.IO.File.Exists(File) || System.IO.File.Exists(Spare); } }
 
         public static bool Free { get { return Spot == Spot.Free; } }
 
@@ -231,10 +234,8 @@ namespace Klaybou
 
         public static void Load()
         {
-            Dictionary<string, string> saved;
-            try { saved = System.IO.File.ReadAllLines(File).Select(l => l.Split(new[] { '=' }, 2)).Where(p => p.Length == 2).GroupBy(p => p[0]).ToDictionary(g => g.Key, g => g.Last()[1]); }
-            catch (IOException) { return; }
-            catch (UnauthorizedAccessException) { return; }
+            var saved = Read(File) ?? Read(Spare);
+            if (saved == null) return;
 
             Func<string, string> read = key => { string value; return saved.TryGetValue(key, out value) ? value : ""; };
             Func<string, bool, bool> flag = (key, usual) => read(key) == "" ? usual : read(key) == "yes";
@@ -270,6 +271,23 @@ namespace Klaybou
             if (Enum.TryParse(read("launch"), out launch) && Enum.IsDefined(typeof(Launch), launch)) Launch = launch;
         }
 
+        // Null si le fichier manque, reste occupé ou a été coupé en cours d'écriture.
+        static Dictionary<string, string> Read(string file)
+        {
+            for (var attempt = 1; attempt <= 10 && System.IO.File.Exists(file); attempt++)
+            {
+                try
+                {
+                    var saved = System.IO.File.ReadAllLines(file).Select(l => l.Split(new[] { '=' }, 2)).Where(p => p.Length == 2).GroupBy(p => p[0]).ToDictionary(g => g.Key, g => g.Last()[1]);
+                    return saved.ContainsKey("name") || saved.ContainsKey("color") ? saved : null;
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+                Thread.Sleep(50);
+            }
+            return null;
+        }
+
         public static void Save()
         {
             Func<bool, string> flag = b => b ? "yes" : "no";
@@ -283,7 +301,14 @@ namespace Klaybou
             try
             {
                 Directory.CreateDirectory(Setup.Data);
-                System.IO.File.WriteAllLines(File, lines);
+                var fresh = File + ".new";
+                System.IO.File.WriteAllLines(fresh, lines);
+                if (Read(File) != null) System.IO.File.Replace(fresh, File, Spare);
+                else
+                {
+                    System.IO.File.Delete(File);
+                    System.IO.File.Move(fresh, File);
+                }
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
