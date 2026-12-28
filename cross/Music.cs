@@ -18,7 +18,7 @@ public static class Music
         if (missing || !Settings.Dances) return false;
         try
         {
-            if (OperatingSystem.IsLinux()) return PlayersAreOn().WaitAsync(Patience).GetAwaiter().GetResult();
+            if (OperatingSystem.IsLinux()) return Task.Run(PlayersAreOn).WaitAsync(Patience).GetAwaiter().GetResult();
             if (OperatingSystem.IsMacOS()) return Ask("osascript", "-e", "if application \"Spotify\" is running then tell application \"Spotify\" to if player state is playing then return \"Playing\"", "-e", "if application \"Music\" is running then tell application \"Music\" to if player state is playing then return \"Playing\"").Contains("Playing");
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { missing = true; }

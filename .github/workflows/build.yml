@@ -31,6 +31,7 @@ jobs:
           klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/quiet" | grep "^music=False"
           google-chrome --no-sandbox --no-first-run --user-data-dir="$RUNNER_TEMP/chrome" --autoplay-policy=no-user-gesture-required "file://$PWD/page.html" > /dev/null 2>&1 &
           sleep 12
+          dbus-send --session --print-reply --dest=org.freedesktop.DBus / org.freedesktop.DBus.ListNames | grep MediaPlayer2
           klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/loud" | grep "^music=True"
           END
           xvfb-run -a dbus-run-session -- bash -e music.sh
