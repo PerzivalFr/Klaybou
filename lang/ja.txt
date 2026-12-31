@@ -55,7 +55,6 @@ Nez de clown	ピエロの鼻
 Nœud papillon	蝶ネクタイ
 Écharpe	マフラー
 Cape	マント
-Accessoires	アクセサリー
 Tête	頭
 Visage	顔
 Corps	体
@@ -95,7 +94,6 @@ en cours	件が作業中
 finies	件が完了
 finie	件が完了
 A besoin de toi	あなたの返事が必要です
-Te montre quelque chose	見せたいものがあります
 Vient de finir	完了しました
 Répondre	答える
 Écrire	書く
@@ -109,15 +107,9 @@ Copier	コピー
 Voir dans le dossier	フォルダーで表示
 Suivant	次へ
 Précédent	前へ
- autres sessions au repos	件の休止中セッション
- autre session au repos	件の休止中セッション
-Couleur	色
 Style	スタイル
-Dessin simple, presque sans animation	シンプルな絵、動きはほぼなし
-Animations 3D	3Dアニメーション
 3D animé	動く3D
 Léger	軽量
-Terminé	完了
 T'attend	待機中
 En cours	作業中
 Finie	完了
@@ -128,19 +120,15 @@ Parler à Claude	Claudeと話す
 {0} dort	{0}は睡眠中
 Paramètres	設定
 Paramètres de {0}	{0}の設定
-Personnage	キャラクター
 Affichage	表示
 Démarrage	起動
-Comportement	動作
 Nom	名前
-Thème	テーマ
 Noir	ダーク
 Taille	サイズ
 Petit	小
 Normal	標準
 Grand	大
 Position	位置
-Fais-le glisser où tu veux	好きな場所へドラッグ
 En liberté sur l'écran	画面上で自由に
 Sur la barre des tâches	タスクバーの上に重ねる
 Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	オフにするとすぐ上に座ります。中央ではアイコンを隠すことがあります。
@@ -163,9 +151,6 @@ Danser avec la musique	音楽に合わせて踊る
 Quand il travaille et qu'une appli joue de la musique.	作業中に音楽が流れているとき。
 Mode Sigma	シグマモード
 De temps en temps, pendant qu'il travaille.	作業中、たまに。
-Annoncer les tâches finies	完了したタスクを知らせる
-Une carte s'ouvre quelques secondes à la fin de chaque tâche.	タスクが終わるとカードが数秒開きます。
-Tout remettre par défaut	すべて初期設定に戻す
 Éteindre Klaybou	Klaybou を終了
 {0} tokens aujourd'hui, dont {1} écrits par Claude	今日は{0}トークン、うち{1}はClaudeが書いたもの
 Sans compter {0} relus depuis le cache.	キャッシュからの再読み込み{0}は含みません。
@@ -184,11 +169,8 @@ Niveau {0} sur {1}	レベル{0} / {1}
 Débloqué à {0}	{0}で解放
 Niveau maximum	最高レベル
 {0} à {1}	{0}: {1}で到達
-Clique pour changer de style	クリックで別のスタイル
-Micro pour les appels	通話用のマイク
 Celui de Windows	Windowsの設定
 Le tien est débranché : celui de Windows prend le relais	選んだマイクが未接続のため、Windowsの設定を使います
-Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	次の通話から、KlaybouとClaudeアプリがこのマイクで聞きます。
 Que lui demander ?	何を頼めるの?
 Pendant un appel, dis par exemple	通話中はこう言ってみて
 Dans la liste des sessions	セッション一覧で
@@ -212,8 +194,6 @@ Clique sur une session	セッションをクリック
 Elle s'ouvre dans l'app Claude.	Claudeアプリで開きます。
 Le graphique	グラフ
 Tes tokens, et le Klaybou qui va avec.	トークンと、それに見合うKlaybou。
-L'engrenage, ou un clic droit	歯車、または右クリック
-Personnage, affichage, démarrage et comportement.	キャラクター、表示、起動、動作。
 Voir mes tokens	トークンを見る
 Tes tokens	あなたのトークン
 tokens depuis le {0}	{0}からのトークン
@@ -225,16 +205,10 @@ Relus depuis le cache	キャッシュからの再読
 Aujourd'hui	今日
 7 jours	7日間
 30 jours	30日間
-dont {0} hors cache	キャッシュ除く{0}
-Par jour	1日ごと
 Record : {1} le {0}	最高: {0}に{1}
 {0} : {1}	{0}: {1}
 Par modèle	モデル別
-{0} autres	ほか{0}件
 Sessions de cet ordinateur, cache compris.	このパソコンのセッション。キャッシュを含みます。
-Afficher les tokens	トークンを表示
-La consommation du jour, par session et au total, dans la liste.	今日の使用量を、セッション別と合計で一覧に表示します。
-Guide	ガイド
 Langue	言語
 Automatique	自動
 Équilibriste	玉乗り名人
@@ -249,7 +223,6 @@ En orbite	軌道上
 Zen absolu	究極の禅
 Depuis le début	全期間
 Par session	セッション別
-Par mois	1か月ごと
 Record : {1} en {0}	最高: {0}に{1}
 Je lis tes sessions… {0} %	セッションを読み込み中… {0}%
 Les sessions effacées ne sont pas dans ce classement.	削除したセッションはこの順位に含まれません。
@@ -268,7 +241,6 @@ Mes tokens Claude Code	Claude Codeのトークン
 tokens en {0} jours	{0}日間のトークン
 Dos	背中
 Main	手
-Tenues complètes	コーディネート
 Au hasard	おまかせ
 Tout enlever	全部はずす
 Toque	コック帽
@@ -352,9 +324,6 @@ Cœur de diamant	ダイヤの心
 Gardien des portails	ポータルの番人
 Créateur de mondes	世界の創造主
 Dieu des tokens	トークンの神
-Tout voir ({0})	すべて見る ({0})
-Toutes les sessions	すべてのセッション
-Tous les modèles	すべてのモデル
 Installer Klaybou	Klaybou をインストール
 Tes sessions Claude Code, sans quitter ton jeu.	ゲームをしたまま、Claude Code のセッションを確認。
 Installer	インストール
@@ -364,55 +333,312 @@ Désinstaller	アンインストール
 Annuler	キャンセル
 Passer	スキップ
 La question n'a pas été passée. Réessaie ou ouvre la session.	質問をスキップできませんでした。もう一度試すか、セッションを開いてください。
-Claude veut lancer cette commande	Claude がこのコマンドを実行しようとしています
-Claude veut modifier ce fichier	Claude がこのファイルを変更しようとしています
-Claude veut lire ce fichier	Claude がこのファイルを読もうとしています
-Claude veut utiliser {0}	Claude が {0} を使おうとしています
 Autoriser une fois	今回のみ許可
 Refuser	拒否
 Ouvre la session pour répondre à cette demande.	この確認に答えるには、セッションを開いてください。
 L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude アプリにこの確認が表示されていません。セッションを開いて答えてください。
-Annoncer les mises à jour	アップデートを知らせる
 Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	1日に1回、新しいバージョンが出ているか GitHub に確認します。
-Télécharger la version {0}	バージョン {0} をダウンロード
 Klaybou {0} est sorti	Klaybou {0} が公開されました
 Télécharger	ダウンロード
 Pas de préférence, choisis pour moi.	特に希望はないので、代わりに選んでください。
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	このバージョンに Klaybou を更新しますか？設定はそのまま残ります。
 Mettre à jour	更新
-M'appeler à la fin d'une tâche	作業が終わったら電話する
 Maj	Shift
 Parler ou raccrocher	話す・電話を切る
 Ouvrir ou replier la liste	リストを開く・たたむ
-Refuser ou fermer la carte	断る・カードを閉じる
-Fermer la carte	カードを閉じる
-Raccourcis clavier	キーボードショートカット
-Retirer	解除
 Appuie sur une touche…	キーを押してください…
 Choisir une touche	キーを選ぶ
 Une autre application utilise déjà cette touche. Choisis-en une autre.	このキーはほかのアプリが使っています。別のキーを選んでください。
 Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	ゲーム中も使えますが、ゲームには届かなくなります。普段使わないキーを選んでください。
 Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	これは文字入力のキーです。Ctrl や Alt を加えるか、F9 などのキーを選んでください。
 Raccourcis	ショートカット
-Accessoires et tenues	アクセサリーと衣装
-Couleur et style	色とスタイル
-Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou から電話がかかり、出るかどうかはあなた次第です。「どうだった？」と言うと Claude が話します。30秒を超える作業のあとだけです。
 Il a fini et t'appelle	終わったので電話しています
 Décrocher	電話に出る
 Pas maintenant	今はしない
 Parler	話す
 Dis « Alors ? »	「どうだった？」と話しかけて
+Dis « T'as fait quoi ? »	「何をしたの？」と話しかけて
 Claude te raconte ce qu'il a fait.	Claude が作業内容を話します。
-Avec une sonnerie	着信音を鳴らす
+Codex te raconte ce qu'il a fait.	Codex が作業内容を話します。
 Coupe-la si tu préfères juste voir l'appel dans l'overlay.	オーバーレイで着信を見るだけでよければオフにしてください。
-Notifications	通知
-Appels	通話
 Tokens	トークン
-Pour le plaisir	お楽しみ
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	セッションを開くので、そこで答えてください。ここから答えるには、Claude アプリを終了し、アクセシビリティを有効にして起動し直してください（README 参照）。
-Vérifier les mises à jour	アップデートを確認
 Je vérifie…	確認中…
 Tu as la dernière version.	最新バージョンです。
 GitHub ne répond pas. Réessaie plus tard.	GitHub が応答しません。あとでもう一度お試しください。
 {0} lignes inchangées	変更なし {0} 行
 partout dans le fichier	ファイル全体
+Actives seulement quand une carte est à l'écran. Le reste du temps, ton jeu les garde.	カードが表示されている間だけ有効です。それ以外はゲームがそのまま使えます。
+Affichage, alertes, touches, et ton Klaybou.	表示、通知、キー、そしてあなたの Klaybou。
+Aide	ヘルプ
+Alertes	通知
+Alertes et appels	通知と通話
+Annoncer les nouvelles versions	新しいバージョンを知らせる
+Appels vocaux	音声通話
+Après une tâche de plus de 30 secondes. Tu décroches ou pas, et Claude ou Codex te raconte.	30秒を超える作業のあとに。出ても出なくてもよく、出れば Claude か Codex が報告します。
+Assistants	アシスタント
+Au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude API の公開価格での計算です。サブスクリプションの支払額ではありません。
+Autoriser	許可
+Autoriser ou valider	許可または決定
+Avec la voix de l'app Claude.	Claude アプリの音声で話します。
+Cacher les sessions au repos	待機中のセッションを隠す
+Celles de l'app Claude et du terminal.	Claude アプリとターミナルのセッション。
+Choisir une réponse avec 1, 2, 3…	1、2、3…で答えを選ぶ
+Claude Code	Claude Code
+Coupée	なし
+Elle s'ouvre quelques secondes, puis se replie.	数秒間開いて、また閉じます。
+Fonctions	機能
+Grande	大
+Général	一般
+Klaybou quitte la barre, et tu le glisses où tu veux.	Klaybou がバーから出て、好きな場所へドラッグできます。
+La consommation du jour, par session et au total.	今日の使用量を、セッションごとと合計で。
+La version {0} est sortie.	バージョン {0} が出ました。
+Lancer cette commande ?	このコマンドを実行しますか？
+Les réglages, ou un clic droit	設定、または右クリック
+Lire ce fichier ?	このファイルを読みますか？
+Léger : un dessin simple, presque sans animation.	軽量：シンプルな絵で、アニメーションはほぼありません。
+M'appeler	電話で知らせる
+Mascotte	マスコット
+Micro	マイク
+Mises à jour	アップデート
+Modifier ce fichier ?	このファイルを変更しますか？
+Montrer une carte	カードを表示
+Niveau {0}, {1}	レベル {0}、{1}
+Où tu veux	好きな場所
+Pendant un appel	通話中
+Petite	小
+Plus tard	あとで
+Plus tard, ou fermer la carte	あとで、またはカードを閉じる
+Quand une IA te demande quelque chose	AI から確認があるとき
+Quand une tâche se termine	作業が終わったとき
+Questions et autorisations.	質問と許可。
+Questions, autorisations et messages.	質問、許可、メッセージ。
+Refuser ou passer	拒否またはスキップ
+Retirer la touche	キーを外す
+Réglages	設定
+Réglages par défaut	初期設定
+Répondre depuis Klaybou	Klaybou から返事する
+Rétablir	元に戻す
+Son caractère	性格
+Sonnerie	着信音
+Suivre les sessions	セッションを表示する
+Tenues	セット
+Ton Klaybou et tous les réglages, sauf tes touches.	Klaybou とすべての設定が対象です。キーはそのままです。
+Tout effacer ?	すべて消しますか？
+Trophées	トロフィー
+Une touche par choix, affichée sur chaque réponse.	選択肢ごとに1つのキー。各回答に表示されます。
+Usage	使用量
+Utiliser {0} ?	{0} を使いますか？
+Version {0}	バージョン {0}
+Vérifier	確認
+tokens aujourd'hui	今日のトークン
+À débloquer à {0} tokens	{0} トークンで解放
+À tout moment	いつでも
+Éteindre	終了
+ au repos	 件が待機中
+Afficher les textes	文字を表示
+« T'attend », « en cours » et « finie ». Sans eux, la barre est plus petite.	数字の横の文字を消すと、バーが小さくなります。
+Afficher la mascotte	マスコットを表示
+Sa taille et sa tenue se choisissent dans « Mascotte ».	大きさと服装は「マスコット」で選べます。
+Accord donné à Klaybou	Klaybou は承認済み
+Approuve dans Codex	Codex で承認する
+Autoriser et refuser depuis Klaybou	Klaybou から許可・拒否する
+Branche Klaybou	Klaybou をつなぐ
+Brancher et ouvrir Codex	つないで Codex を開く
+Codex n'attend plus cette réponse.	Codex はもうこの回答を待っていません。
+Codex n'est pas ouvert.	Codex が開いていません。
+Dans les réglages de Codex, ouvre « Hooks », puis « Configuration utilisateur », et approuve la ligne de Klaybou.	Codex の設定で「Hooks」、次にユーザー設定を開き、Klaybou の行を承認します。
+Dans leur propre colonne, avec leurs tokens.	専用の列に、トークンと一緒に表示します。
+Débrancher	切り離す
+Envoyer des messages	メッセージを送る
+Envoyer un message à Codex	Codex にメッセージを送る
+J'attends ton accord…	承認を待っています…
+Klaybou ajoute une ligne dans les réglages de Codex, puis ouvre Codex.	Klaybou が Codex の設定に1行追加し、Codex を開きます。
+Klaybou voit ton accord tout seul. Tu n'auras pas à le refaire aux mises à jour.	承認は Klaybou が自動で確認します。アップデート後にやり直す必要はありません。
+L'accord sert seulement à autoriser ou refuser depuis l'overlay. Si Klaybou est fermé, Codex te pose ses questions comme avant.	承認は、オーバーレイで許可・拒否するためだけに使われます。Klaybou が閉じていれば、Codex がこれまで通り確認します。
+Le fichier hooks.json de Codex n'a pas pu être modifié. Vérifie qu'il n'est pas abîmé.	Codex の hooks.json を変更できませんでした。ファイルが壊れていないか確認してください。
+Mes tokens	私のトークン
+Même si Codex est réglé sur « Approuver à ma place ».	Codex が代わりに承認する設定でも使えます。
+Ouvrir Codex	Codex を開く
+Retire-le quand tu veux : Codex te posera ses questions lui-même.	いつでも外せます。その場合は Codex が直接確認します。
+Reviens ici	ここに戻る
+Sans cet accord, Klaybou sait déjà	承認がなくても Klaybou にできること
+Suivre tes sessions et tes tokens	セッションとトークンを表示する
+Une colonne par assistant	アシスタントごとに1列
+Une étape pour répondre à ses demandes	確認に答えるための手順
+Écrire à Codex	Codex に書く
+Écrits	書いた分
+Lus	読んだ分
+{0} tokens aujourd'hui, dont {1} écrits	今日 {0} トークン、うち書いた分 {1}
+Sessions visibles d'un coup	一度に表示するセッション数
+Les autres sont juste en dessous, à la molette.	残りはスクロールで見られます。
+Étroit	狭い
+Large	広い
+Tokens dans la liste	一覧にトークンを表示
+Prix dans la liste	一覧に金額を表示
+Le prix approximatif de chaque session et de la journée.	各セッションと1日のおおよその金額です。
+Overlay fermé	閉じたオーバーレイ
+Overlay ouvert	開いたオーバーレイ
+Largeur	幅
+Ses fichiers ne se lisent pas.	ファイルを読み込めません。
+Son fichier extension.json est mal écrit.	extension.json の書き方が正しくありません。
+Son dossier doit avoir un nom simple, en minuscules.	フォルダー名は小文字の簡単な名前にしてください。
+Elle contient un raccourci vers un autre dossier.	別のフォルダーへのリンクが含まれています。
+Elle contient un fichier interdit : {0}	許可されていないファイルがあります：{0}
+Elle est trop lourde.	サイズが大きすぎます。
+Il lui manque son fichier extension.json.	extension.json がありません。
+Il lui manque un nom.	名前がありません。
+Il lui manque des animations : {0}	足りないアニメーション：{0}
+Une image n'a pas le bon format : {0}	画像の形式が正しくありません：{0}
+« {0} » n'est pas acceptée. {1}	「{0}」は使えません。{1}
+Extensions	拡張機能
+Mascottes	マスコット
+Apparence	外観
+Ouvrir le dossier	フォルダーを開く
+Utiliser	使う
+Ses couleurs	元の色
+Ses accessoires	アクセサリー
+Se promener	お散歩
+La mascotte marche toute seule sur la barre du bas, s'arrête, puis repart.	マスコットが下のバーをひとりで歩き、止まって、また歩きます。
+Son pelage	毛並み
+Parler à Codex	Codex と話す
+Avec la voix de l'app Codex.	Codex アプリの音声で話します。
+Codex n'a pas affiché ce chat.	Codex がこのチャットを表示しませんでした。
+Le vocal n'est pas disponible dans ce chat Codex.	この Codex チャットでは音声を使えません。
+L'appel n'a pas démarré. Réessaie depuis Codex.	通話が始まりませんでした。Codex からもう一度試してください。
+Je n'ai pas pu raccrocher : fais-le dans Codex.	通話を切れませんでした。Codex で切ってください。
+L'appel n'a pas pu s'ouvrir. Ouvre le chat dans Codex.	通話を開始できませんでした。Codex でチャットを開いてください。
+Klaybou et l'app que tu appelles t'écoutent avec ce micro, dès le prochain appel.	次の通話から、Klaybou と通話先のアプリがこのマイクで聞き取ります。
+Thèmes tout prêts	用意されたテーマ
+Tes couleurs	自分の色
+Fond	背景
+Cases	枠
+Textes	文字
+Couleur principale	メインの色
+Terminé	完了
+Arrondi des coins	角の丸み
+Transparence	透明度
+Ton thème	自分のテーマ
+Minuit	真夜中
+Sakura	桜
+Océan	海
+Forêt	森
+Contraste	ハイコントラスト
+Si un texte devenait illisible, Klaybou corrige sa couleur tout seul.	文字が読みにくくなると、Klaybou が自動で色を直します。
+Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	拡張機能に入っているのは画像だけです。それ以外、特にプログラムは Klaybou が拒否します。
+Dis « décroche »	「電話に出て」と話しかけて
+Décrocher à la voix	声で出る
+Dis « décroche » quand ça sonne. Le micro n'écoute que pendant la sonnerie, et rien ne quitte ton PC.	呼び出し中に「電話に出て」と言います。マイクが聞くのは鳴っている間だけで、何も PC の外に出ません。
+Certifiée	認証済み
+Faite par Klaybou, et ses fichiers n'ont pas été modifiés.	Klaybou が作ったもので、ファイルは変更されていません。
+« Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	「認証済み」は、Klaybou がすべてのファイルを確認したという意味です。それ以外は別の人が作ったものです。
+Désinstaller ?	アンインストールしますか？
+{0} Mo	{0} MB
+« {0} » n'a pas pu être désinstallée. Ferme les dossiers ouverts et réessaie.	「{0}」をアンインストールできませんでした。開いているフォルダーを閉じて、もう一度お試しください。
+À installer	インストールできるもの
+Lecture du catalogue…	カタログを読み込み中…
+Le catalogue n'est pas joignable pour l'instant.	今はカタログに接続できません。
+Réessayer	もう一度試す
+Tu as déjà toutes les extensions.	すべての拡張機能がすでに入っています。
+« {0} » n'a pas pu être installée. {1}	「{0}」をインストールできませんでした。{1}
+Le téléchargement s'est arrêté.	ダウンロードが止まりました。
+Le fichier reçu n'est pas le bon.	受信したファイルが正しくありません。
+Klaybou n'arrive pas à écrire dans son dossier.	Klaybou が自分のフォルダーに書き込めません。
+Travaille en arrière-plan	バックグラウンドで作業中
+Décors	背景
+Décor	背景
+Aucun décor	背景なし
+Le décor se voit derrière la grande mascotte : liste ouverte, cartes, appels, et mascotte libre.	背景は大きなマスコットの後ろに表示されます：開いた一覧、カード、通話、自由なマスコット。
+Suivre Gemini	Gemini を追う
+Klaybou te dit quand Gemini répond et quand il a fini.	Gemini が回答中か、終わったかを Klaybou が知らせます。
+Klaybou lit seulement si l'app Gemini est en train de répondre. Il ne lit pas tes discussions.	Klaybou は Gemini アプリが回答中かどうかだけを読み取ります。チャットは読みません。
+Laisse sa fenêtre ouverte ou réduite : une fois fermée, Klaybou ne peut plus savoir.	ウィンドウは開いたままか最小化しておいてください。閉じると Klaybou には分かりません。
+Suivre Vibe	Vibeを追跡
+Les sessions de code, dans l'app et dans le terminal.	アプリとターミナルのコードセッション。
+Klaybou te prévient quand Vibe a fini, te pose une question ou demande une autorisation. Tu lui réponds dans Vibe.	Vibe が終わったとき、質問したとき、許可を求めたときに Klaybou が知らせます。返事は Vibe で。
+Nouvelles versions disponibles	新しいバージョンがあります
+Tout mettre à jour	すべて更新
+Mise à jour en cours…	更新中…
+Version {0}, {1} Mo	バージョン {0}、{1} MB
+{0} %	{0}%
+Moins de {0}	{0}未満
+à {0}	{0}
+demain à {0}	明日 {0}
+le {0} à {1}	{0} {1}
+des 5 h	5時間枠
+de la semaine	週間枠
+du mois	月間枠
+{0}, repart {1}	{0}、{1}にリセット
+Limite atteinte, repart {0}	上限に達しました、{0}にリセット
+Limite atteinte	上限に達しました
+vu {0}	{0}時点
+Presque à la limite	上限まであとわずか
+Bientôt la limite	上限に近づいています
+De retour	再開
+Ça repart {0}.	{0}にリセットされます。
+{0} de tes 5 heures	5時間枠の{0}を使用
+{0} de ta semaine	週間枠の{0}を使用
+{0} de ton mois	月間枠の{0}を使用
+{0} repart {1}	{0}は{1}に再開
+Je te préviens quand c'est bon.	使えるようになったら知らせます。
+C'est reparti	再開できます
+Tu peux relancer tes sessions.	セッションを再開できます。
+5 heures	5時間
+Semaine	週間
+Mois	月間
+Repart {0}	{0}にリセット
+Reparti de zéro	リセット済み
+Date et semaine : page « Limites » de Vibe	日付と週の枠はVibeの「上限」ページで確認できます
+Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.	まだ情報がありません。{0}を開いたままにしてください。
+Coupé dans les réglages de {0}.	{0}の設定でオフになっています。
+Gemini n'affiche pas sa limite, Klaybou ne peut donc pas la suivre.	Geminiは上限を表示しないため、Klaybouは追跡できません。
+Limites	上限
+Voir les limites	上限を見る
+Limite d'utilisation	使用上限
+Montrer la limite	上限を表示
+Une jauge dans la liste, et dans la barre à partir de 80 %.	一覧にゲージを表示し、80%からはバーにも表示します。
+Me prévenir avant la limite	上限の前に知らせる
+Une carte à 80 %, une autre à 95 %, et une quand tu es bloqué.	80%と95%、そして上限に達したときにカードを表示します。
+Une carte à 80 %, une autre à 95 %.	80%と95%でカードを表示します。
+Me dire quand ça repart	再開したら知らせる
+Seulement si tu as été bloqué.	上限に達していた場合のみ。
+Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte.	KlaybouはClaude Codeに問い合わせます。未インストールの場合は、開いているClaudeアプリから読み取ります。
+Klaybou lit ce chiffre dans l'app Vibe : laisse sa fenêtre ouverte.	KlaybouはVibeアプリでこの数値を読みます。ウィンドウを開いておいてください。
+Codex donne ce chiffre à chaque réponse : il date de ta dernière utilisation.	Codexは返答ごとにこの数値を出します。最後に使ったときの値です。
+{0} à {1}	{0} {1}
+Ma journée avec Claude	Claudeとの1日
+Ma semaine avec Claude	Claudeとの1週間
+Mon mois avec Claude	Claudeとの1か月
+Du {0} au {1}	{0}～{1}
+de travail	の作業
+demande	件の依頼
+demandes	件の依頼
+discussion	件の会話
+discussions	件の会話
+heure de pointe	ピークの時間
+la plus longue tâche	最長のタスク
+Surtout avec {0}	主に{0}
+Fait avec Klaybou	Klaybouで作成
+Je lis tes sessions…	セッションを読み込み中…
+Le temps de travail additionne tes sessions, même en parallèle. Les tokens comptent le cache.	作業時間は並行分も含む全セッションの合計です。トークンはキャッシュを含みます。
+Mes stats	統計
+Partager mes stats	統計を共有
+Mon niveau	レベル
+Mode discret	サイレントモード
+Pas de carte, pas de sonnerie. Klaybou reste dans la barre et suit toujours tes sessions.	カードも着信音もなし。Klaybouはバーに残り、セッションの追跡を続けます。
+Couper les alertes	通知をオフ
+Réactiver les alertes	通知をオンに戻す
+Ta journée, ta semaine ou ton mois, en une image.	1日、1週間、1か月を1枚の画像に。
+Je télécharge la version {0}…	バージョン{0}をダウンロード中…
+Je vérifie qu'elle démarre bien ici…	このPCで起動するか確認中…
+Klaybou redémarre. Tes réglages sont gardés.	Klaybouを再起動します。設定はそのままです。
+Klaybou n'arrive pas à se remplacer. Télécharge la version sur GitHub.	Klaybouを置き換えられません。GitHubからダウンロードしてください。
+La nouvelle version ne démarre pas sur ce PC. L'ancienne est gardée.	新しいバージョンはこのPCで起動しません。以前のものを維持します。
+Plusieurs réponses possibles	複数選択できます
+Tu as créé une extension ?	拡張機能を作りましたか？
+Tu as tous les décors	背景はすべてそろっています
+Tu as toutes les mascottes	マスコットはすべてそろっています
+Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	カタログに応募できます。画像のみで、すべてのファイルを確認します。
+Proposer	応募する
+Ouvre un formulaire sur GitHub.	GitHub のフォームを開きます。
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou は Claude Code に問い合わせます。Claude Code のインストールが必要です。

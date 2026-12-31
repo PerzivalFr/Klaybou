@@ -55,7 +55,6 @@ Nez de clown	광대 코
 Nœud papillon	나비넥타이
 Écharpe	목도리
 Cape	망토
-Accessoires	액세서리
 Tête	머리
 Visage	얼굴
 Corps	몸
@@ -95,7 +94,6 @@ en cours	개 작업 중
 finies	개 완료
 finie	개 완료
 A besoin de toi	답이 필요해요
-Te montre quelque chose	보여 줄 게 있어요
 Vient de finir	방금 끝났어요
 Répondre	답하기
 Écrire	쓰기
@@ -109,15 +107,9 @@ Copier	복사
 Voir dans le dossier	폴더에서 보기
 Suivant	다음
 Précédent	이전
- autres sessions au repos	개 세션 더 쉬는 중
- autre session au repos	개 세션 더 쉬는 중
-Couleur	색상
 Style	스타일
-Dessin simple, presque sans animation	단순한 그림, 움직임 거의 없음
-Animations 3D	3D 애니메이션
 3D animé	움직이는 3D
 Léger	가벼움
-Terminé	완료
 T'attend	답 대기
 En cours	작업 중
 Finie	완료
@@ -128,19 +120,15 @@ Parler à Claude	Claude와 말하기
 {0} dort	{0} 자는 중
 Paramètres	설정
 Paramètres de {0}	{0} 설정
-Personnage	캐릭터
 Affichage	화면
 Démarrage	시작
-Comportement	동작
 Nom	이름
-Thème	테마
 Noir	어둡게
 Taille	크기
 Petit	작게
 Normal	보통
 Grand	크게
 Position	위치
-Fais-le glisser où tu veux	원하는 곳으로 끌어 놓으세요
 En liberté sur l'écran	화면에서 자유롭게
 Sur la barre des tâches	작업 표시줄 위에 겹치기
 Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	끄면 바로 위에 앉아요. 가운데에서는 아이콘을 가릴 수 있어요.
@@ -163,9 +151,6 @@ Danser avec la musique	음악에 맞춰 춤추기
 Quand il travaille et qu'une appli joue de la musique.	일하는 동안 앱에서 음악이 나올 때.
 Mode Sigma	시그마 모드
 De temps en temps, pendant qu'il travaille.	일하는 동안 가끔.
-Annoncer les tâches finies	끝난 작업 알리기
-Une carte s'ouvre quelques secondes à la fin de chaque tâche.	작업이 끝나면 카드가 몇 초 동안 열려요.
-Tout remettre par défaut	모두 초기화
 Éteindre Klaybou	Klaybou 끄기
 {0} tokens aujourd'hui, dont {1} écrits par Claude	오늘 {0} 토큰, 그중 {1}는 Claude가 씀
 Sans compter {0} relus depuis le cache.	캐시에서 다시 읽은 {0}는 제외.
@@ -184,11 +169,8 @@ Niveau {0} sur {1}	레벨 {0} / {1}
 Débloqué à {0}	{0}에서 해제
 Niveau maximum	최고 레벨
 {0} à {1}	{0}: {1}부터
-Clique pour changer de style	클릭하면 다른 스타일
-Micro pour les appels	통화용 마이크
 Celui de Windows	Windows 기본값
 Le tien est débranché : celui de Windows prend le relais	고른 마이크가 빠져 있어 Windows 기본값을 써요
-Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	다음 통화부터 Klaybou와 Claude 앱이 이 마이크로 들어요.
 Que lui demander ?	무엇을 부탁할까요?
 Pendant un appel, dis par exemple	통화 중에 이렇게 말해 보세요
 Dans la liste des sessions	세션 목록에서
@@ -212,8 +194,6 @@ Clique sur une session	세션 클릭
 Elle s'ouvre dans l'app Claude.	Claude 앱에서 열려요.
 Le graphique	차트
 Tes tokens, et le Klaybou qui va avec.	내 토큰과 거기에 어울리는 Klaybou.
-L'engrenage, ou un clic droit	톱니바퀴 또는 오른쪽 클릭
-Personnage, affichage, démarrage et comportement.	캐릭터, 화면, 시작, 동작.
 Voir mes tokens	내 토큰 보기
 Tes tokens	내 토큰
 tokens depuis le {0}	{0}부터의 토큰
@@ -225,16 +205,10 @@ Relus depuis le cache	캐시에서 다시 읽음
 Aujourd'hui	오늘
 7 jours	7일
 30 jours	30일
-dont {0} hors cache	캐시 제외 {0}
-Par jour	하루별
 Record : {1} le {0}	최고: {0}에 {1}
 {0} : {1}	{0}: {1}
 Par modèle	모델별
-{0} autres	그 외 {0}개
 Sessions de cet ordinateur, cache compris.	이 컴퓨터의 세션, 캐시 포함.
-Afficher les tokens	토큰 표시
-La consommation du jour, par session et au total, dans la liste.	오늘 사용량을 세션별, 합계로 목록에 보여 줘요.
-Guide	안내
 Langue	언어
 Automatique	자동
 Équilibriste	균형의 달인
@@ -249,7 +223,6 @@ En orbite	궤도 진입
 Zen absolu	완벽한 평온
 Depuis le début	전체 기간
 Par session	세션별
-Par mois	월별
 Record : {1} en {0}	최고: {0}에 {1}
 Je lis tes sessions… {0} %	세션을 읽는 중… {0}%
 Les sessions effacées ne sont pas dans ce classement.	삭제된 세션은 이 순위에 없습니다.
@@ -268,7 +241,6 @@ Mes tokens Claude Code	내 Claude Code 토큰
 tokens en {0} jours	{0}일 동안의 토큰
 Dos	등
 Main	손
-Tenues complètes	전체 의상
 Au hasard	무작위
 Tout enlever	모두 벗기
 Toque	요리사 모자
@@ -352,9 +324,6 @@ Cœur de diamant	다이아몬드 심장
 Gardien des portails	포털 수호자
 Créateur de mondes	세계의 창조자
 Dieu des tokens	토큰의 신
-Tout voir ({0})	모두 보기 ({0})
-Toutes les sessions	모든 세션
-Tous les modèles	모든 모델
 Installer Klaybou	Klaybou 설치
 Tes sessions Claude Code, sans quitter ton jeu.	게임을 나가지 않고 Claude Code 세션을 확인하세요.
 Installer	설치
@@ -364,55 +333,312 @@ Désinstaller	제거
 Annuler	취소
 Passer	건너뛰기
 La question n'a pas été passée. Réessaie ou ouvre la session.	질문을 건너뛰지 못했습니다. 다시 시도하거나 세션을 여세요.
-Claude veut lancer cette commande	Claude가 이 명령을 실행하려고 합니다
-Claude veut modifier ce fichier	Claude가 이 파일을 수정하려고 합니다
-Claude veut lire ce fichier	Claude가 이 파일을 읽으려고 합니다
-Claude veut utiliser {0}	Claude가 {0}을(를) 사용하려고 합니다
 Autoriser une fois	한 번 허용
 Refuser	거부
 Ouvre la session pour répondre à cette demande.	이 요청에 답하려면 세션을 여세요.
 L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude 앱에 이 요청이 표시되지 않습니다. 세션을 열어 답하세요.
-Annoncer les mises à jour	업데이트 알림
 Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	하루에 한 번 GitHub에 새 버전이 나왔는지 확인합니다.
-Télécharger la version {0}	버전 {0} 다운로드
 Klaybou {0} est sorti	Klaybou {0} 출시
 Télécharger	다운로드
 Pas de préférence, choisis pour moi.	선호하는 것이 없으니 대신 골라 주세요.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	이 버전으로 Klaybou를 업데이트할까요? 설정은 그대로 유지됩니다.
 Mettre à jour	업데이트
-M'appeler à la fin d'une tâche	작업이 끝나면 전화하기
 Maj	Shift
 Parler ou raccrocher	말하기 또는 끊기
 Ouvrir ou replier la liste	목록 열기 또는 접기
-Refuser ou fermer la carte	거절 또는 카드 닫기
-Fermer la carte	카드 닫기
-Raccourcis clavier	키보드 단축키
-Retirer	해제
 Appuie sur une touche…	키를 누르세요…
 Choisir une touche	키 선택
 Une autre application utilise déjà cette touche. Choisis-en une autre.	다른 앱이 이미 이 키를 사용합니다. 다른 키를 고르세요.
 Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	게임 중에도 작동하지만 게임에는 전달되지 않습니다. 쓰지 않는 키를 고르세요.
 Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	글자를 입력하는 키입니다. Ctrl이나 Alt를 더하거나 F9 같은 키를 고르세요.
 Raccourcis	단축키
-Accessoires et tenues	액세서리와 의상
-Couleur et style	색상과 스타일
-Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou가 전화하면 받을지 말지 고르세요. “어떻게 됐어?”라고 하면 Claude가 말해 줍니다. 30초가 넘는 작업 뒤에 겁니다.
 Il a fini et t'appelle	끝나서 전화하는 중
 Décrocher	받기
 Pas maintenant	나중에
 Parler	말하기
 Dis « Alors ? »	“어떻게 됐어?”라고 하세요
+Dis « T'as fait quoi ? »	“뭐 했어?”라고 하세요
 Claude te raconte ce qu'il a fait.	Claude가 한 일을 말해 줍니다.
-Avec une sonnerie	벨소리 울리기
+Codex te raconte ce qu'il a fait.	Codex가 한 일을 말해 줍니다.
 Coupe-la si tu préfères juste voir l'appel dans l'overlay.	오버레이에서 전화를 보기만 하려면 끄세요.
-Notifications	알림
-Appels	통화
 Tokens	토큰
-Pour le plaisir	재미로
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	세션을 열게요. 거기서 답하세요. 여기서 답하려면 Claude 앱을 종료하고 접근성을 켜서 다시 실행하세요(README 참고).
-Vérifier les mises à jour	업데이트 확인
 Je vérifie…	확인 중…
 Tu as la dernière version.	최신 버전입니다.
 GitHub ne répond pas. Réessaie plus tard.	GitHub가 응답하지 않습니다. 나중에 다시 시도하세요.
 {0} lignes inchangées	변경 없는 {0}줄
 partout dans le fichier	파일 전체
+Actives seulement quand une carte est à l'écran. Le reste du temps, ton jeu les garde.	카드가 화면에 있을 때만 작동해요. 나머지 시간에는 게임이 그대로 써요.
+Affichage, alertes, touches, et ton Klaybou.	화면, 알림, 키, 그리고 내 Klaybou.
+Aide	도움말
+Alertes	알림
+Alertes et appels	알림과 통화
+Annoncer les nouvelles versions	새 버전 알리기
+Appels vocaux	음성 통화
+Après une tâche de plus de 30 secondes. Tu décroches ou pas, et Claude ou Codex te raconte.	30초가 넘는 작업 뒤에. 받으면 Claude나 Codex가 이야기해 줘요.
+Assistants	어시스턴트
+Au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude API 공개 가격 기준이에요. 구독 중이라면 실제로 내는 금액이 아니에요.
+Autoriser	허용
+Autoriser ou valider	허용 또는 확인
+Avec la voix de l'app Claude.	Claude 앱의 음성으로.
+Cacher les sessions au repos	쉬는 세션 숨기기
+Celles de l'app Claude et du terminal.	Claude 앱과 터미널의 세션.
+Choisir une réponse avec 1, 2, 3…	1, 2, 3…으로 답 고르기
+Claude Code	Claude Code
+Coupée	끄기
+Elle s'ouvre quelques secondes, puis se replie.	몇 초 동안 열렸다가 접혀요.
+Fonctions	기능
+Grande	크게
+Général	일반
+Klaybou quitte la barre, et tu le glisses où tu veux.	Klaybou가 바에서 나오고, 원하는 곳으로 끌 수 있어요.
+La consommation du jour, par session et au total.	오늘 사용량, 세션별과 합계.
+La version {0} est sortie.	버전 {0}이(가) 나왔어요.
+Lancer cette commande ?	이 명령을 실행할까요?
+Les réglages, ou un clic droit	설정 또는 오른쪽 클릭
+Lire ce fichier ?	이 파일을 읽을까요?
+Léger : un dessin simple, presque sans animation.	가볍게: 단순한 그림, 애니메이션은 거의 없어요.
+M'appeler	나에게 전화하기
+Mascotte	마스코트
+Micro	마이크
+Mises à jour	업데이트
+Modifier ce fichier ?	이 파일을 수정할까요?
+Montrer une carte	카드 보여주기
+Niveau {0}, {1}	레벨 {0}, {1}
+Où tu veux	원하는 곳
+Pendant un appel	통화 중
+Petite	작게
+Plus tard	나중에
+Plus tard, ou fermer la carte	나중에, 또는 카드 닫기
+Quand une IA te demande quelque chose	AI가 무언가 물어볼 때
+Quand une tâche se termine	작업이 끝나면
+Questions et autorisations.	질문과 권한.
+Questions, autorisations et messages.	질문, 권한, 메시지.
+Refuser ou passer	거부 또는 건너뛰기
+Retirer la touche	키 지우기
+Réglages	설정
+Réglages par défaut	기본 설정
+Répondre depuis Klaybou	Klaybou에서 답하기
+Rétablir	초기화
+Son caractère	성격
+Sonnerie	벨소리
+Suivre les sessions	세션 따라가기
+Tenues	의상
+Ton Klaybou et tous les réglages, sauf tes touches.	내 Klaybou와 모든 설정. 키는 그대로 남아요.
+Tout effacer ?	모두 지울까요?
+Trophées	트로피
+Une touche par choix, affichée sur chaque réponse.	선택지마다 키 하나, 각 답에 표시돼요.
+Usage	사용량
+Utiliser {0} ?	{0}을(를) 사용할까요?
+Version {0}	버전 {0}
+Vérifier	확인
+tokens aujourd'hui	오늘의 토큰
+À débloquer à {0} tokens	{0} 토큰에서 잠금 해제
+À tout moment	언제든지
+Éteindre	끄기
+ au repos	개 쉬는 중
+Afficher les textes	글자 표시
+« T'attend », « en cours » et « finie ». Sans eux, la barre est plus petite.	숫자 옆 글자를 없애면 바가 더 작아져요.
+Afficher la mascotte	마스코트 표시
+Sa taille et sa tenue se choisissent dans « Mascotte ».	크기와 의상은 ‘마스코트’에서 골라요.
+Accord donné à Klaybou	Klaybou가 승인됨
+Approuve dans Codex	Codex에서 승인하기
+Autoriser et refuser depuis Klaybou	Klaybou에서 허용하고 거부하기
+Branche Klaybou	Klaybou 연결하기
+Brancher et ouvrir Codex	연결하고 Codex 열기
+Codex n'attend plus cette réponse.	Codex가 더 이상 이 답을 기다리지 않아요.
+Codex n'est pas ouvert.	Codex가 열려 있지 않아요.
+Dans les réglages de Codex, ouvre « Hooks », puis « Configuration utilisateur », et approuve la ligne de Klaybou.	Codex 설정에서 ‘Hooks’, 그다음 사용자 구성을 열고 Klaybou 줄을 승인하세요.
+Dans leur propre colonne, avec leurs tokens.	전용 열에 토큰과 함께.
+Débrancher	연결 끊기
+Envoyer des messages	메시지 보내기
+Envoyer un message à Codex	Codex에게 메시지 보내기
+J'attends ton accord…	승인을 기다리는 중…
+Klaybou ajoute une ligne dans les réglages de Codex, puis ouvre Codex.	Klaybou가 Codex 설정에 한 줄을 추가하고 Codex를 열어요.
+Klaybou voit ton accord tout seul. Tu n'auras pas à le refaire aux mises à jour.	승인은 Klaybou가 알아서 확인해요. 업데이트해도 다시 할 필요 없어요.
+L'accord sert seulement à autoriser ou refuser depuis l'overlay. Si Klaybou est fermé, Codex te pose ses questions comme avant.	승인은 오버레이에서 허용하거나 거부하는 데만 쓰여요. Klaybou가 꺼져 있으면 Codex가 예전처럼 물어봐요.
+Le fichier hooks.json de Codex n'a pas pu être modifié. Vérifie qu'il n'est pas abîmé.	Codex의 hooks.json 파일을 수정하지 못했어요. 파일이 손상되지 않았는지 확인하세요.
+Mes tokens	내 토큰
+Même si Codex est réglé sur « Approuver à ma place ».	Codex가 대신 승인하도록 설정되어 있어도.
+Ouvrir Codex	Codex 열기
+Retire-le quand tu veux : Codex te posera ses questions lui-même.	언제든 해제할 수 있어요. 그러면 Codex가 직접 물어봐요.
+Reviens ici	여기로 돌아오기
+Sans cet accord, Klaybou sait déjà	승인 없이도 Klaybou가 할 수 있는 것
+Suivre tes sessions et tes tokens	세션과 토큰 따라가기
+Une colonne par assistant	어시스턴트마다 한 열
+Une étape pour répondre à ses demandes	요청에 답하기 위한 한 단계
+Écrire à Codex	Codex에게 쓰기
+Écrits	작성
+Lus	읽음
+{0} tokens aujourd'hui, dont {1} écrits	오늘 {0} 토큰, 그중 작성 {1}
+Sessions visibles d'un coup	한 번에 보이는 세션 수
+Les autres sont juste en dessous, à la molette.	나머지는 스크롤하면 보여요.
+Étroit	좁게
+Large	넓게
+Tokens dans la liste	목록에 토큰 표시
+Prix dans la liste	목록에 가격 표시
+Le prix approximatif de chaque session et de la journée.	세션별, 하루 전체의 대략적인 가격.
+Overlay fermé	닫힌 오버레이
+Overlay ouvert	열린 오버레이
+Largeur	너비
+Ses fichiers ne se lisent pas.	파일을 읽을 수 없어요.
+Son fichier extension.json est mal écrit.	extension.json 파일이 잘못 작성됐어요.
+Son dossier doit avoir un nom simple, en minuscules.	폴더 이름은 소문자로 된 간단한 이름이어야 해요.
+Elle contient un raccourci vers un autre dossier.	다른 폴더로 가는 링크가 들어 있어요.
+Elle contient un fichier interdit : {0}	허용되지 않는 파일이 있어요: {0}
+Elle est trop lourde.	용량이 너무 커요.
+Il lui manque son fichier extension.json.	extension.json 파일이 없어요.
+Il lui manque un nom.	이름이 없어요.
+Il lui manque des animations : {0}	빠진 애니메이션: {0}
+Une image n'a pas le bon format : {0}	이미지 형식이 맞지 않아요: {0}
+« {0} » n'est pas acceptée. {1}	‘{0}’은(는) 사용할 수 없어요. {1}
+Extensions	확장
+Mascottes	마스코트
+Apparence	모양
+Ouvrir le dossier	폴더 열기
+Utiliser	사용
+Ses couleurs	원래 색상
+Ses accessoires	액세서리
+Se promener	산책하기
+La mascotte marche toute seule sur la barre du bas, s'arrête, puis repart.	마스코트가 아래쪽 막대 위를 혼자 걷다가 멈추고 다시 걸어요.
+Son pelage	털 무늬
+Parler à Codex	Codex와 대화하기
+Avec la voix de l'app Codex.	Codex 앱의 음성으로 대화해요.
+Codex n'a pas affiché ce chat.	Codex가 이 채팅을 표시하지 않았어요.
+Le vocal n'est pas disponible dans ce chat Codex.	이 Codex 채팅에서는 음성을 쓸 수 없어요.
+L'appel n'a pas démarré. Réessaie depuis Codex.	통화가 시작되지 않았어요. Codex에서 다시 시도해 주세요.
+Je n'ai pas pu raccrocher : fais-le dans Codex.	전화를 끊지 못했어요. Codex에서 끊어 주세요.
+L'appel n'a pas pu s'ouvrir. Ouvre le chat dans Codex.	통화를 시작하지 못했어요. Codex에서 채팅을 열어 주세요.
+Klaybou et l'app que tu appelles t'écoutent avec ce micro, dès le prochain appel.	다음 통화부터 Klaybou와 통화하는 앱이 이 마이크로 들어요.
+Thèmes tout prêts	준비된 테마
+Tes couleurs	내 색상
+Fond	배경
+Cases	상자
+Textes	글자
+Couleur principale	기본 색
+Terminé	완료
+Arrondi des coins	모서리 둥글기
+Transparence	투명도
+Ton thème	내 테마
+Minuit	한밤
+Sakura	벚꽃
+Océan	바다
+Forêt	숲
+Contraste	고대비
+Si un texte devenait illisible, Klaybou corrige sa couleur tout seul.	글자를 읽기 어려워지면 Klaybou가 색을 알아서 고쳐요.
+Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	확장에는 그림만 들어 있어요. Klaybou는 나머지, 특히 프로그램은 모두 거부해요.
+Dis « décroche »	“전화 받아”라고 하세요
+Décrocher à la voix	음성으로 받기
+Dis « décroche » quand ça sonne. Le micro n'écoute que pendant la sonnerie, et rien ne quitte ton PC.	벨이 울릴 때 “전화 받아”라고 하세요. 마이크는 벨이 울리는 동안만 듣고, 아무것도 PC 밖으로 나가지 않아요.
+Certifiée	인증됨
+Faite par Klaybou, et ses fichiers n'ont pas été modifiés.	Klaybou가 만들었고, 파일이 바뀌지 않았어요.
+« Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“인증됨”은 Klaybou가 모든 파일을 확인했다는 뜻이에요. 나머지는 다른 사람이 만든 거예요.
+Désinstaller ?	제거할까요?
+{0} Mo	{0} MB
+« {0} » n'a pas pu être désinstallée. Ferme les dossiers ouverts et réessaie.	“{0}”을(를) 제거하지 못했습니다. 열린 폴더를 닫고 다시 시도하세요.
+À installer	설치할 수 있는 항목
+Lecture du catalogue…	카탈로그를 읽는 중…
+Le catalogue n'est pas joignable pour l'instant.	지금은 카탈로그에 연결할 수 없습니다.
+Réessayer	다시 시도
+Tu as déjà toutes les extensions.	이미 모든 확장 기능이 있습니다.
+« {0} » n'a pas pu être installée. {1}	“{0}”을(를) 설치하지 못했습니다. {1}
+Le téléchargement s'est arrêté.	다운로드가 중단되었습니다.
+Le fichier reçu n'est pas le bon.	받은 파일이 올바르지 않습니다.
+Klaybou n'arrive pas à écrire dans son dossier.	Klaybou가 폴더에 쓸 수 없습니다.
+Travaille en arrière-plan	백그라운드에서 작업 중
+Décors	배경
+Décor	배경
+Aucun décor	배경 없음
+Le décor se voit derrière la grande mascotte : liste ouverte, cartes, appels, et mascotte libre.	배경은 큰 마스코트 뒤에 보입니다: 열린 목록, 카드, 통화, 자유 마스코트.
+Suivre Gemini	Gemini 따라가기
+Klaybou te dit quand Gemini répond et quand il a fini.	Gemini가 답변 중인지, 끝났는지 Klaybou가 알려줍니다.
+Klaybou lit seulement si l'app Gemini est en train de répondre. Il ne lit pas tes discussions.	Klaybou는 Gemini 앱이 답변 중인지만 읽습니다. 대화는 읽지 않습니다.
+Laisse sa fenêtre ouverte ou réduite : une fois fermée, Klaybou ne peut plus savoir.	창을 열어 두거나 최소화해 두세요. 닫으면 Klaybou가 알 수 없습니다.
+Suivre Vibe	Vibe 따라가기
+Les sessions de code, dans l'app et dans le terminal.	앱과 터미널의 코드 세션.
+Klaybou te prévient quand Vibe a fini, te pose une question ou demande une autorisation. Tu lui réponds dans Vibe.	Vibe가 끝나거나 질문하거나 권한을 요청하면 Klaybou가 알려줍니다. 답은 Vibe에서 하세요.
+Nouvelles versions disponibles	새 버전이 있습니다
+Tout mettre à jour	모두 업데이트
+Mise à jour en cours…	업데이트 중…
+Version {0}, {1} Mo	버전 {0}, {1} MB
+{0} %	{0}%
+Moins de {0}	{0} 미만
+à {0}	{0}
+demain à {0}	내일 {0}
+le {0} à {1}	{0} {1}
+des 5 h	5시간 한도
+de la semaine	주간 한도
+du mois	월간 한도
+{0}, repart {1}	{0}, {1} 초기화
+Limite atteinte, repart {0}	한도 도달, {0} 초기화
+Limite atteinte	한도 도달
+vu {0}	{0} 확인
+Presque à la limite	한도 거의 도달
+Bientôt la limite	한도 임박
+De retour	다시 사용 가능
+Ça repart {0}.	{0}에 초기화됩니다.
+{0} de tes 5 heures	5시간 한도의 {0} 사용
+{0} de ta semaine	주간 한도의 {0} 사용
+{0} de ton mois	월간 한도의 {0} 사용
+{0} repart {1}	{0}: {1} 재개
+Je te préviens quand c'est bon.	다시 되면 알려 줄게요.
+C'est reparti	다시 시작할 수 있어요
+Tu peux relancer tes sessions.	세션을 다시 시작해도 돼요.
+5 heures	5시간
+Semaine	주간
+Mois	월간
+Repart {0}	{0} 초기화
+Reparti de zéro	초기화됨
+Date et semaine : page « Limites » de Vibe	날짜와 주간 한도는 Vibe의 "한도" 페이지에 있어요
+Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.	아직 읽을 내용이 없어요. {0} 창을 열어 두세요.
+Coupé dans les réglages de {0}.	{0} 설정에서 꺼져 있어요.
+Gemini n'affiche pas sa limite, Klaybou ne peut donc pas la suivre.	Gemini는 한도를 표시하지 않아 Klaybou가 확인할 수 없어요.
+Limites	한도
+Voir les limites	한도 보기
+Limite d'utilisation	사용 한도
+Montrer la limite	한도 표시
+Une jauge dans la liste, et dans la barre à partir de 80 %.	목록에 게이지를 표시하고 80%부터는 바에도 표시해요.
+Me prévenir avant la limite	한도 전에 알림
+Une carte à 80 %, une autre à 95 %, et une quand tu es bloqué.	80%, 95%, 그리고 막혔을 때 카드를 표시해요.
+Une carte à 80 %, une autre à 95 %.	80%와 95%에 카드를 표시해요.
+Me dire quand ça repart	다시 되면 알림
+Seulement si tu as été bloqué.	막혔던 경우에만.
+Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte.	Klaybou가 Claude Code에 물어봐요. 설치되어 있지 않으면 열려 있는 Claude 앱 창에서 읽어요.
+Klaybou lit ce chiffre dans l'app Vibe : laisse sa fenêtre ouverte.	Klaybou는 Vibe 앱에서 이 숫자를 읽어요. 창을 열어 두세요.
+Codex donne ce chiffre à chaque réponse : il date de ta dernière utilisation.	Codex는 답변할 때마다 이 숫자를 알려 줘요. 마지막 사용 때의 값이에요.
+{0} à {1}	{0} {1}
+Ma journée avec Claude	Claude와 보낸 하루
+Ma semaine avec Claude	Claude와 보낸 일주일
+Mon mois avec Claude	Claude와 보낸 한 달
+Du {0} au {1}	{0} ~ {1}
+de travail	작업
+demande	요청
+demandes	요청
+discussion	대화
+discussions	대화
+heure de pointe	가장 바쁜 시간
+la plus longue tâche	가장 긴 작업
+Surtout avec {0}	주로 {0}
+Fait avec Klaybou	Klaybou로 만듦
+Je lis tes sessions…	세션을 읽는 중…
+Le temps de travail additionne tes sessions, même en parallèle. Les tokens comptent le cache.	작업 시간은 동시에 실행된 세션까지 모두 더한 값이에요. 토큰에는 캐시가 포함돼요.
+Mes stats	내 통계
+Partager mes stats	내 통계 공유
+Mon niveau	내 레벨
+Mode discret	조용한 모드
+Pas de carte, pas de sonnerie. Klaybou reste dans la barre et suit toujours tes sessions.	카드도 벨소리도 없어요. Klaybou는 바에 남아 세션을 계속 확인해요.
+Couper les alertes	알림 끄기
+Réactiver les alertes	알림 다시 켜기
+Ta journée, ta semaine ou ton mois, en une image.	하루, 일주일, 한 달을 한 장의 이미지로.
+Je télécharge la version {0}…	버전 {0} 다운로드 중…
+Je vérifie qu'elle démarre bien ici…	여기서 실행되는지 확인 중…
+Klaybou redémarre. Tes réglages sont gardés.	Klaybou를 다시 시작해요. 설정은 유지돼요.
+Klaybou n'arrive pas à se remplacer. Télécharge la version sur GitHub.	Klaybou를 교체할 수 없어요. GitHub에서 받아 주세요.
+La nouvelle version ne démarre pas sur ce PC. L'ancienne est gardée.	새 버전이 이 PC에서 실행되지 않아요. 이전 버전을 유지해요.
+Plusieurs réponses possibles	여러 개 선택할 수 있어요
+Tu as créé une extension ?	확장을 만들었나요?
+Tu as tous les décors	모든 배경이 있어요
+Tu as toutes les mascottes	모든 마스코트가 있어요
+Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	카탈로그에 제안해 보세요. 그림만 가능하고, 모든 파일을 확인해요.
+Proposer	제안하기
+Ouvre un formulaire sur GitHub.	GitHub에서 양식을 열어요.
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou가 Claude Code에 물어봅니다. Claude Code가 설치되어 있어야 합니다.

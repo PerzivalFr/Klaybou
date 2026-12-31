@@ -8,73 +8,273 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: powershell -ExecutionPolicy Bypass -File build.ps1
+      - run: rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal && rustup default stable-x86_64-pc-windows-gnu
+        shell: bash
+      - run: powershell -ExecutionPolicy Bypass -File app/build.ps1
+      - run: cargo test --release --locked
+        working-directory: app
+      - run: |
+          test "$(./Klaybou.exe --check version | tr -d '\r')" = "$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | tr -d '\r' | head -1)"
+        shell: bash
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-windows, path: Klaybou.exe }
 
   linux:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: rust-lld
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with: { dotnet-version: 10.0.x }
-      - run: python3 cross/package.py dotnet dist linux-x64 linux-arm64
-      - run: sudo apt-get update && sudo apt-get install -y xvfb libice6 libsm6 libfontconfig1
-      - run: |
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl
+      - run: cargo test --locked --target x86_64-unknown-linux-musl
+        working-directory: app
+      - run: cargo build --release --locked --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl
+        working-directory: app
+      - run: python3 app/paquets.py dist linux-x64 linux-arm64
+      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox picom imagemagick xdotool x11-xkb-utils hsetroot xfwm4 kwin-x11 fonts-noto-core fonts-noto-cjk qemu-user libice6 libsm6 libfontconfig1
+      - name: The programs start
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
+          mkdir arm64
+          tar xzf dist/Klaybou-linux-arm64.tar.gz -C arm64
           tar xzf dist/Klaybou-linux-x64.tar.gz
-          xvfb-run -a klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/data" | tee check.txt
-          grep -q "^ok bar=True" check.txt
+          test "$(klaybou/Klaybou --check version)" = "$version"
+          test "$(qemu-aarch64 arm64/klaybou/Klaybou --check version)" = "$version"
+      - name: Sessions, dates and downloads
+        run: |
+          printf '#include <unistd.h>\nint main(void) { sleep(120); }\n' | cc -x c - -o claude
+          ./claude & pid=$!
+          mkdir -p home/sessions
+          echo "{\"pid\": $pid, \"sessionId\": \"essai-1\", \"status\": \"busy\", \"name\": \"Essai\", \"cwd\": \"/tmp\"}" > home/sessions/1.json
+          klaybou/Klaybou --check sessions --home home | tee sessions.txt
+          grep -q '^claude|essai-1|Working' sessions.txt
+          kill $pid
+          reach() {
+            klaybou/Klaybou --check son-liaison | tee reach.txt
+            grep -q '^https://github.com/PerzivalFr/Klaybou/releases/latest Some' reach.txt
+            grep -q '^http://example.com/ None' reach.txt
+          }
+          reach
+          sudo mv /usr/bin/curl /usr/bin/curl.away
+          reach
+          sudo mv /usr/bin/curl.away /usr/bin/curl
+      - name: Windows, mouse and keyboard
+        run: |
+          printf '%s\n' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > alone.sh
+          printf '%s\n' 'openbox & sleep 1' 'picom --backend xrender --no-use-damage & sleep 1' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > managed.sh
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e alone.sh
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e managed.sh
+      - name: Screenshots
+        if: always()
+        run: |
+          mkdir -p shots "$RUNNER_TEMP/data"
+          printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/data/settings.txt"
+          cat > shots.sh <<'END'
+          openbox & sleep 1
+          picom --backend xrender --no-use-damage & sleep 1
+          hsetroot -solid '#3a5f8a'
+          chats='chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.'
+          shot() {
+            name=$1; shift
+            printf '%s\n' "$@" 'attendre 1500' 'rapport' 'attendre 4500' > orders.txt
+            timeout 60 klaybou/Klaybou --data "$RUNNER_TEMP/data" --script orders.txt & app=$!
+            sleep 4
+            import -window root "shots/$name.png"
+            wait $app
+            echo "$name: $(identify -format %k "shots/$name.png") colors"
+            [ "$(identify -format %k "shots/$name.png")" -gt 300 ]
+          }
+          shot bar "$chats"
+          shot list "$chats" ouvrir
+          shot question 'question'
+          shot settings "$chats" reglages 'page 0'
+          shot tokens "$chats" tokens
+          shot free "$chats" 'mettre spot=Free'
+          printf '%s\n' reglages 'page 12' 'attendre 15000' 'poser bip' 'poser beach' 'attendre 15000' > orders.txt
+          timeout 60 klaybou/Klaybou --data "$RUNNER_TEMP/data" --catalogue https://github.com/PerzivalFr/Klaybou/releases/download/extensions/ --script orders.txt & app=$!
+          sleep 28; import -window root shots/extensions.png; wait $app
+          find "$RUNNER_TEMP/data/extensions" -name '*.png' | wc -l
+          test -f "$RUNNER_TEMP/data/extensions/bip/extension.json"
+          klaybou/Klaybou --data "$RUNNER_TEMP/data" & app=$!
+          sleep 20; ps -o cputimes=,rss= -p $app; sleep 30; ps -o cputimes=,rss= -p $app; kill $app
+          END
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e shots.sh
+      - name: Real desktops
+        run: |
+          cat > desktop.sh <<'END'
+          desktop=$1
+          case $desktop in
+            xfwm4) export XDG_CURRENT_DESKTOP=XFCE; xfwm4 --compositor=on & ;;
+            kwin) export XDG_CURRENT_DESKTOP=KDE; kwin_x11 & ;;
+          esac
+          sleep 5
+          setxkbmap fr
+          hsetroot -solid '#3a5f8a'
+          klaybou/Klaybou --check bureau
+          data="$RUNNER_TEMP/data-$desktop"; mkdir -p "$data"
+          printf 'name=Klaybou\nlanguage=en\n' > "$data/settings.txt"
+          printf '%s\n' 'chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.' 'attendre 24000' 'mettre spot=Free' 'attendre 4000' > "orders-$desktop.txt"
+          timeout 60 klaybou/Klaybou --data "$data" --script "orders-$desktop.txt" & app=$!
+          sleep 4
+          keep() { import -window root "shots/$desktop-$1.png"; }
+          click() { xdotool mousemove $1 $2; sleep 0.4; xdotool click 1; sleep 1.6; keep $3; }
+          keep 0
+          click 1332 24 settings
+          click 550 630 mascot
+          click 1297 806 name
+          xdotool key ctrl+a; xdotool type --delay 90 'Zoé 42'; sleep 1; keep typed
+          click 1308 108 later
+          sleep 11; keep free
+          wait $app
+          grep -x 'name=Zoé 42' "$data/settings.txt"
+          END
+          mkdir -p shots
+          for desktop in xfwm4 kwin; do timeout 100 xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" dbus-run-session -- bash -e desktop.sh $desktop; done
       - name: Music playing in a browser
         run: |
           python3 -c "import math,struct,wave; w=wave.open('tone.wav','wb'); w.setparams((1,2,8000,0,'NONE','')); w.writeframes(b''.join(struct.pack('<h',int(6000*math.sin(i/3))) for i in range(8000*90)))"
           echo '<audio src="tone.wav" autoplay loop></audio>' > page.html
           cat > music.sh <<'END'
-          klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/quiet" | grep "^music=False"
+          klaybou/Klaybou --check son-musique | tee quiet.txt
+          if grep "^musique true" quiet.txt; then exit 1; fi
+          grep -q "^fin" quiet.txt
           google-chrome --no-sandbox --no-first-run --user-data-dir="$RUNNER_TEMP/chrome" --autoplay-policy=no-user-gesture-required "file://$PWD/page.html" > /dev/null 2>&1 &
           for i in $(seq 60); do
             dbus-send --session --print-reply --dest=org.freedesktop.DBus / org.freedesktop.DBus.ListNames | grep MediaPlayer2 && break
             sleep 1
           done
           sleep 3
-          klaybou/Klaybou --check --home . --data "$RUNNER_TEMP/loud" | grep "^music=True"
+          klaybou/Klaybou --check son-musique | tee loud.txt
+          grep "^musique true" loud.txt
           END
           xvfb-run -a dbus-run-session -- bash -e music.sh
       - name: Updating keeps the settings
         run: |
-          curl -sSfL https://github.com/PerzivalFr/klaybou/releases/download/1.1/Klaybou-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP"
+          curl -sSfL https://github.com/PerzivalFr/klaybou/releases/download/1.4.4/Klaybou-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP"
           cat > update.sh <<'END'
           "$RUNNER_TEMP/klaybou/install.sh"
           mkdir -p ~/.config/klaybou
-          printf 'name=Bob\ncolor=#12AB9F\nhat=santa\nface=moustache\nhand=mug\nguided=no\n' > ~/.config/klaybou/settings.txt
+          printf 'name=Bob\ncolor=#12AB9F\nhat=santa\nface=moustache\nhand=mug\nlaunch=Windows\nguided=no\n' > ~/.config/klaybou/settings.txt
           ~/.local/bin/klaybou & sleep 6
           pgrep -x klaybou
           klaybou/install.sh
-          ! pgrep -x klaybou
+          if pgrep -x klaybou; then exit 1; fi
+          cmp klaybou/Klaybou ~/.local/bin/klaybou
           ~/.local/bin/klaybou & sleep 6
+          timeout 20 ~/.local/bin/klaybou
           [ "$(pgrep -cx klaybou)" = 1 ]
           pkill -x klaybou; sleep 2
+          timeout 10 ~/.local/bin/klaybou --codex-hook < /dev/null
           cat ~/.config/klaybou/settings.txt
-          for kept in name=Bob color=#12AB9F hat=santa face=moustache hand=mug updates=yes; do grep -qx "$kept" ~/.config/klaybou/settings.txt; done
+          for kept in name=Bob color=#12AB9F hat=santa face=moustache hand=mug launch=Windows guided=yes updates=yes; do grep -qx "$kept" ~/.config/klaybou/settings.txt; done
+          grep -qx "Exec=\"$HOME/.local/bin/klaybou\"" ~/.config/autostart/klaybou.desktop
           END
           xvfb-run -a dbus-run-session -- bash -e update.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-linux, path: dist/*.tar.gz }
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: shots-linux, path: shots/*.png, if-no-files-found: ignore }
 
   macos:
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with: { dotnet-version: 10.0.x }
-      - run: python3 cross/package.py dotnet dist osx-arm64 osx-x64
-      - run: |
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: cargo test --locked --target aarch64-apple-darwin
+        working-directory: app
+      - run: cargo build --release --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+        working-directory: app
+      - run: python3 app/paquets.py dist macos-arm64 macos-x64
+      - name: The programs start
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
           for chip in arm64 x64; do
             ditto -xk dist/Klaybou-macos-$chip.zip $chip
             codesign --verify --deep --strict --verbose=2 $chip/Klaybou.app
-            $chip/Klaybou.app/Contents/MacOS/Klaybou --check --home . --data "$RUNNER_TEMP/$chip" | tee check.txt
-            grep -q "^ok bar=True" check.txt
+            test "$($chip/Klaybou.app/Contents/MacOS/Klaybou --check version)" = "$version"
           done
+      - name: Sessions and downloads
+        run: |
+          printf '#include <unistd.h>\nint main(void) { sleep(120); }\n' | cc -x c - -o claude
+          ./claude & pid=$!
+          mkdir -p home/sessions
+          echo "{\"pid\": $pid, \"sessionId\": \"essai-1\", \"status\": \"busy\", \"name\": \"Essai\", \"cwd\": \"/tmp\"}" > home/sessions/1.json
+          arm64/Klaybou.app/Contents/MacOS/Klaybou --check sessions --home home | tee sessions.txt
+          grep -q '^claude|essai-1|Working' sessions.txt
+          kill $pid
+          arm64/Klaybou.app/Contents/MacOS/Klaybou --check son-liaison | tee reach.txt
+          grep -q '^https://github.com/PerzivalFr/Klaybou/releases/latest Some' reach.txt
+          grep -q '^http://example.com/ None' reach.txt
+      - name: Screenshots
+        run: |
+          mkdir -p shots "$RUNNER_TEMP/data"
+          printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/data/settings.txt"
+          chats='chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.'
+          shot() {
+            chip=$1; name=$2; shift 2
+            printf '%s\n' "$@" 'attendre 1500' 'rapport' 'attendre 4500' > orders.txt
+            perl -e 'alarm 60; exec @ARGV' $chip/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/data" --script orders.txt & app=$!
+            sleep 4
+            screencapture -x "shots/$chip-$name.png"
+            wait $app
+          }
+          screencapture -x shots/before.png
+          for chip in arm64 x64; do
+            shot $chip bar "$chats"
+            shot $chip list "$chats" ouvrir
+            shot $chip question 'question'
+            shot $chip settings "$chats" reglages 'page 0'
+            shot $chip tokens "$chats" tokens
+            shot $chip free "$chats" 'mettre spot=Free'
+            printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/data/settings.txt"
+          done
+      - name: Mouse and keyboard
+        run: |
+          cat > hand.swift <<'END'
+          import CoreGraphics
+          import Foundation
+          let a = CommandLine.arguments
+          func send(_ e: CGEvent?) { e?.post(tap: .cghidEventTap); usleep(90000) }
+          if a[1] == "click" {
+              let at = CGPoint(x: Double(a[2])!, y: Double(a[3])!)
+              for shift in [6.0, 3.0, 0.0] { send(CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: CGPoint(x: at.x + shift, y: at.y), mouseButton: .left)) }
+              usleep(300000)
+              for kind in [CGEventType.leftMouseDown, .leftMouseUp] { send(CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: at, mouseButton: .left)) }
+          } else {
+              for (code, flags) in [(0, CGEventFlags.maskCommand), (6, []), (31, []), (14, []), (49, []), (21, []), (19, [])] as [(CGKeyCode, CGEventFlags)] {
+                  for down in [true, false] { let e = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: down); e?.flags = flags; send(e) }
+              }
+          }
+          END
+          swiftc hand.swift -o hand
+          mkdir -p "$RUNNER_TEMP/clicks"
+          printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/clicks/settings.txt"
+          printf '%s\n' 'chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.' 'attendre 24000' 'rapport' > orders.txt
+          perl -e 'alarm 60; exec @ARGV' arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" --script orders.txt & app=$!
+          sleep 4
+          click() { ./hand click $1 $2; sleep 1.6; screencapture -x "shots/click-$3.png"; }
+          click 884 54 settings
+          click 102 440 mascot
+          click 860 138 later
+          click 849 653 name
+          ./hand type; sleep 1; screencapture -x shots/click-typed.png
+          wait $app
+          grep -x 'name=zoe 42' "$RUNNER_TEMP/clicks/settings.txt"
+          printf '%s\n' reglages 'page 12' 'attendre 15000' 'poser bip' 'poser beach' 'attendre 15000' > orders.txt
+          perl -e 'alarm 60; exec @ARGV' arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" --catalogue https://github.com/PerzivalFr/Klaybou/releases/download/extensions/ --script orders.txt & app=$!
+          sleep 28; screencapture -x shots/extensions.png; wait $app
+          test -f "$RUNNER_TEMP/clicks/extensions/bip/extension.json"
+          arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" & app=$!
+          sleep 20; ps -o time=,rss= -p $app; sleep 30; ps -o time=,rss= -p $app; kill $app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-macos, path: dist/*.zip }
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: shots-macos, path: shots/*.png, if-no-files-found: ignore }

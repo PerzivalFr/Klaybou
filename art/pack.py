@@ -6,12 +6,13 @@ from PIL import Image
 
 frames, out = sys.argv[1:]
 LEVELS = ("sprout", "balance", "coffee", "jog", "desk", "blaze", "piggy", "strong", "throne", "vault", "cosmos", "rocket", "yacht", "limo", "dragon", "volcano", "monument", "pharaoh", "zen", "blackhole", "hourglass", "abyss", "lab", "colossus", "storm", "phoenix", "diamond", "portal", "worlds", "temple", "search")
+FLAT = tuple("flat-" + n for n in ("work", "wave", "talk", "walk", "happy", "sleep", *LEVELS))
 os.makedirs(out, exist_ok=True)
-for name in ("enter", "raise", "wave", "happy", "work", "talk", "sleep", "wake", "sigma", "swing", "groove", "disco", "rave", "robot", "party", "flip", "confetti", "trophy", "lift", *LEVELS):
+for name in ("enter", "raise", "wave", "happy", "work", "talk", "sleep", "wake", "sigma", "swing", "groove", "disco", "rave", "robot", "party", "flip", "confetti", "trophy", "lift", "walk", *LEVELS, *FLAT):
     images = [Image.open(p).convert("RGBA") for p in sorted(glob.glob(os.path.join(frames, name + "_*.png")), key=lambda p: int(p[:-4].rsplit("_", 1)[1]))]
     if not images:
         continue
-    if name not in ("enter", "raise", "wave", "happy", "talk", "flip", "confetti", "trophy", "lift", *LEVELS):
+    if name not in ("enter", "raise", "wave", "happy", "talk", "flip", "confetti", "trophy", "lift", "walk", *LEVELS, *FLAT):
         images = [i.resize((160, 160), Image.LANCZOS) for i in images]
     w, h = images[0].size
     sheet = Image.new("RGBA", (w * len(images), h))
@@ -40,7 +41,7 @@ CLASHES.update({name: {"sigma", "sleep", "wake"} for name in ("buoy", "tutu", "b
 CLASHES.update({name: {"disco", "rave", "trophy", "lift", "sigma", "sleep", "wake"} for name in ("sword", "wand", "saber", "pickaxe", "pad", "balloon", "cone", "mug")})
 CLASHES["vine"] = CLASHES["sword"] | {"swing"}
 for layer, clashes in CLASHES.items():
-    names = sorted({os.path.basename(p).rsplit("_", 1)[0] for p in glob.glob(os.path.join(frames, layer, "*.png"))} - clashes)
+    names = sorted({os.path.basename(p).rsplit("_", 1)[0] for p in glob.glob(os.path.join(frames, layer, "*.png"))} - clashes - {"flat-" + n for n in clashes})
     for name in names:
         paths = sorted(glob.glob(os.path.join(frames, layer, name + "_*.png")), key=lambda p: int(p[:-4].rsplit("_", 1)[1]))
         images = [Image.open(p).convert("RGBA") for p in paths]
