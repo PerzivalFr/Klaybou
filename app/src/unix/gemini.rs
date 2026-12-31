@@ -1,5 +1,7 @@
 use crate::sessions::Session;
 
+pub const PROCESS: &str = "gemini";
+
 pub fn present() -> bool { false }
 pub fn open() {}
 pub fn in_front() -> bool { false }

@@ -188,14 +188,14 @@ fn freshness(c: &Context) -> (Option<String>, Node) {
 fn general(st: &State, c: &mut Context) -> Vec<Node> {
     let s = c.settings;
     let kit = Kit { look: c.look };
-    let launch = [("Quand j'allume mon ordinateur", "Windows"), ("Quand j'ouvre Claude", "Claude"), ("Seulement quand je l'ouvre", "Never")].map(|(t, v)| (c.say.it(t).to_string(), s.raw("launch") == v || v == "Never" && s.raw("launch").is_empty(), set("launch", v))).to_vec();
+    let launch = [("Quand j'allume mon ordinateur", "Windows"), ("Quand j'ouvre un assistant", "Claude"), ("Seulement quand je l'ouvre", "Never")].map(|(t, v)| (c.say.it(t).to_string(), s.raw("launch") == v || v == "Never" && s.raw("launch").is_empty(), set("launch", v))).to_vec();
     let mut tongues = vec![(c.say.it("Automatique").to_string(), s.language.is_empty(), set("language", ""))];
     tongues.extend(crate::say::LANGUAGES.iter().map(|(code, name)| (name.to_string(), s.language == *code, set("language", *code))));
     let mut all = section(c, None, vec![select(st, c, "Démarrage", launch), select(st, c, "Langue", tongues)]);
     let (told, version) = freshness(c);
     all.extend(section(c, Some("Mises à jour"), vec![line(c, &c.say.with("Version {0}", &[crate::update::CURRENT]), told.as_deref(), version), flag(c, "Annoncer les nouvelles versions", Some("Une fois par jour, il demande à GitHub si une nouvelle version est sortie."), "updates")]));
     let reset = if st.resetting { kit.main(None, c.say.it("Tout effacer ?"), Act::Reset(true)) } else { kit.plain(None, c.say.it("Rétablir"), Act::Reset(false)) };
-    all.extend(section(c, None, vec![line(c, c.say.it("Réglages par défaut"), Some(c.say.it("Ton Klaybou et tous les réglages, sauf tes touches.")), reset), line(c, c.say.it("Éteindre Klaybou"), None, kit.plain(Some("power"), c.say.it("Éteindre"), Act::Quit))]));
+    all.extend(section(c, None, vec![line(c, c.say.it("Réglages par défaut"), Some(c.say.it("Ton Klaybou et tous les réglages, sauf tes touches.")), reset), line(c, c.say.it("Éteindre Klaybou"), None, kit.plain(Some("power"), c.say.it("Éteindre"), Act::Quit)), line(c, c.say.it("Désinstaller Klaybou"), Some(c.say.it("Supprime le programme, tes réglages et les mascottes téléchargées.")), kit.plain(Some("bin"), c.say.it("Désinstaller…"), Act::Uninstall))]));
     all
 }
 

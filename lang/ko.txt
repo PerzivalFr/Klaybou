@@ -143,8 +143,6 @@ En bas à droite	오른쪽 아래
 Quand le lancer ?	언제 시작할까요?
 Quand j'allume mon ordinateur	컴퓨터를 켤 때
 Il est là dès que ta session s'ouvre.	로그인하면 바로 나타나요.
-Quand j'ouvre Claude	Claude를 열 때
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Claude 앱과 함께 나타나고, 앱을 끄면 사라져요.
 Seulement quand je l'ouvre	내가 열 때만
 Il ne se lance jamais tout seul.	저절로 시작되지 않아요.
 Danser avec la musique	음악에 맞춰 춤추기
@@ -325,7 +323,6 @@ Gardien des portails	포털 수호자
 Créateur de mondes	세계의 창조자
 Dieu des tokens	토큰의 신
 Installer Klaybou	Klaybou 설치
-Tes sessions Claude Code, sans quitter ton jeu.	게임을 나가지 않고 Claude Code 세션을 확인하세요.
 Installer	설치
 Juste l'essayer	그냥 써 보기
 Remplacer	바꾸기
@@ -642,3 +639,15 @@ Propose ta création pour le catalogue. Des images seulement, et chaque fichier 
 Proposer	제안하기
 Ouvre un formulaire sur GitHub.	GitHub에서 양식을 열어요.
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou가 Claude Code에 물어봅니다. Claude Code가 설치되어 있어야 합니다.
+Tes assistants de code, sans quitter ton jeu.	게임을 떠나지 않고 코딩 어시스턴트를 확인하세요.
+Qui suivre ?	무엇을 따라갈까요?
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	아직 찾은 것이 없습니다. 하나를 설치하면 Klaybou가 따라갑니다.
+Quand j'ouvre un assistant	어시스턴트를 열 때
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	그중 하나와 함께 나타나고, 종료하면 사라집니다.
+Où l'installer ?	어디에 설치할까요?
+Changer	변경
+Choisis où installer Klaybou	Klaybou를 설치할 위치 선택
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	이 폴더에는 Klaybou를 설치할 수 없습니다. 다른 폴더를 선택하세요.
+Klaybou reste dans la barre, sans personnage.	Klaybou는 캐릭터 없이 바에 남습니다.
+Désinstaller Klaybou	Klaybou 제거
+Supprime le programme, tes réglages et les mascottes téléchargées.	프로그램, 설정, 다운로드한 마스코트를 삭제합니다.

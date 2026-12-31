@@ -173,9 +173,9 @@ La version macOS et Linux passe ses tests automatiques sur de vraies machines, a
 Il faut Windows 10 (1809 ou plus récent) ou Windows 11, et l'app de bureau de l'assistant que tu utilises.
 
 1. Télécharge [Klaybou.exe](https://github.com/PerzivalFr/klaybou/releases/latest/download/Klaybou.exe).
-2. Ouvre-le, choisis quand il doit se lancer, puis clique sur **Installer**. Pas besoin des droits d'administrateur. **Juste l'essayer** le lance sans rien installer.
+2. Ouvre-le et choisis quels assistants suivre, quand il doit se lancer, où l'installer et si tu veux la mascotte. Puis clique sur **Installer**. Pas besoin des droits d'administrateur. **Juste l'essayer** le lance sans rien installer.
 
-<p align="center"><img src="docs/fr/install.webp" alt="La fenêtre d'installation, avec le choix du lancement" width="70%"></p>
+<p align="center"><img src="docs/fr/install.webp" alt="La fenêtre d'installation : assistants à suivre, lancement, dossier et mascotte" width="70%"></p>
 
 Le programme n'est pas signé : Windows peut afficher un avertissement la première fois.
 
@@ -212,6 +212,10 @@ Tes réglages et ton Klaybou personnalisé sont gardés. Pas besoin de désinsta
 - **Linux** : relance `install.sh`, puis ouvre Klaybou.
 
 Sous macOS et Linux, Klaybou te dit quand une nouvelle version est sortie et ouvre sa page.
+
+### Désinstaller
+
+Ouvre **Réglages > Général** et clique sur **Désinstaller**, tout en bas. Ça supprime le programme, tes réglages et les mascottes téléchargées. Celles que tu as faites toi-même restent dans le dossier des extensions.
 
 ## Bon à savoir
 

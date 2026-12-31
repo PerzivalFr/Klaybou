@@ -143,8 +143,6 @@ En bas à droite	Unten rechts
 Quand le lancer ?	Wann soll er starten?
 Quand j'allume mon ordinateur	Wenn ich den Computer einschalte
 Il est là dès que ta session s'ouvre.	Er ist da, sobald du dich anmeldest.
-Quand j'ouvre Claude	Wenn ich Claude öffne
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Er erscheint mit der Claude-App und geht, wenn du sie beendest.
 Seulement quand je l'ouvre	Nur wenn ich ihn öffne
 Il ne se lance jamais tout seul.	Er startet nie von allein.
 Danser avec la musique	Zu Musik tanzen
@@ -325,7 +323,6 @@ Gardien des portails	Hüter der Portale
 Créateur de mondes	Weltenschöpfer
 Dieu des tokens	Token-Gott
 Installer Klaybou	Klaybou installieren
-Tes sessions Claude Code, sans quitter ton jeu.	Deine Claude-Code-Sitzungen, ohne dein Spiel zu verlassen.
 Installer	Installieren
 Juste l'essayer	Nur ausprobieren
 Remplacer	Ersetzen
@@ -642,3 +639,15 @@ Une extension ne contient que des images. Klaybou refuse tout le reste, et surto
 « Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	„Zertifiziert“ heißt: Klaybou hat jede Datei geprüft. Die anderen kommen von jemand anderem.
 Tu as déjà toutes les extensions.	Du hast schon alle Erweiterungen.
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou fragt Claude Code, das installiert sein muss.
+Tes assistants de code, sans quitter ton jeu.	Deine Coding-Assistenten, ohne dein Spiel zu verlassen.
+Qui suivre ?	Wem soll Klaybou folgen?
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	Noch keiner gefunden. Klaybou folgt ihnen, sobald du einen installierst.
+Quand j'ouvre un assistant	Wenn ich einen Assistenten öffne
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	Er erscheint mit einem von ihnen und geht, wenn du sie beendest.
+Où l'installer ?	Wohin installieren?
+Changer	Ändern
+Choisis où installer Klaybou	Wähle, wo Klaybou installiert wird
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	Klaybou kann in diesem Ordner nicht installiert werden. Wähle einen anderen.
+Klaybou reste dans la barre, sans personnage.	Klaybou bleibt in der Leiste, ohne Figur.
+Désinstaller Klaybou	Klaybou deinstallieren
+Supprime le programme, tes réglages et les mascottes téléchargées.	Entfernt das Programm, deine Einstellungen und die heruntergeladenen Maskottchen.

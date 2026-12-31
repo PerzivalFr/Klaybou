@@ -143,8 +143,6 @@ En bas à droite	右下
 Quand le lancer ?	いつ起動しますか?
 Quand j'allume mon ordinateur	パソコンを起動したとき
 Il est là dès que ta session s'ouvre.	サインインするとすぐに現れます。
-Quand j'ouvre Claude	Claudeを開いたとき
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Claudeアプリと一緒に現れ、終了すると消えます。
 Seulement quand je l'ouvre	自分で開いたときだけ
 Il ne se lance jamais tout seul.	勝手に起動することはありません。
 Danser avec la musique	音楽に合わせて踊る
@@ -325,7 +323,6 @@ Gardien des portails	ポータルの番人
 Créateur de mondes	世界の創造主
 Dieu des tokens	トークンの神
 Installer Klaybou	Klaybou をインストール
-Tes sessions Claude Code, sans quitter ton jeu.	ゲームをしたまま、Claude Code のセッションを確認。
 Installer	インストール
 Juste l'essayer	試すだけ
 Remplacer	置き換える
@@ -642,3 +639,15 @@ Propose ta création pour le catalogue. Des images seulement, et chaque fichier 
 Proposer	応募する
 Ouvre un formulaire sur GitHub.	GitHub のフォームを開きます。
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou は Claude Code に問い合わせます。Claude Code のインストールが必要です。
+Tes assistants de code, sans quitter ton jeu.	ゲームを離れずに、コーディングアシスタントを確認。
+Qui suivre ?	どれをフォローしますか？
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	まだ見つかりません。インストールすると、Klaybou がフォローします。
+Quand j'ouvre un assistant	アシスタントを開いたとき
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	どれかと一緒に現れ、終了すると消えます。
+Où l'installer ?	インストール先
+Changer	変更
+Choisis où installer Klaybou	Klaybou のインストール先を選択
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	このフォルダーには Klaybou をインストールできません。別のフォルダーを選んでください。
+Klaybou reste dans la barre, sans personnage.	Klaybou はキャラクターなしでバーに残ります。
+Désinstaller Klaybou	Klaybou をアンインストール
+Supprime le programme, tes réglages et les mascottes téléchargées.	プログラム、設定、ダウンロードしたマスコットを削除します。

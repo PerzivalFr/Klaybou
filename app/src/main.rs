@@ -7,6 +7,7 @@ mod app;
 mod archive;
 mod art;
 mod ask;
+mod assistants;
 mod behind;
 mod call;
 mod cards;

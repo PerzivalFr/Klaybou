@@ -309,8 +309,6 @@ En bas à droite	Bottom right
 Quand le lancer ?	When should it start?
 Quand j'allume mon ordinateur	When I turn on my computer
 Il est là dès que ta session s'ouvre.	It's there as soon as you log in.
-Quand j'ouvre Claude	When I open Claude
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	It appears with the Claude app and leaves when you quit it.
 Seulement quand je l'ouvre	Only when I open it
 Il ne se lance jamais tout seul.	It never starts on its own.
 Danser avec la musique	Dance to music
@@ -487,7 +485,6 @@ Gardien des portails	Portal keeper
 Créateur de mondes	World maker
 Dieu des tokens	God of tokens
 Installer Klaybou	Install Klaybou
-Tes sessions Claude Code, sans quitter ton jeu.	Your Claude Code sessions, without leaving your game.
 Installer	Install
 Juste l'essayer	Just try it
 Remplacer	Replace
@@ -638,3 +635,15 @@ Propose ta création pour le catalogue. Des images seulement, et chaque fichier 
 Proposer	Submit
 Ouvre un formulaire sur GitHub.	Opens a form on GitHub.
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou asks Claude Code, which must be installed.
+Tes assistants de code, sans quitter ton jeu.	Your coding assistants, without leaving your game.
+Qui suivre ?	Which ones to follow?
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	None found yet. Klaybou will follow them as soon as you install one.
+Quand j'ouvre un assistant	When I open an assistant
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	It appears with any of them and leaves when you quit them.
+Où l'installer ?	Where to install it?
+Changer	Change
+Choisis où installer Klaybou	Choose where to install Klaybou
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	Klaybou can't be installed in this folder. Choose another one.
+Klaybou reste dans la barre, sans personnage.	Klaybou stays in the bar, without a character.
+Désinstaller Klaybou	Uninstall Klaybou
+Supprime le programme, tes réglages et les mascottes téléchargées.	Removes the program, your settings and the downloaded mascots.

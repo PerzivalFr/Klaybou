@@ -152,6 +152,12 @@ pub fn remove(place: &Path) -> bool {
     crate::clip::trash(&place) && !place.exists()
 }
 
+pub fn leave() {
+    for e in all().iter().filter(|e| certified(e)) { let _ = std::fs::remove_dir_all(&e.folder); }
+    let _ = std::fs::remove_dir_all(folder().join("arrivees"));
+    let _ = std::fs::remove_dir(folder().join("extensions"));
+}
+
 pub fn official(id: &str) -> Option<&'static str> { include_str!("../../art/certified.txt").lines().filter_map(|l| l.trim().split_once(' ')).find(|(known, _)| *known == id).map(|(_, print)| print) }
 
 pub fn certified(e: &Extension) -> bool { e.problem.is_none() && official(&e.id).is_some_and(|known| print(&e.folder).as_deref() == Some(known)) }

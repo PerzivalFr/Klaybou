@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-const PROCESS: &str = "gemini";
+pub const PROCESS: &str = "gemini";
 const SHOWN: f64 = 30.0 * 60.0;
 
 pub fn place() -> Option<PathBuf> { Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(r"Google\Gemini\Gemini.exe")).filter(|p| p.exists()) }

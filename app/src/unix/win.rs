@@ -72,6 +72,7 @@ fn point_at(place: &Path) -> zbus::Result<()> {
 
 pub fn system() -> PathBuf { PathBuf::from("/") }
 pub fn pids(name: &str) -> HashSet<u32> { crate::programs::Programs::now().ids(name) }
+pub fn has_window(process: &str) -> bool { !pids(process).is_empty() }
 pub fn front() -> Handle { 0 }
 pub fn owner(_h: Handle) -> u32 { 0 }
 pub fn exists(h: Handle) -> bool { h != 0 }

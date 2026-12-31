@@ -173,9 +173,9 @@ The macOS and Linux version passes its automated tests on real machines, with a 
 You need Windows 10 (1809 or later) or Windows 11, and the desktop app of the assistant you use.
 
 1. Download [Klaybou.exe](https://github.com/PerzivalFr/klaybou/releases/latest/download/Klaybou.exe).
-2. Open it, choose when it should start, then click **Install**. No administrator rights needed. **Just try it** runs it without installing anything.
+2. Open it and choose which assistants to follow, when it should start, where to install it and whether you want the mascot. Then click **Install**. No administrator rights needed. **Just try it** runs it without installing anything.
 
-<p align="center"><img src="docs/install.webp" alt="The install window, with the choice of when to start" width="70%"></p>
+<p align="center"><img src="docs/install.webp" alt="The install window: assistants to follow, when to start, folder and mascot" width="70%"></p>
 
 The program is not signed, so Windows may show a warning the first time.
 
@@ -212,6 +212,10 @@ Your settings and your customized Klaybou are kept. There is no need to uninstal
 - **Linux**: run `install.sh` again, then open Klaybou.
 
 On macOS and Linux, Klaybou tells you when a new version is out and opens its page.
+
+### Uninstalling
+
+Open **Settings > General** and click **Uninstall**, at the bottom. It removes the program, your settings and the downloaded mascots. The ones you made yourself stay in the extensions folder.
 
 ## Good to know
 
