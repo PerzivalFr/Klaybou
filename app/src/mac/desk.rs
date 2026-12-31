@@ -72,6 +72,7 @@ thread_local! {
     static CAPTURED: Cell<Window> = const { Cell::new(0) };
     static POINT: Cell<(i32, i32)> = const { Cell::new((i32::MIN, i32::MIN)) };
     static REST: Cell<f64> = const { Cell::new(0.0) };
+    static FRESH: Cell<Option<(Window, Instant)>> = const { Cell::new(None) };
     static BEFORE: RefCell<Option<Retained<NSRunningApplication>>> = const { RefCell::new(None) };
 }
 
@@ -160,9 +161,17 @@ pub fn present(window: Window, focus: bool) {
             if front.is_some() { BEFORE.replace(front); }
             NSApplication::sharedApplication(mtm).activateIgnoringOtherApps(true);
             p.window.makeKeyAndOrderFront(None);
+            FRESH.set(Some((window, Instant::now())));
         }
         p.raise();
     });
+}
+
+fn keep_in_front() {
+    let Some((window, since)) = FRESH.get() else { return };
+    if since.elapsed() > Duration::from_millis(800) { FRESH.set(None); }
+    if PRESSED.get() != 0 { return; }
+    if let Some(p) = pane(window).filter(|p| p.shown.get() && !p.window.isKeyWindow()) { p.window.makeKeyAndOrderFront(None); p.raise(); }
 }
 
 pub fn focus(window: Window) { present(window, true); }
@@ -258,6 +267,7 @@ pub fn pump() -> Option<Vec<Event>> {
         for event in HELD.take() { heed(&app, &event); }
         while let Some(event) = next(&app, &NSDate::distantPast()) { heed(&app, &event); }
         if PRESSED.get() != 0 && NSEvent::pressedMouseButtons() & 1 == 0 { let_go(pointer()); }
+        keep_in_front();
         if PRESSED.get() == 0 { let at = pointer(); follow(at, pane(OVER.get()).filter(|p| p.kind == Kind::Dialog && p.has(at)).map(|p| p.id)); }
     });
     Some(EVENTS.take())

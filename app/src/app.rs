@@ -676,6 +676,7 @@ impl App {
                 if let Page::Tokens(p) = &mut self.dialogs[i].page { if p.slot != slot { p.slot = slot; self.rebuild_one(i); } }
             }
             0x02A3 => { self.dialogs[i].hover(None); self.point(None, (0, 0), 1.0); if let Page::Tokens(p) = &mut self.dialogs[i].page { if p.slot.take().is_some() { self.rebuild_one(i); } } }
+            WM_LBUTTONDOWN if self.asked.is_some() && !matches!(self.dialogs[i].page, Page::Prompt(_)) => if let Some(d) = self.dialogs.iter().find(|d| matches!(d.page, Page::Prompt(_))) { desk::focus(d.window); },
             WM_LBUTTONDOWN => {
                 self.point(None, (0, 0), 1.0);
                 desk::capture(window);
