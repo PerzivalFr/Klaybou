@@ -6,7 +6,7 @@ use windows::Win32::Foundation::{CloseHandle, LPARAM, WPARAM};
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CoTaskMemFree, IPersistFile, CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED, STGM_READ};
 use windows::Win32::System::Threading::*;
 use windows::Win32::UI::Shell::{FileOpenDialog, IFileOpenDialog, IShellItem, IShellLinkW, SHCreateItemFromParsingName, ShellLink, FOS_FORCEFILESYSTEM, FOS_PATHMUSTEXIST, FOS_PICKFOLDERS, SIGDN_FILESYSPATH};
-use windows::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_CLOSE};
+use windows::Win32::UI::WindowsAndMessaging::{AllowSetForegroundWindow, PostMessageW, WM_CLOSE};
 
 fn local() -> PathBuf { PathBuf::from(std::env::var("LOCALAPPDATA").unwrap_or_default()) }
 pub fn usual() -> PathBuf { local().join("Programs").join("Klaybou") }
@@ -113,7 +113,7 @@ pub fn install() -> std::result::Result<(), String> {
     let to = program();
     for pid in others(&to) { close(pid); }
     lay(&to)?;
-    std::process::Command::new(&to).spawn().map(|_| ()).map_err(|e| e.to_string())
+    std::process::Command::new(&to).spawn().map(|child| { let _ = unsafe { AllowSetForegroundWindow(child.id()) }; }).map_err(|e| e.to_string())
 }
 
 fn lay(to: &Path) -> std::result::Result<(), String> {
