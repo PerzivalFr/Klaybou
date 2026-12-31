@@ -55,7 +55,6 @@ Nez de clown	小丑鼻
 Nœud papillon	领结
 Écharpe	围巾
 Cape	披风
-Accessoires	配饰
 Tête	头部
 Visage	脸部
 Corps	身体
@@ -95,7 +94,6 @@ en cours	个进行中
 finies	个已完成
 finie	个已完成
 A besoin de toi	需要你
-Te montre quelque chose	有东西给你看
 Vient de finir	刚刚完成
 Répondre	回答
 Écrire	写消息
@@ -109,15 +107,9 @@ Copier	复制
 Voir dans le dossier	在文件夹中显示
 Suivant	下一个
 Précédent	上一个
- autres sessions au repos	 个其他空闲会话
- autre session au repos	 个其他空闲会话
-Couleur	颜色
 Style	风格
-Dessin simple, presque sans animation	简单图画，几乎没有动画
-Animations 3D	3D 动画
 3D animé	3D 动态
 Léger	轻量
-Terminé	完成
 T'attend	等你
 En cours	进行中
 Finie	已完成
@@ -128,19 +120,15 @@ Parler à Claude	和 Claude 说话
 {0} dort	{0} 睡着了
 Paramètres	设置
 Paramètres de {0}	{0} 的设置
-Personnage	角色
 Affichage	显示
 Démarrage	启动
-Comportement	行为
 Nom	名字
-Thème	主题
 Noir	深色
 Taille	大小
 Petit	小
 Normal	标准
 Grand	大
 Position	位置
-Fais-le glisser où tu veux	拖到任何地方
 En liberté sur l'écran	在屏幕上自由活动
 Sur la barre des tâches	放在任务栏上
 Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	否则它会坐在任务栏上方。在中间时可能挡住图标。
@@ -163,9 +151,6 @@ Danser avec la musique	随音乐跳舞
 Quand il travaille et qu'une appli joue de la musique.	工作时有应用在播放音乐。
 Mode Sigma	西格玛模式
 De temps en temps, pendant qu'il travaille.	工作时偶尔出现。
-Annoncer les tâches finies	提醒已完成的任务
-Une carte s'ouvre quelques secondes à la fin de chaque tâche.	每个任务结束时，卡片会打开几秒。
-Tout remettre par défaut	全部重置
 Éteindre Klaybou	关闭 Klaybou
 {0} tokens aujourd'hui, dont {1} écrits par Claude	今天 {0} 词元，其中 {1} 由 Claude 写出
 Sans compter {0} relus depuis le cache.	不含从缓存重读的 {0}。
@@ -184,11 +169,8 @@ Niveau {0} sur {1}	第 {0} 级，共 {1} 级
 Débloqué à {0}	{0} 时解锁
 Niveau maximum	最高等级
 {0} à {1}	{1} 时：{0}
-Clique pour changer de style	点击换一种风格
-Micro pour les appels	通话麦克风
 Celui de Windows	Windows 默认
 Le tien est débranché : celui de Windows prend le relais	你选的麦克风未连接，改用 Windows 默认
-Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	从下次通话起，Klaybou 和 Claude 应用都用这个麦克风。
 Que lui demander ?	可以让它做什么？
 Pendant un appel, dis par exemple	通话时可以这样说
 Dans la liste des sessions	在会话列表里
@@ -212,8 +194,6 @@ Clique sur une session	点击一个会话
 Elle s'ouvre dans l'app Claude.	它会在 Claude 应用里打开。
 Le graphique	图表
 Tes tokens, et le Klaybou qui va avec.	你的词元，还有相配的 Klaybou。
-L'engrenage, ou un clic droit	齿轮，或右键点击
-Personnage, affichage, démarrage et comportement.	角色、显示、启动和行为。
 Voir mes tokens	查看我的词元
 Tes tokens	你的词元
 tokens depuis le {0}	词元，自 {0} 起
@@ -225,16 +205,10 @@ Relus depuis le cache	从缓存重读
 Aujourd'hui	今天
 7 jours	7 天
 30 jours	30 天
-dont {0} hors cache	不含缓存 {0}
-Par jour	每天
 Record : {1} le {0}	最高：{0} {1}
 {0} : {1}	{0}：{1}
 Par modèle	按模型
-{0} autres	其他 {0} 个
 Sessions de cet ordinateur, cache compris.	本机的会话，含缓存。
-Afficher les tokens	显示词元
-La consommation du jour, par session et au total, dans la liste.	今天的用量，按会话和总计，显示在列表里。
-Guide	指南
 Langue	语言
 Automatique	自动
 Équilibriste	平衡大师
@@ -249,7 +223,6 @@ En orbite	环绕太空
 Zen absolu	禅意圆满
 Depuis le début	全部时间
 Par session	按会话
-Par mois	每月
 Record : {1} en {0}	最高：{0} {1}
 Je lis tes sessions… {0} %	正在读取你的会话… {0}%
 Les sessions effacées ne sont pas dans ce classement.	已删除的会话不在此排名中。
@@ -268,7 +241,6 @@ Mes tokens Claude Code	我的 Claude Code 词元
 tokens en {0} jours	{0} 天内的词元
 Dos	背部
 Main	手持
-Tenues complètes	整套造型
 Au hasard	随机
 Tout enlever	全部脱下
 Toque	厨师帽
@@ -352,9 +324,6 @@ Cœur de diamant	钻石之心
 Gardien des portails	传送门守护者
 Créateur de mondes	造世者
 Dieu des tokens	词元之神
-Tout voir ({0})	查看全部 ({0})
-Toutes les sessions	所有会话
-Tous les modèles	所有模型
 Installer Klaybou	安装 Klaybou
 Tes sessions Claude Code, sans quitter ton jeu.	不离开游戏，也能查看 Claude Code 会话。
 Installer	安装
@@ -364,55 +333,360 @@ Désinstaller	卸载
 Annuler	取消
 Passer	跳过
 La question n'a pas été passée. Réessaie ou ouvre la session.	问题未能跳过。请重试或打开会话。
-Claude veut lancer cette commande	Claude 想运行这条命令
-Claude veut modifier ce fichier	Claude 想修改这个文件
-Claude veut lire ce fichier	Claude 想读取这个文件
-Claude veut utiliser {0}	Claude 想使用 {0}
 Autoriser une fois	允许一次
 Refuser	拒绝
 Ouvre la session pour répondre à cette demande.	请打开会话来回应此请求。
 L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude 应用没有显示此请求。请打开会话来回应。
-Annoncer les mises à jour	提示更新
 Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	每天向 GitHub 查询一次是否有新版本。
-Télécharger la version {0}	下载版本 {0}
 Klaybou {0} est sorti	Klaybou {0} 已发布
 Télécharger	下载
 Pas de préférence, choisis pour moi.	没有偏好，请替我选择。
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	用这个版本更新 Klaybou 吗？你的设置会保留。
 Mettre à jour	更新
-M'appeler à la fin d'une tâche	任务完成后给我打电话
 Maj	Shift
 Parler ou raccrocher	通话或挂断
 Ouvrir ou replier la liste	展开或收起列表
-Refuser ou fermer la carte	拒接或关闭卡片
-Fermer la carte	关闭卡片
-Raccourcis clavier	键盘快捷键
-Retirer	移除
 Appuie sur une touche…	请按一个键…
 Choisir une touche	选择按键
 Une autre application utilise déjà cette touche. Choisis-en une autre.	另一个应用已在使用这个键。请换一个。
 Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	游戏中也有效，但游戏将不再收到这些键：请选择你不用的键。
 Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	这个键用于输入文字：请加上 Ctrl 或 Alt，或选择 F9 之类的键。
 Raccourcis	快捷键
-Accessoires et tenues	配饰和套装
-Couleur et style	颜色和风格
-Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou 会给你打电话，接不接由你决定。说“怎么样？”，Claude 就会告诉你。仅在超过 30 秒的任务之后。
 Il a fini et t'appelle	已完成，正在呼叫你
 Décrocher	接听
 Pas maintenant	现在不
 Parler	通话
 Dis « Alors ? »	说“怎么样？”
+Dis « T'as fait quoi ? »	说“你做了什么？”
 Claude te raconte ce qu'il a fait.	Claude 会告诉你它做了什么。
-Avec une sonnerie	播放铃声
+Codex te raconte ce qu'il a fait.	Codex 会告诉你它做了什么。
 Coupe-la si tu préfères juste voir l'appel dans l'overlay.	如果只想在悬浮窗里看到来电，请关闭。
-Notifications	通知
-Appels	通话
 Tokens	Token
-Pour le plaisir	趣味
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	正在打开会话，请在那里回答。要在这里回答，请退出 Claude 应用并启用辅助功能后重新启动（见 README）。
-Vérifier les mises à jour	检查更新
 Je vérifie…	正在检查…
 Tu as la dernière version.	你已是最新版本。
 GitHub ne répond pas. Réessaie plus tard.	GitHub 没有响应，请稍后再试。
 {0} lignes inchangées	{0} 行未更改
 partout dans le fichier	整个文件
+Actives seulement quand une carte est à l'écran. Le reste du temps, ton jeu les garde.	只在屏幕上有卡片时生效，其余时间按键归游戏使用。
+Affichage, alertes, touches, et ton Klaybou.	显示、提醒、按键，还有你的 Klaybou。
+Aide	帮助
+Alertes	提醒
+Alertes et appels	提醒与通话
+Annoncer les nouvelles versions	有新版本时通知
+Appels vocaux	语音通话
+Après une tâche de plus de 30 secondes. Tu décroches ou pas, et Claude ou Codex te raconte.	任务超过 30 秒后。你可以接也可以不接，接了 Claude 或 Codex 就讲给你听。
+Assistants	助手
+Au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	按 Claude API 公开价格计算。如果你用的是订阅，这不是你实际支付的金额。
+Autoriser	允许
+Autoriser ou valider	允许或确认
+Avec la voix de l'app Claude.	使用 Claude 应用的语音。
+Cacher les sessions au repos	隐藏空闲会话
+Celles de l'app Claude et du terminal.	来自 Claude 应用和终端的会话。
+Choisir une réponse avec 1, 2, 3…	用 1、2、3… 选择答案
+Claude Code	Claude Code
+Coupée	关闭
+Elle s'ouvre quelques secondes, puis se replie.	打开几秒，然后收起。
+Fonctions	功能
+Grande	大
+Général	通用
+Klaybou quitte la barre, et tu le glisses où tu veux.	Klaybou 离开顶栏，你可以把它拖到任何地方。
+La consommation du jour, par session et au total.	今天的用量，按会话和总计显示。
+La version {0} est sortie.	{0} 版已发布。
+Lancer cette commande ?	运行这条命令？
+Les réglages, ou un clic droit	设置，或点击右键
+Lire ce fichier ?	读取这个文件？
+Léger : un dessin simple, presque sans animation.	轻量：简单的图画，几乎没有动画。
+M'appeler	给我打电话
+Mascotte	吉祥物
+Micro	麦克风
+Mises à jour	更新
+Modifier ce fichier ?	修改这个文件？
+Montrer une carte	显示卡片
+Niveau {0}, {1}	{0} 级，{1}
+Où tu veux	任意位置
+Pendant un appel	通话时
+Petite	小
+Plus tard	稍后
+Plus tard, ou fermer la carte	稍后，或关闭卡片
+Quand une IA te demande quelque chose	当 AI 向你提问时
+Quand une tâche se termine	任务完成时
+Questions et autorisations.	提问和授权。
+Questions, autorisations et messages.	提问、授权和消息。
+Refuser ou passer	拒绝或跳过
+Retirer la touche	移除按键
+Réglages	设置
+Réglages par défaut	默认设置
+Répondre depuis Klaybou	在 Klaybou 中回复
+Rétablir	恢复
+Son caractère	它的个性
+Sonnerie	铃声
+Suivre les sessions	跟踪会话
+Tenues	套装
+Ton Klaybou et tous les réglages, sauf tes touches.	你的 Klaybou 和所有设置，按键除外。
+Tout effacer ?	全部清除？
+Trophées	奖杯
+Une touche par choix, affichée sur chaque réponse.	每个选项一个按键，显示在答案上。
+Usage	用量
+Utiliser {0} ?	使用 {0}？
+Version {0}	版本 {0}
+Vérifier	检查
+tokens aujourd'hui	今日 token
+À débloquer à {0} tokens	达到 {0} token 解锁
+À tout moment	随时
+Éteindre	关闭
+ au repos	 个空闲
+Afficher les textes	显示文字
+« T'attend », « en cours » et « finie ». Sans eux, la barre est plus petite.	去掉数字旁的文字，顶栏会更小。
+Afficher la mascotte	显示吉祥物
+Sa taille et sa tenue se choisissent dans « Mascotte ».	大小和装扮在“吉祥物”中选择。
+Accord donné à Klaybou	已授权 Klaybou
+Approuve dans Codex	在 Codex 中批准
+Autoriser et refuser depuis Klaybou	在 Klaybou 中允许或拒绝
+Branche Klaybou	连接 Klaybou
+Brancher et ouvrir Codex	连接并打开 Codex
+Codex n'attend plus cette réponse.	Codex 已不再等待这个回答。
+Codex n'est pas ouvert.	Codex 没有打开。
+Dans les réglages de Codex, ouvre « Hooks », puis « Configuration utilisateur », et approuve la ligne de Klaybou.	在 Codex 设置中打开“Hooks”，再打开用户配置，批准 Klaybou 那一行。
+Dans leur propre colonne, avec leurs tokens.	单独一列显示，并附上 token。
+Débrancher	断开
+Envoyer des messages	发送消息
+Envoyer un message à Codex	给 Codex 发消息
+J'attends ton accord…	正在等待你的批准…
+Klaybou ajoute une ligne dans les réglages de Codex, puis ouvre Codex.	Klaybou 会在 Codex 设置中添加一行，然后打开 Codex。
+Klaybou voit ton accord tout seul. Tu n'auras pas à le refaire aux mises à jour.	Klaybou 会自动识别你的批准，更新后无需重复。
+L'accord sert seulement à autoriser ou refuser depuis l'overlay. Si Klaybou est fermé, Codex te pose ses questions comme avant.	批准仅用于在悬浮窗中允许或拒绝。如果 Klaybou 已关闭，Codex 会像以前一样询问你。
+Le fichier hooks.json de Codex n'a pas pu être modifié. Vérifie qu'il n'est pas abîmé.	无法修改 Codex 的 hooks.json 文件，请检查它是否已损坏。
+Mes tokens	我的 token
+Même si Codex est réglé sur « Approuver à ma place ».	即使 Codex 设为代你批准也有效。
+Ouvrir Codex	打开 Codex
+Retire-le quand tu veux : Codex te posera ses questions lui-même.	随时可以撤销，之后由 Codex 直接询问你。
+Reviens ici	回到这里
+Sans cet accord, Klaybou sait déjà	无需批准，Klaybou 已经可以
+Suivre tes sessions et tes tokens	跟踪你的会话和 token
+Une colonne par assistant	每个助手一列
+Une étape pour répondre à ses demandes	只需一步即可回复它的请求
+Écrire à Codex	写给 Codex
+Écrits	已写
+Lus	已读
+{0} tokens aujourd'hui, dont {1} écrits	今日 {0} token，其中写出 {1}
+Sessions visibles d'un coup	同时显示的会话数
+Les autres sont juste en dessous, à la molette.	其余的向下滚动即可看到。
+Étroit	窄
+Large	宽
+Tokens dans la liste	列表中显示 token
+Prix dans la liste	列表中显示价格
+Le prix approximatif de chaque session et de la journée.	每个会话和当天的大致价格。
+Overlay fermé	收起的悬浮窗
+Overlay ouvert	展开的悬浮窗
+Largeur	宽度
+Ses fichiers ne se lisent pas.	无法读取它的文件。
+Son fichier extension.json est mal écrit.	它的 extension.json 文件格式有误。
+Son dossier doit avoir un nom simple, en minuscules.	它的文件夹需要使用简单的小写名称。
+Elle contient un raccourci vers un autre dossier.	其中包含指向其他文件夹的链接。
+Elle contient un fichier interdit : {0}	其中包含禁止的文件：{0}
+Elle est trop lourde.	体积过大。
+Il lui manque son fichier extension.json.	缺少 extension.json 文件。
+Il lui manque un nom.	缺少名称。
+Il lui manque des animations : {0}	缺少动画：{0}
+Une image n'a pas le bon format : {0}	图片格式不正确：{0}
+« {0} » n'est pas acceptée. {1}	“{0}”未被接受。{1}
+Extensions	扩展
+Mascottes	吉祥物
+Apparence	外观
+Ouvrir le dossier	打开文件夹
+Utiliser	使用
+Ses couleurs	原有颜色
+Ses accessoires	配件
+Se promener	散步
+La mascotte marche toute seule sur la barre du bas, s'arrête, puis repart.	吉祥物会自己在底部栏上走动，停一停，再继续走。
+Son pelage	毛色
+Parler à Codex	和 Codex 说话
+Avec la voix de l'app Codex.	使用 Codex 应用的语音。
+Codex n'a pas affiché ce chat.	Codex 没有显示这个聊天。
+Le vocal n'est pas disponible dans ce chat Codex.	这个 Codex 聊天不支持语音。
+L'appel n'a pas démarré. Réessaie depuis Codex.	通话没有开始。请在 Codex 中重试。
+Je n'ai pas pu raccrocher : fais-le dans Codex.	我没能挂断：请在 Codex 中挂断。
+L'appel n'a pas pu s'ouvrir. Ouvre le chat dans Codex.	无法开始通话。请在 Codex 中打开聊天。
+Klaybou et l'app que tu appelles t'écoutent avec ce micro, dès le prochain appel.	从下次通话开始，Klaybou 和你呼叫的应用会通过这个麦克风听你说话。
+Thèmes tout prêts	现成主题
+Tes couleurs	你的颜色
+Fond	背景
+Cases	方框
+Textes	文字
+Couleur principale	主色
+Terminé	完成
+Arrondi des coins	圆角
+Transparence	透明度
+Ton thème	你的主题
+Minuit	午夜
+Sakura	樱花
+Océan	海洋
+Forêt	森林
+Contraste	高对比
+Si un texte devenait illisible, Klaybou corrige sa couleur tout seul.	如果文字看不清，Klaybou 会自动调整它的颜色。
+Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	扩展只包含图片。Klaybou 会拒绝其他一切，尤其是程序。
+Dis « décroche »	说“接电话”
+Décrocher à la voix	用语音接听
+Dis « décroche » quand ça sonne. Le micro n'écoute que pendant la sonnerie, et rien ne quitte ton PC.	响铃时说“接电话”。麦克风只在响铃时聆听，任何内容都不会离开你的电脑。
+Certifiée	已认证
+Faite par Klaybou, et ses fichiers n'ont pas été modifiés.	由 Klaybou 制作，文件未被修改。
+« Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“已认证”表示 Klaybou 检查过每个文件。其他的来自别人。
+Désinstaller ?	卸载？
+{0} Mo	{0} MB
+« {0} » n'a pas pu être désinstallée. Ferme les dossiers ouverts et réessaie.	无法卸载“{0}”。请关闭已打开的文件夹后重试。
+À installer	可安装
+Lecture du catalogue…	正在读取目录…
+Le catalogue n'est pas joignable pour l'instant.	目前无法访问目录。
+Réessayer	重试
+Tu as déjà toutes les extensions.	你已拥有所有扩展。
+« {0} » n'a pas pu être installée. {1}	无法安装“{0}”。{1}
+Le téléchargement s'est arrêté.	下载已中断。
+Le fichier reçu n'est pas le bon.	收到的文件不正确。
+Klaybou n'arrive pas à écrire dans son dossier.	Klaybou 无法写入自己的文件夹。
+Travaille en arrière-plan	正在后台工作
+Décors	布景
+Décor	布景
+Aucun décor	无布景
+Le décor se voit derrière la grande mascotte : liste ouverte, cartes, appels, et mascotte libre.	布景显示在大号吉祥物后面：展开的列表、卡片、通话和自由吉祥物。
+Suivre Gemini	关注 Gemini
+Klaybou te dit quand Gemini répond et quand il a fini.	Klaybou 会告诉你 Gemini 何时在回答、何时完成。
+Klaybou lit seulement si l'app Gemini est en train de répondre. Il ne lit pas tes discussions.	Klaybou 只读取 Gemini 应用是否正在回答，不会读取你的对话。
+Laisse sa fenêtre ouverte ou réduite : une fois fermée, Klaybou ne peut plus savoir.	请保持窗口打开或最小化：关闭后 Klaybou 就无法得知。
+Suivre Vibe	跟踪 Vibe
+Les sessions de code, dans l'app et dans le terminal.	应用和终端中的代码会话。
+Klaybou te prévient quand Vibe a fini, te pose une question ou demande une autorisation. Tu lui réponds dans Vibe.	当 Vibe 完成、提问或请求授权时，Klaybou 会通知你。请在 Vibe 中回答。
+Nouvelles versions disponibles	有新版本
+Tout mettre à jour	全部更新
+Mise à jour en cours…	正在更新…
+Version {0}, {1} Mo	版本 {0}，{1} MB
+{0} %	{0}%
+Moins de {0}	不到 {0}
+à {0}	{0}
+demain à {0}	明天 {0}
+le {0} à {1}	{0} {1}
+des 5 h	5 小时额度
+de la semaine	每周额度
+du mois	每月额度
+{0}, repart {1}	{0}，{1}重置
+Limite atteinte, repart {0}	已达上限，{0}重置
+Limite atteinte	已达上限
+vu {0}	{0}读取
+Presque à la limite	即将达到上限
+Bientôt la limite	接近上限
+De retour	已恢复
+Ça repart {0}.	{0}重置。
+{0} de tes 5 heures	5 小时额度已用 {0}
+{0} de ta semaine	每周额度已用 {0}
+{0} de ton mois	每月额度已用 {0}
+{0} repart {1}	{0} {1}恢复
+Je te préviens quand c'est bon.	恢复后我会告诉你。
+C'est reparti	可以继续了
+Tu peux relancer tes sessions.	你可以继续你的会话。
+5 heures	5 小时
+Semaine	每周
+Mois	每月
+Repart {0}	{0}重置
+Reparti de zéro	已重置
+Date et semaine : page « Limites » de Vibe	日期和每周额度见 Vibe 的“额度”页面
+Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.	暂无数据。请打开 {0} 并保持窗口开启。
+Coupé dans les réglages de {0}.	已在 {0} 设置中关闭。
+Gemini n'affiche pas sa limite, Klaybou ne peut donc pas la suivre.	Gemini 不显示额度，因此 Klaybou 无法跟踪。
+Limites	额度
+Voir les limites	查看额度
+Limite d'utilisation	使用额度
+Montrer la limite	显示额度
+Une jauge dans la liste, et dans la barre à partir de 80 %.	在列表中显示进度条，达到 80% 后也显示在栏中。
+Me prévenir avant la limite	达到上限前提醒我
+Une carte à 80 %, une autre à 95 %, et une quand tu es bloqué.	80%、95% 以及被限制时各显示一张卡片。
+Une carte à 80 %, une autre à 95 %.	80% 和 95% 时各显示一张卡片。
+Me dire quand ça repart	恢复时告诉我
+Seulement si tu as été bloqué.	仅在你曾被限制时。
+Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte.	Klaybou 向 Claude Code 查询。若未安装，则在 Claude 应用窗口打开时从中读取。
+Klaybou lit ce chiffre dans l'app Vibe : laisse sa fenêtre ouverte.	Klaybou 从 Vibe 应用读取此数字：请保持其窗口开启。
+Codex donne ce chiffre à chaque réponse : il date de ta dernière utilisation.	Codex 每次回复时给出此数字：它来自你上次使用时。
+{0} à {1}	{0} {1}
+Ma journée avec Claude	我与 Claude 的一天
+Ma semaine avec Claude	我与 Claude 的一周
+Mon mois avec Claude	我与 Claude 的一个月
+Du {0} au {1}	{0}至{1}
+de travail	工作时长
+demande	次请求
+demandes	次请求
+discussion	个对话
+discussions	个对话
+heure de pointe	高峰时段
+la plus longue tâche	最长任务
+Surtout avec {0}	主要使用 {0}
+Fait avec Klaybou	由 Klaybou 制作
+Je lis tes sessions…	正在读取你的会话…
+Le temps de travail additionne tes sessions, même en parallèle. Les tokens comptent le cache.	工作时长为所有会话之和，包括并行会话。Token 包含缓存。
+Mes stats	我的统计
+Partager mes stats	分享我的统计
+Mon niveau	我的等级
+Mode discret	安静模式
+Pas de carte, pas de sonnerie. Klaybou reste dans la barre et suit toujours tes sessions.	不弹卡片、不响铃。Klaybou 留在栏中，继续跟踪你的会话。
+Couper les alertes	静音提醒
+Réactiver les alertes	重新开启提醒
+Ta journée, ta semaine ou ton mois, en une image.	你的一天、一周或一个月，汇成一张图。
+Je télécharge la version {0}…	正在下载版本 {0}…
+Je vérifie qu'elle démarre bien ici…	正在检查能否在此电脑启动…
+Klaybou redémarre. Tes réglages sont gardés.	Klaybou 正在重启，设置会保留。
+Klaybou n'arrive pas à se remplacer. Télécharge la version sur GitHub.	Klaybou 无法自我替换。请从 GitHub 下载该版本。
+La nouvelle version ne démarre pas sur ce PC. L'ancienne est gardée.	新版本无法在此电脑启动，已保留旧版本。
+Plusieurs réponses possibles	可多选
+Tu as créé une extension ?	你做了扩展吗？
+Tu as tous les décors	你已拥有所有布景
+Tu as toutes les mascottes	你已拥有所有吉祥物
+Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	把你的扩展投稿到目录。只能包含图片，每个文件都会检查。
+Proposer	投稿
+Ouvre un formulaire sur GitHub.	在 GitHub 上打开表单。
+Accessoires	配饰
+Te montre quelque chose	有东西给你看
+ autres sessions au repos	 个其他空闲会话
+ autre session au repos	 个其他空闲会话
+Couleur	颜色
+Dessin simple, presque sans animation	简单图画，几乎没有动画
+Animations 3D	3D 动画
+Personnage	角色
+Comportement	行为
+Thème	主题
+Fais-le glisser où tu veux	拖到任何地方
+Annoncer les tâches finies	提醒已完成的任务
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	每个任务结束时，卡片会打开几秒。
+Tout remettre par défaut	全部重置
+Clique pour changer de style	点击换一种风格
+Micro pour les appels	通话麦克风
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	从下次通话起，Klaybou 和 Claude 应用都用这个麦克风。
+L'engrenage, ou un clic droit	齿轮，或右键点击
+Personnage, affichage, démarrage et comportement.	角色、显示、启动和行为。
+dont {0} hors cache	不含缓存 {0}
+Par jour	每天
+{0} autres	其他 {0} 个
+Afficher les tokens	显示词元
+La consommation du jour, par session et au total, dans la liste.	今天的用量，按会话和总计，显示在列表里。
+Guide	指南
+Par mois	每月
+Tenues complètes	整套造型
+Tout voir ({0})	查看全部 ({0})
+Toutes les sessions	所有会话
+Tous les modèles	所有模型
+Claude veut lancer cette commande	Claude 想运行这条命令
+Claude veut modifier ce fichier	Claude 想修改这个文件
+Claude veut lire ce fichier	Claude 想读取这个文件
+Claude veut utiliser {0}	Claude 想使用 {0}
+Annoncer les mises à jour	提示更新
+Télécharger la version {0}	下载版本 {0}
+M'appeler à la fin d'une tâche	任务完成后给我打电话
+Refuser ou fermer la carte	拒接或关闭卡片
+Fermer la carte	关闭卡片
+Raccourcis clavier	键盘快捷键
+Retirer	移除
+Accessoires et tenues	配饰和套装
+Couleur et style	颜色和风格
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou 会给你打电话，接不接由你决定。说“怎么样？”，Claude 就会告诉你。仅在超过 30 秒的任务之后。
+Avec une sonnerie	播放铃声
+Notifications	通知
+Appels	通话
+Pour le plaisir	趣味
+Vérifier les mises à jour	检查更新

@@ -11,7 +11,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 TAU = 2 * math.pi
 FLOOR = -0.52
 ROPE = (0.53, -0.10, 2.25)
-LENGTHS = {"enter": 22, "raise": 9, "wave": 32, "happy": 30, "work": 48, "talk": 40, "sleep": 48, "wake": 48, "sigma": 108, "swing": 96, "flip": 48, "confetti": 60, "trophy": 60, "lift": 72, "groove": 48, "disco": 48, "rave": 48, "robot": 48, "party": 48}
+LENGTHS = {"enter": 22, "raise": 9, "wave": 32, "happy": 30, "work": 48, "talk": 40, "sleep": 48, "wake": 48, "sigma": 108, "swing": 96, "flip": 48, "confetti": 60, "trophy": 60, "lift": 72, "groove": 48, "disco": 48, "rave": 48, "robot": 48, "party": 48, "walk": 24}
 
 
 def material(name, color, roughness, subsurface=0.0, coat=0.0):
@@ -36,16 +36,31 @@ def glow(name, color, strength):
     return m
 
 
+SHAPES = {}
+
+
+# Les commandes de Blender ralentissent avec la scène : chaque forme n'est créée qu'une fois, puis copiée.
+def shape(kind, **size):
+    key = (kind, *size.values())
+    if key not in SHAPES:
+        getattr(bpy.ops.mesh, f"primitive_{kind}_add")(**size)
+        made = bpy.context.object
+        SHAPES[key] = made.data
+        made.data.use_fake_user = True
+        bpy.data.objects.remove(made)
+    o = bpy.data.objects.new(kind, SHAPES[key].copy())
+    bpy.context.collection.objects.link(o)
+    return o
+
+
 def cone(bottom, top, height, location, mat, parent):
-    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=bottom, radius2=top, depth=height)
-    o = bpy.context.object
+    o = shape("cone", vertices=64, radius1=bottom, radius2=top, depth=height)
     o.location = location
     return finish(o, mat, parent)
 
 
 def ring(major, minor, scale, location, mat, parent):
-    bpy.ops.mesh.primitive_torus_add(major_radius=major, minor_radius=minor, major_segments=72, minor_segments=20)
-    o = bpy.context.object
+    o = shape("torus", major_radius=major, minor_radius=minor, major_segments=72, minor_segments=20)
     o.scale = scale
     o.location = location
     return finish(o, mat, parent)
@@ -68,10 +83,9 @@ def finish(o, mat, parent):
 
 
 def box(size, location, bevel, mat, parent):
-    bpy.ops.mesh.primitive_cube_add(size=1)
-    o = bpy.context.object
-    o.scale = size
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o = shape("cube", size=1)
+    for v in o.data.vertices:
+        v.co = [a * b for a, b in zip(v.co, size)]
     o.location = location
     mod = o.modifiers.new("bevel", "BEVEL")
     mod.width = bevel
@@ -80,8 +94,7 @@ def box(size, location, bevel, mat, parent):
 
 
 def ball(size, location, mat, parent):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=0.5)
-    o = bpy.context.object
+    o = shape("uv_sphere", segments=48, ring_count=24, radius=0.5)
     o.scale = size
     o.location = location
     return finish(o, mat, parent)
@@ -271,6 +284,37 @@ class Character:
         cape.append(ball((0.12, 0.06, 0.12), (0, -0.34, -0.225), brass, on))
 
         return {"tophat": tophat, "santa": santa, "beanie": beanie, "cowboy": cowboy, "wizard": wizard, "viking": viking, "catears": catears, "halo": halo, "eyepatch": eyepatch, "clown": clown, "scarf": scarf, "cape": cape}
+
+    def step(self, legs):
+        pass
+
+    def bare(self):
+        for arm in self.arms:
+            arm.children[0].hide_render = True
+
+    def band(self, mat):
+        return box((1.03, 0.65, 0.085), (0, 0, 0.225), 0.03, mat, self.body)
+
+    def fatten(self, wide, deep, tall):
+        self.body.scale = (wide, deep, tall)
+        self.body.location.z = 0.56
+
+    def swell(self, wide, deep, tall):
+        self.body.scale = (wide, deep, tall)
+
+    @property
+    def chest(self):
+        return self.body
+
+    visage = throat = front = back = plumes = chest
+    roars, flare, hold = False, (0, 0), (-0.13, -0.20, 0.17)
+
+    def maw(self):
+        return Vector((-0.20, -0.50, 0.12))
+
+    def smock(self, white, dark):
+        box((1.05, 0.67, 0.34), (0, 0, -0.17), 0.13, white, self.body)
+        box((0.10, 0.03, 0.30), (0, -0.345, -0.17), 0.012, dark, self.body)
 
     def isolate(self, layer):
         for name in [n for n in self.worn if n != layer]:
@@ -686,9 +730,15 @@ def lift(i):
 FINALES = {"flip": flip, "confetti": confetti, "trophy": trophy, "lift": lift}
 
 
+FLAT = {"flat-work": ("work", 6, 18), "flat-wave": ("wave", 4, 12), "flat-talk": ("talk", 5, 15), "flat-walk": ("walk", 6, 18), "flat-happy": ("happy", 13), "flat-sleep": ("sleep", 10)}
+
+
 def pose_for(name, i):
     n = LENGTHS[name]
     t = i / n
+    if name == "walk":
+        step = 32 * math.sin(TAU * t)
+        return dict(legs=(step, -step, step, -step), spin=28, lift=0.05 * abs(math.cos(TAU * t)), tilt=3 * math.sin(TAU * t), left=-14 + 14 * math.sin(TAU * t), right=-14 - 14 * math.sin(TAU * t), squash=1 + 0.03 * math.cos(TAU * 2 * t), eyes=blink(i, 14))
     if name == "enter":
         fall = 9
         if i < fall:
@@ -754,6 +804,8 @@ def setup(size):
             for d in prefs.devices:
                 d.use = d.type == backend
             scene.cycles.device = "GPU"
+            if backend == "OPTIX":
+                scene.cycles.denoiser = "OPTIX"
             break
         except TypeError:
             continue
@@ -795,14 +847,23 @@ def main():
     scene = setup(int(size))
     character = Character()
     layer = jobs.pop(0)[1:] if jobs[0].startswith("+") else None
+    if jobs[0] in FLAT:
+        from guest import flatten
+        flatten(character, scene)
     if layer:
         character.isolate(layer)
         scene.cycles.samples = 24 if layer == "clay" else 64
     for job in jobs:
         name, _, only = job.partition(":")
-        for i in [int(only)] if only else range(LENGTHS[name]):
-            character.pose(**pose_for(name, i))
-            scene.render.filepath = os.path.join(out, f"{name}_{i:02}.png")
+        clip, *chosen = FLAT.get(name, (name,))
+        for k, i in enumerate(chosen or ([int(only)] if only else range(LENGTHS[name]))):
+            pose = pose_for(clip, i)
+            legs = pose.pop("legs", (0, 0, 0, 0))
+            character.pose(**pose)
+            if clip == "walk":
+                for hip, angle in zip(character.legs, legs):
+                    hip.rotation_euler.x = math.radians(angle)
+            scene.render.filepath = os.path.join(out, f"{name}_{k if chosen else i:02}.png")
             bpy.ops.render.render(write_still=True)
 
 

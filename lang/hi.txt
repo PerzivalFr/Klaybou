@@ -55,7 +55,6 @@ Nez de clown	जोकर की नाक
 Nœud papillon	बो टाई
 Écharpe	मफ़लर
 Cape	लबादा
-Accessoires	एक्सेसरी
 Tête	सिर
 Visage	चेहरा
 Corps	शरीर
@@ -95,7 +94,6 @@ en cours	जारी
 finies	पूरे
 finie	पूरा
 A besoin de toi	आपकी ज़रूरत है
-Te montre quelque chose	कुछ दिखाना है
 Vient de finir	अभी पूरा हुआ
 Répondre	जवाब दें
 Écrire	लिखें
@@ -109,15 +107,9 @@ Copier	कॉपी करें
 Voir dans le dossier	फ़ोल्डर में देखें
 Suivant	अगला
 Précédent	पिछला
- autres sessions au repos	 और सेशन आराम पर
- autre session au repos	 और सेशन आराम पर
-Couleur	रंग
 Style	शैली
-Dessin simple, presque sans animation	सादी ड्रॉइंग, लगभग बिना ऐनिमेशन
-Animations 3D	3D ऐनिमेशन
 3D animé	3D ऐनिमेटेड
 Léger	हल्का
-Terminé	हो गया
 T'attend	इंतज़ार में
 En cours	जारी
 Finie	पूरा
@@ -128,19 +120,15 @@ Parler à Claude	Claude से बात करें
 {0} dort	{0} सो रहा है
 Paramètres	सेटिंग
 Paramètres de {0}	{0} की सेटिंग
-Personnage	किरदार
 Affichage	डिस्प्ले
 Démarrage	शुरुआत
-Comportement	व्यवहार
 Nom	नाम
-Thème	थीम
 Noir	गहरा
 Taille	आकार
 Petit	छोटा
 Normal	सामान्य
 Grand	बड़ा
 Position	जगह
-Fais-le glisser où tu veux	जहाँ चाहें खींचकर रखें
 En liberté sur l'écran	स्क्रीन पर आज़ाद
 Sur la barre des tâches	टास्कबार पर
 Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	वरना यह उसके ठीक ऊपर रहता है। बीच में यह आइकन ढक सकता है।
@@ -163,9 +151,6 @@ Danser avec la musique	संगीत पर नाचे
 Quand il travaille et qu'une appli joue de la musique.	जब यह काम कर रहा हो और कोई ऐप संगीत बजा रहा हो।
 Mode Sigma	सिग्मा मोड
 De temps en temps, pendant qu'il travaille.	कभी-कभी, काम करते हुए।
-Annoncer les tâches finies	पूरे हुए काम बताए
-Une carte s'ouvre quelques secondes à la fin de chaque tâche.	हर काम पूरा होने पर कुछ सेकंड के लिए कार्ड खुलता है।
-Tout remettre par défaut	सब रीसेट करें
 Éteindre Klaybou	Klaybou बंद करें
 {0} tokens aujourd'hui, dont {1} écrits par Claude	आज {0} टोकन, जिनमें {1} Claude ने लिखे
 Sans compter {0} relus depuis le cache.	कैश से दोबारा पढ़े {0} छोड़कर।
@@ -184,11 +169,8 @@ Niveau {0} sur {1}	स्तर {0} / {1}
 Débloqué à {0}	{0} पर खुला
 Niveau maximum	सबसे ऊँचा स्तर
 {0} à {1}	{0}: {1} पर
-Clique pour changer de style	दूसरी शैली के लिए क्लिक करें
-Micro pour les appels	कॉल के लिए माइक
 Celui de Windows	Windows वाला
 Le tien est débranché : celui de Windows prend le relais	आपका माइक जुड़ा नहीं है: Windows वाला चल रहा है
-Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	अगली कॉल से Klaybou और Claude ऐप इसी माइक से सुनेंगे।
 Que lui demander ?	क्या-क्या कह सकते हैं?
 Pendant un appel, dis par exemple	कॉल के दौरान ऐसे कहें
 Dans la liste des sessions	सेशन की सूची में
@@ -212,8 +194,6 @@ Clique sur une session	किसी सेशन पर क्लिक कर�
 Elle s'ouvre dans l'app Claude.	यह Claude ऐप में खुलता है।
 Le graphique	चार्ट
 Tes tokens, et le Klaybou qui va avec.	आपके टोकन, और उनसे मेल खाता Klaybou।
-L'engrenage, ou un clic droit	गियर, या राइट-क्लिक
-Personnage, affichage, démarrage et comportement.	पात्र, डिस्प्ले, शुरुआत और व्यवहार।
 Voir mes tokens	मेरे टोकन देखें
 Tes tokens	आपके टोकन
 tokens depuis le {0}	{0} से अब तक के टोकन
@@ -225,16 +205,10 @@ Relus depuis le cache	कैश से दोबारा पढ़े
 Aujourd'hui	आज
 7 jours	7 दिन
 30 jours	30 दिन
-dont {0} hors cache	कैश के बिना {0}
-Par jour	हर दिन
 Record : {1} le {0}	रिकॉर्ड: {0} को {1}
 {0} : {1}	{0}: {1}
 Par modèle	मॉडल के हिसाब से
-{0} autres	{0} और
 Sessions de cet ordinateur, cache compris.	इस कंप्यूटर के सेशन, कैश सहित।
-Afficher les tokens	टोकन दिखाएँ
-La consommation du jour, par session et au total, dans la liste.	आज की खपत, हर सेशन की और कुल, सूची में।
-Guide	गाइड
 Langue	भाषा
 Automatique	अपने आप
 Équilibriste	संतुलन का उस्ताद
@@ -249,7 +223,6 @@ En orbite	कक्षा में
 Zen absolu	परम शांति
 Depuis le début	शुरू से अब तक
 Par session	सेशन के हिसाब से
-Par mois	हर महीने
 Record : {1} en {0}	रिकॉर्ड: {0} में {1}
 Je lis tes sessions… {0} %	आपके सेशन पढ़े जा रहे हैं… {0}%
 Les sessions effacées ne sont pas dans ce classement.	मिटाए गए सेशन इस सूची में नहीं हैं।
@@ -268,7 +241,6 @@ Mes tokens Claude Code	मेरे Claude Code टोकन
 tokens en {0} jours	{0} दिनों के टोकन
 Dos	पीठ
 Main	हाथ
-Tenues complètes	पूरी पोशाकें
 Au hasard	कुछ भी
 Tout enlever	सब उतारें
 Toque	शेफ़ की टोपी
@@ -352,9 +324,6 @@ Cœur de diamant	हीरे का दिल
 Gardien des portails	पोर्टल का रखवाला
 Créateur de mondes	दुनियाओं का रचयिता
 Dieu des tokens	टोकन का देवता
-Tout voir ({0})	सब देखें ({0})
-Toutes les sessions	सभी सेशन
-Tous les modèles	सभी मॉडल
 Installer Klaybou	Klaybou इंस्टॉल करें
 Tes sessions Claude Code, sans quitter ton jeu.	आपके Claude Code सेशन, गेम छोड़े बिना।
 Installer	इंस्टॉल करें
@@ -364,55 +333,360 @@ Désinstaller	अनइंस्टॉल करें
 Annuler	रद्द करें
 Passer	छोड़ें
 La question n'a pas été passée. Réessaie ou ouvre la session.	सवाल छोड़ा नहीं गया। फिर कोशिश करें या सेशन खोलें।
-Claude veut lancer cette commande	Claude यह कमांड चलाना चाहता है
-Claude veut modifier ce fichier	Claude यह फ़ाइल बदलना चाहता है
-Claude veut lire ce fichier	Claude यह फ़ाइल पढ़ना चाहता है
-Claude veut utiliser {0}	Claude {0} इस्तेमाल करना चाहता है
 Autoriser une fois	एक बार अनुमति दें
 Refuser	अस्वीकार करें
 Ouvre la session pour répondre à cette demande.	इस अनुरोध का जवाब देने के लिए सेशन खोलें।
 L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Claude ऐप यह अनुरोध नहीं दिखा रहा। जवाब देने के लिए सेशन खोलें।
-Annoncer les mises à jour	अपडेट की सूचना दें
 Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	दिन में एक बार, यह GitHub से पूछता है कि नया वर्शन आया है या नहीं।
-Télécharger la version {0}	वर्शन {0} डाउनलोड करें
 Klaybou {0} est sorti	Klaybou {0} आ गया है
 Télécharger	डाउनलोड करें
 Pas de préférence, choisis pour moi.	कोई पसंद नहीं, मेरे लिए आप चुनें।
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Klaybou को इस वर्शन से अपडेट करें? आपकी सेटिंग बनी रहेंगी।
 Mettre à jour	अपडेट करें
-M'appeler à la fin d'une tâche	काम पूरा होने पर मुझे कॉल करें
 Maj	Shift
 Parler ou raccrocher	बात करें या कॉल काटें
 Ouvrir ou replier la liste	सूची खोलें या समेटें
-Refuser ou fermer la carte	मना करें या कार्ड बंद करें
-Fermer la carte	कार्ड बंद करो
-Raccourcis clavier	कीबोर्ड शॉर्टकट
-Retirer	हटाएँ
 Appuie sur une touche…	कोई कुंजी दबाएँ…
 Choisir une touche	कुंजी चुनें
 Une autre application utilise déjà cette touche. Choisis-en une autre.	कोई दूसरा ऐप यह कुंजी पहले से इस्तेमाल कर रहा है। दूसरी चुनें।
 Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	ये गेम के दौरान भी काम करती हैं, और गेम को नहीं मिलतीं: ऐसी कुंजियाँ चुनें जो आप इस्तेमाल नहीं करते।
 Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	यह कुंजी लिखने के लिए है: Ctrl या Alt जोड़ें, या F9 जैसी कुंजी चुनें।
 Raccourcis	शॉर्टकट
-Accessoires et tenues	एक्सेसरी और पोशाकें
-Couleur et style	रंग और स्टाइल
-Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou आपको कॉल करता है, और आप उठाएँ या नहीं। “तो?” कहें, और Claude बताएगा। 30 सेकंड से लंबे काम के बाद।
 Il a fini et t'appelle	काम पूरा, आपको कॉल कर रहा है
 Décrocher	उठाएँ
 Pas maintenant	अभी नहीं
 Parler	बात करें
 Dis « Alors ? »	“तो?” कहें
+Dis « T'as fait quoi ? »	कहें “तुमने क्या किया?”
 Claude te raconte ce qu'il a fait.	Claude बताएगा कि उसने क्या किया।
-Avec une sonnerie	रिंगटोन के साथ
+Codex te raconte ce qu'il a fait.	Codex बताएगा कि उसने क्या किया।
 Coupe-la si tu préfères juste voir l'appel dans l'overlay.	अगर आप कॉल को सिर्फ़ ओवरले में देखना चाहते हैं तो इसे बंद करें।
-Notifications	सूचनाएँ
-Appels	कॉल
 Tokens	टोकन
-Pour le plaisir	मज़े के लिए
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	मैं सेशन खोल रहा हूँ: वहीं जवाब दो। यहाँ से जवाब देने के लिए Claude ऐप बंद करके एक्सेसिबिलिटी के साथ फिर खोलो (README देखो)।
-Vérifier les mises à jour	अपडेट जाँचें
 Je vérifie…	जाँच हो रही है…
 Tu as la dernière version.	आपके पास नवीनतम संस्करण है।
 GitHub ne répond pas. Réessaie plus tard.	GitHub जवाब नहीं दे रहा। बाद में फिर कोशिश करें।
 {0} lignes inchangées	{0} पंक्तियाँ नहीं बदलीं
 partout dans le fichier	पूरी फ़ाइल में
+Actives seulement quand une carte est à l'écran. Le reste du temps, ton jeu les garde.	सिर्फ़ तब चालू जब स्क्रीन पर कोई कार्ड हो। बाकी समय ये आपके गेम के पास रहती हैं।
+Affichage, alertes, touches, et ton Klaybou.	डिस्प्ले, अलर्ट, कुंजियाँ और आपका Klaybou।
+Aide	मदद
+Alertes	अलर्ट
+Alertes et appels	अलर्ट और कॉल
+Annoncer les nouvelles versions	नए संस्करण की सूचना दें
+Appels vocaux	वॉइस कॉल
+Après une tâche de plus de 30 secondes. Tu décroches ou pas, et Claude ou Codex te raconte.	30 सेकंड से लंबे काम के बाद। आप उठाएँ या नहीं, Claude या Codex आपको सब बताता है।
+Assistants	असिस्टेंट
+Au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Claude API की सार्वजनिक कीमत पर। सब्सक्रिप्शन में आप यह रकम नहीं देते।
+Autoriser	अनुमति दें
+Autoriser ou valider	अनुमति दें या पुष्टि करें
+Avec la voix de l'app Claude.	Claude ऐप की आवाज़ के साथ।
+Cacher les sessions au repos	निष्क्रिय सेशन छिपाएँ
+Celles de l'app Claude et du terminal.	Claude ऐप और टर्मिनल के।
+Choisir une réponse avec 1, 2, 3…	1, 2, 3… से जवाब चुनें
+Claude Code	Claude Code
+Coupée	बंद
+Elle s'ouvre quelques secondes, puis se replie.	यह कुछ सेकंड खुलता है, फिर सिमट जाता है।
+Fonctions	सुविधाएँ
+Grande	बड़ा
+Général	सामान्य
+Klaybou quitte la barre, et tu le glisses où tu veux.	Klaybou बार से बाहर आ जाता है, और आप उसे कहीं भी खींच सकते हैं।
+La consommation du jour, par session et au total.	आज की खपत, हर सेशन की और कुल।
+La version {0} est sortie.	संस्करण {0} आ गया है।
+Lancer cette commande ?	यह कमांड चलाएँ?
+Les réglages, ou un clic droit	सेटिंग्स, या राइट-क्लिक
+Lire ce fichier ?	यह फ़ाइल पढ़ें?
+Léger : un dessin simple, presque sans animation.	हल्का: एक साधारण चित्र, लगभग बिना एनिमेशन।
+M'appeler	मुझे कॉल करें
+Mascotte	मैस्कॉट
+Micro	माइक
+Mises à jour	अपडेट
+Modifier ce fichier ?	यह फ़ाइल बदलें?
+Montrer une carte	कार्ड दिखाएँ
+Niveau {0}, {1}	स्तर {0}, {1}
+Où tu veux	जहाँ आप चाहें
+Pendant un appel	कॉल के दौरान
+Petite	छोटा
+Plus tard	बाद में
+Plus tard, ou fermer la carte	बाद में, या कार्ड बंद करें
+Quand une IA te demande quelque chose	जब कोई AI आपसे कुछ पूछे
+Quand une tâche se termine	जब कोई काम पूरा हो
+Questions et autorisations.	सवाल और अनुमतियाँ।
+Questions, autorisations et messages.	सवाल, अनुमतियाँ और संदेश।
+Refuser ou passer	अस्वीकार करें या छोड़ें
+Retirer la touche	कुंजी हटाएँ
+Réglages	सेटिंग्स
+Réglages par défaut	डिफ़ॉल्ट सेटिंग्स
+Répondre depuis Klaybou	Klaybou से जवाब दें
+Rétablir	रीसेट करें
+Son caractère	इसका स्वभाव
+Sonnerie	रिंगटोन
+Suivre les sessions	सेशन पर नज़र रखें
+Tenues	पोशाकें
+Ton Klaybou et tous les réglages, sauf tes touches.	आपका Klaybou और सभी सेटिंग्स, आपकी कुंजियों को छोड़कर।
+Tout effacer ?	सब कुछ मिटाएँ?
+Trophées	ट्रॉफ़ियाँ
+Une touche par choix, affichée sur chaque réponse.	हर विकल्प की एक कुंजी, हर जवाब पर दिखती है।
+Usage	उपयोग
+Utiliser {0} ?	{0} का उपयोग करें?
+Version {0}	संस्करण {0}
+Vérifier	जाँचें
+tokens aujourd'hui	आज के टोकन
+À débloquer à {0} tokens	{0} टोकन पर अनलॉक होगा
+À tout moment	कभी भी
+Éteindre	बंद करें
+ au repos	 निष्क्रिय
+Afficher les textes	शब्द दिखाएँ
+« T'attend », « en cours » et « finie ». Sans eux, la barre est plus petite.	संख्याओं के साथ शब्द न हों तो बार छोटी हो जाती है।
+Afficher la mascotte	मैस्कॉट दिखाएँ
+Sa taille et sa tenue se choisissent dans « Mascotte ».	इसका आकार और पोशाक "मैस्कॉट" में चुनें।
+Accord donné à Klaybou	Klaybou को अनुमति मिली है
+Approuve dans Codex	Codex में मंज़ूरी दें
+Autoriser et refuser depuis Klaybou	Klaybou से अनुमति दें या मना करें
+Branche Klaybou	Klaybou को जोड़ें
+Brancher et ouvrir Codex	जोड़ें और Codex खोलें
+Codex n'attend plus cette réponse.	Codex अब इस जवाब का इंतज़ार नहीं कर रहा।
+Codex n'est pas ouvert.	Codex खुला नहीं है।
+Dans les réglages de Codex, ouvre « Hooks », puis « Configuration utilisateur », et approuve la ligne de Klaybou.	Codex की सेटिंग्स में "Hooks", फिर यूज़र कॉन्फ़िगरेशन खोलें और Klaybou वाली पंक्ति को मंज़ूरी दें।
+Dans leur propre colonne, avec leurs tokens.	अपने अलग कॉलम में, टोकन के साथ।
+Débrancher	हटाएँ
+Envoyer des messages	संदेश भेजें
+Envoyer un message à Codex	Codex को संदेश भेजें
+J'attends ton accord…	आपकी मंज़ूरी का इंतज़ार है…
+Klaybou ajoute une ligne dans les réglages de Codex, puis ouvre Codex.	Klaybou, Codex की सेटिंग्स में एक पंक्ति जोड़ता है, फिर Codex खोलता है।
+Klaybou voit ton accord tout seul. Tu n'auras pas à le refaire aux mises à jour.	Klaybou आपकी मंज़ूरी खुद देख लेता है। अपडेट के बाद इसे दोबारा नहीं करना होगा।
+L'accord sert seulement à autoriser ou refuser depuis l'overlay. Si Klaybou est fermé, Codex te pose ses questions comme avant.	यह मंज़ूरी सिर्फ़ ओवरले से अनुमति देने या मना करने के लिए है। Klaybou बंद हो तो Codex पहले की तरह पूछता है।
+Le fichier hooks.json de Codex n'a pas pu être modifié. Vérifie qu'il n'est pas abîmé.	Codex की hooks.json फ़ाइल बदली नहीं जा सकी। देखें कि वह खराब तो नहीं है।
+Mes tokens	मेरे टोकन
+Même si Codex est réglé sur « Approuver à ma place ».	भले ही Codex आपकी ओर से मंज़ूरी देने पर सेट हो।
+Ouvrir Codex	Codex खोलें
+Retire-le quand tu veux : Codex te posera ses questions lui-même.	जब चाहें हटाएँ: Codex खुद आपसे पूछेगा।
+Reviens ici	यहाँ वापस आएँ
+Sans cet accord, Klaybou sait déjà	इस मंज़ूरी के बिना भी Klaybou यह कर सकता है
+Suivre tes sessions et tes tokens	आपके सेशन और टोकन पर नज़र रखना
+Une colonne par assistant	हर असिस्टेंट का एक कॉलम
+Une étape pour répondre à ses demandes	इसके अनुरोधों का जवाब देने के लिए एक कदम
+Écrire à Codex	Codex को लिखें
+Écrits	लिखे गए
+Lus	पढ़े गए
+{0} tokens aujourd'hui, dont {1} écrits	आज {0} टोकन, जिनमें {1} लिखे गए
+Sessions visibles d'un coup	एक साथ दिखने वाले सेशन
+Les autres sont juste en dessous, à la molette.	बाकी ठीक नीचे हैं, स्क्रॉल करें।
+Étroit	संकरा
+Large	चौड़ा
+Tokens dans la liste	सूची में टोकन
+Prix dans la liste	सूची में कीमत
+Le prix approximatif de chaque session et de la journée.	हर सेशन और पूरे दिन की अनुमानित कीमत।
+Overlay fermé	बंद ओवरले
+Overlay ouvert	खुला ओवरले
+Largeur	चौड़ाई
+Ses fichiers ne se lisent pas.	इसकी फ़ाइलें पढ़ी नहीं जा सकतीं।
+Son fichier extension.json est mal écrit.	इसकी extension.json फ़ाइल गलत लिखी है।
+Son dossier doit avoir un nom simple, en minuscules.	इसके फ़ोल्डर का नाम सरल और छोटे अक्षरों में होना चाहिए।
+Elle contient un raccourci vers un autre dossier.	इसमें किसी दूसरे फ़ोल्डर का लिंक है।
+Elle contient un fichier interdit : {0}	इसमें एक वर्जित फ़ाइल है: {0}
+Elle est trop lourde.	यह बहुत बड़ा है।
+Il lui manque son fichier extension.json.	इसकी extension.json फ़ाइल नहीं है।
+Il lui manque un nom.	इसका कोई नाम नहीं है।
+Il lui manque des animations : {0}	कुछ एनिमेशन नहीं हैं: {0}
+Une image n'a pas le bon format : {0}	एक चित्र का फ़ॉर्मैट सही नहीं है: {0}
+« {0} » n'est pas acceptée. {1}	"{0}" स्वीकार नहीं है। {1}
+Extensions	एक्सटेंशन
+Mascottes	मैस्कॉट
+Apparence	रूप
+Ouvrir le dossier	फ़ोल्डर खोलें
+Utiliser	इस्तेमाल करें
+Ses couleurs	इसके अपने रंग
+Ses accessoires	इसके सहायक सामान
+Se promener	टहलना
+La mascotte marche toute seule sur la barre du bas, s'arrête, puis repart.	मैस्कॉट नीचे की पट्टी पर खुद चलता है, रुकता है, फिर चल पड़ता है।
+Son pelage	इसका फर
+Parler à Codex	Codex से बात करें
+Avec la voix de l'app Codex.	Codex ऐप की आवाज़ के साथ।
+Codex n'a pas affiché ce chat.	Codex ने यह चैट नहीं दिखाई।
+Le vocal n'est pas disponible dans ce chat Codex.	इस Codex चैट में आवाज़ उपलब्ध नहीं है।
+L'appel n'a pas démarré. Réessaie depuis Codex.	कॉल शुरू नहीं हुई। Codex से फिर कोशिश करें।
+Je n'ai pas pu raccrocher : fais-le dans Codex.	मैं कॉल नहीं काट सका: इसे Codex में करें।
+L'appel n'a pas pu s'ouvrir. Ouvre le chat dans Codex.	कॉल शुरू नहीं हो सकी। चैट को Codex में खोलें।
+Klaybou et l'app que tu appelles t'écoutent avec ce micro, dès le prochain appel.	अगली कॉल से Klaybou और जिस ऐप को आप कॉल करते हैं, दोनों आपको इसी माइक से सुनेंगे।
+Thèmes tout prêts	तैयार थीम
+Tes couleurs	आपके रंग
+Fond	पृष्ठभूमि
+Cases	बॉक्स
+Textes	टेक्स्ट
+Couleur principale	मुख्य रंग
+Terminé	पूरा
+Arrondi des coins	गोल कोने
+Transparence	पारदर्शिता
+Ton thème	आपकी थीम
+Minuit	आधी रात
+Sakura	साकुरा
+Océan	सागर
+Forêt	जंगल
+Contraste	कंट्रास्ट
+Si un texte devenait illisible, Klaybou corrige sa couleur tout seul.	अगर कोई टेक्स्ट पढ़ने लायक न रहे, तो Klaybou उसका रंग खुद ठीक कर देता है।
+Dis « décroche »	“फोन उठाओ” कहें
+Décrocher à la voix	आवाज़ से उठाएँ
+Dis « décroche » quand ça sonne. Le micro n'écoute que pendant la sonnerie, et rien ne quitte ton PC.	घंटी बजने पर “फोन उठाओ” कहें। माइक सिर्फ़ घंटी बजते समय सुनता है, और कुछ भी आपके PC से बाहर नहीं जाता।
+Certifiée	प्रमाणित
+Faite par Klaybou, et ses fichiers n'ont pas été modifiés.	Klaybou ने बनाया है, और इसकी फ़ाइलें बदली नहीं गई हैं।
+Désinstaller ?	अनइंस्टॉल करें?
+{0} Mo	{0} MB
+« {0} » n'a pas pu être désinstallée. Ferme les dossiers ouverts et réessaie.	“{0}” को अनइंस्टॉल नहीं किया जा सका। खुले फ़ोल्डर बंद करके फिर कोशिश करें।
+À installer	इंस्टॉल करने के लिए
+Lecture du catalogue…	कैटलॉग पढ़ा जा रहा है…
+Le catalogue n'est pas joignable pour l'instant.	कैटलॉग तक अभी पहुँचा नहीं जा सकता।
+Réessayer	फिर कोशिश करें
+« {0} » n'a pas pu être installée. {1}	“{0}” को इंस्टॉल नहीं किया जा सका। {1}
+Le téléchargement s'est arrêté.	डाउनलोड रुक गया।
+Le fichier reçu n'est pas le bon.	मिली फ़ाइल सही नहीं है।
+Klaybou n'arrive pas à écrire dans son dossier.	Klaybou अपने फ़ोल्डर में लिख नहीं पा रहा है।
+Travaille en arrière-plan	पृष्ठभूमि में काम कर रहा है
+Décors	पृष्ठभूमि
+Décor	पृष्ठभूमि
+Aucun décor	कोई पृष्ठभूमि नहीं
+Le décor se voit derrière la grande mascotte : liste ouverte, cartes, appels, et mascotte libre.	पृष्ठभूमि बड़े शुभंकर के पीछे दिखती है: खुली सूची, कार्ड, कॉल और मुक्त शुभंकर।
+Suivre Gemini	Gemini को फ़ॉलो करें
+Klaybou te dit quand Gemini répond et quand il a fini.	Klaybou बताता है कि Gemini कब जवाब दे रहा है और कब पूरा हुआ।
+Klaybou lit seulement si l'app Gemini est en train de répondre. Il ne lit pas tes discussions.	Klaybou सिर्फ़ यह देखता है कि Gemini ऐप जवाब दे रहा है या नहीं। वह आपकी चैट नहीं पढ़ता।
+Laisse sa fenêtre ouverte ou réduite : une fois fermée, Klaybou ne peut plus savoir.	इसकी विंडो खुली या छोटी रखें: बंद होने पर Klaybou नहीं जान सकता।
+Suivre Vibe	Vibe को फ़ॉलो करें
+Les sessions de code, dans l'app et dans le terminal.	कोड सत्र, ऐप और टर्मिनल में।
+Klaybou te prévient quand Vibe a fini, te pose une question ou demande une autorisation. Tu lui réponds dans Vibe.	Vibe के पूरा होने, सवाल पूछने या अनुमति माँगने पर Klaybou बताता है। जवाब Vibe में दें।
+Nouvelles versions disponibles	नए संस्करण उपलब्ध
+Tout mettre à jour	सभी अपडेट करें
+Mise à jour en cours…	अपडेट हो रहा है…
+Version {0}, {1} Mo	संस्करण {0}, {1} MB
+{0} %	{0}%
+Moins de {0}	{0} से कम
+à {0}	{0} बजे
+demain à {0}	कल {0} बजे
+le {0} à {1}	{0} को {1} बजे
+des 5 h	5 घंटे का
+de la semaine	हफ़्ते का
+du mois	महीने का
+{0}, repart {1}	{0}, {1} फिर से शुरू
+Limite atteinte, repart {0}	सीमा पूरी, {0} फिर से शुरू
+Limite atteinte	सीमा पूरी
+vu {0}	{0} देखा
+Presque à la limite	सीमा के बहुत पास
+Bientôt la limite	सीमा के पास
+De retour	वापस
+Ça repart {0}.	{0} फिर से शुरू होगा।
+{0} de tes 5 heures	तुम्हारे 5 घंटों का {0}
+{0} de ta semaine	तुम्हारे हफ़्ते का {0}
+{0} de ton mois	तुम्हारे महीने का {0}
+{0} repart {1}	{0} {1} फिर से शुरू होगा
+Je te préviens quand c'est bon.	ठीक होते ही बता दूँगा।
+C'est reparti	फिर से शुरू
+Tu peux relancer tes sessions.	तुम अपने सेशन फिर चला सकते हो।
+5 heures	5 घंटे
+Semaine	हफ़्ता
+Mois	महीना
+Repart {0}	{0} फिर से शुरू
+Reparti de zéro	फिर से शून्य
+Date et semaine : page « Limites » de Vibe	तारीख़ और हफ़्ता Vibe के "Limits" पेज पर हैं
+Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.	अभी पढ़ने को कुछ नहीं। {0} खोलो और उसकी विंडो खुली रखो।
+Coupé dans les réglages de {0}.	{0} की सेटिंग में बंद है।
+Gemini n'affiche pas sa limite, Klaybou ne peut donc pas la suivre.	Gemini अपनी सीमा नहीं दिखाता, इसलिए Klaybou उसे नहीं देख सकता।
+Limites	सीमाएँ
+Voir les limites	सीमाएँ देखें
+Limite d'utilisation	इस्तेमाल की सीमा
+Montrer la limite	सीमा दिखाएँ
+Une jauge dans la liste, et dans la barre à partir de 80 %.	सूची में एक मीटर, और 80% से बार में भी।
+Me prévenir avant la limite	सीमा से पहले बताएँ
+Une carte à 80 %, une autre à 95 %, et une quand tu es bloqué.	80% पर एक कार्ड, 95% पर दूसरा, और रुक जाने पर एक।
+Une carte à 80 %, une autre à 95 %.	80% पर एक कार्ड, 95% पर दूसरा।
+Me dire quand ça repart	फिर शुरू होने पर बताएँ
+Seulement si tu as été bloqué.	सिर्फ़ तब जब तुम रुके हो।
+Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte.	Klaybou यह Claude Code से पूछता है। वह इंस्टॉल न हो तो Claude ऐप में पढ़ता है, अगर उसकी विंडो खुली हो।
+Klaybou lit ce chiffre dans l'app Vibe : laisse sa fenêtre ouverte.	Klaybou यह संख्या Vibe ऐप में पढ़ता है: उसकी विंडो खुली रखो।
+Codex donne ce chiffre à chaque réponse : il date de ta dernière utilisation.	Codex हर जवाब पर यह संख्या देता है: यह तुम्हारे पिछले इस्तेमाल की है।
+{0} à {1}	{0} {1} बजे
+Ma journée avec Claude	Claude के साथ मेरा दिन
+Ma semaine avec Claude	Claude के साथ मेरा हफ़्ता
+Mon mois avec Claude	Claude के साथ मेरा महीना
+Du {0} au {1}	{0} से {1}
+de travail	काम
+demande	अनुरोध
+demandes	अनुरोध
+discussion	बातचीत
+discussions	बातचीत
+heure de pointe	सबसे व्यस्त घंटा
+la plus longue tâche	सबसे लंबा काम
+Surtout avec {0}	ज़्यादातर {0} के साथ
+Fait avec Klaybou	Klaybou से बनाया
+Je lis tes sessions…	तुम्हारे सेशन पढ़ रहा हूँ…
+Le temps de travail additionne tes sessions, même en parallèle. Les tokens comptent le cache.	काम का समय सभी सेशन जोड़ता है, साथ-साथ चले हुए भी। टोकन में कैश शामिल है।
+Mes stats	मेरे आँकड़े
+Partager mes stats	मेरे आँकड़े साझा करें
+Mon niveau	मेरा स्तर
+Mode discret	शांत मोड
+Pas de carte, pas de sonnerie. Klaybou reste dans la barre et suit toujours tes sessions.	न कार्ड, न घंटी। Klaybou बार में रहता है और तुम्हारे सेशन देखता रहता है।
+Couper les alertes	अलर्ट बंद करें
+Réactiver les alertes	अलर्ट फिर चालू करें
+Ta journée, ta semaine ou ton mois, en une image.	तुम्हारा दिन, हफ़्ता या महीना, एक तस्वीर में।
+Je télécharge la version {0}…	संस्करण {0} डाउनलोड हो रहा है…
+Je vérifie qu'elle démarre bien ici…	जाँच रहा हूँ कि यह यहाँ चलता है…
+Klaybou redémarre. Tes réglages sont gardés.	Klaybou फिर शुरू हो रहा है। तुम्हारी सेटिंग बनी रहेगी।
+Klaybou n'arrive pas à se remplacer. Télécharge la version sur GitHub.	Klaybou खुद को बदल नहीं पा रहा। संस्करण GitHub से डाउनलोड करो।
+La nouvelle version ne démarre pas sur ce PC. L'ancienne est gardée.	नया संस्करण इस PC पर नहीं चलता। पुराना रखा गया है।
+Plusieurs réponses possibles	एक से ज़्यादा जवाब चुन सकते हो
+Tu as créé une extension ?	आपने एक्सटेंशन बनाया है?
+Tu as tous les décors	आपके पास सभी दृश्य हैं
+Tu as toutes les mascottes	आपके पास सभी मैस्कॉट हैं
+Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	अपना एक्सटेंशन कैटलॉग के लिए भेजें। केवल चित्र, और हर फ़ाइल जाँची जाती है।
+Proposer	भेजें
+Ouvre un formulaire sur GitHub.	GitHub पर एक फ़ॉर्म खोलता है।
+Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	एक्सटेंशन में केवल चित्र होते हैं। Klaybou बाकी सब कुछ ठुकरा देता है, खासकर प्रोग्राम।
+« Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“प्रमाणित” का मतलब है कि Klaybou ने हर फ़ाइल जाँची है। बाकी किसी और ने बनाए हैं।
+Tu as déjà toutes les extensions.	आपके पास पहले से सभी एक्सटेंशन हैं।
+Accessoires	एक्सेसरी
+Te montre quelque chose	कुछ दिखाना है
+ autres sessions au repos	 और सेशन आराम पर
+ autre session au repos	 और सेशन आराम पर
+Couleur	रंग
+Dessin simple, presque sans animation	सादी ड्रॉइंग, लगभग बिना ऐनिमेशन
+Animations 3D	3D ऐनिमेशन
+Personnage	किरदार
+Comportement	व्यवहार
+Thème	थीम
+Fais-le glisser où tu veux	जहाँ चाहें खींचकर रखें
+Annoncer les tâches finies	पूरे हुए काम बताए
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	हर काम पूरा होने पर कुछ सेकंड के लिए कार्ड खुलता है।
+Tout remettre par défaut	सब रीसेट करें
+Clique pour changer de style	दूसरी शैली के लिए क्लिक करें
+Micro pour les appels	कॉल के लिए माइक
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	अगली कॉल से Klaybou और Claude ऐप इसी माइक से सुनेंगे।
+L'engrenage, ou un clic droit	गियर, या राइट-क्लिक
+Personnage, affichage, démarrage et comportement.	पात्र, डिस्प्ले, शुरुआत और व्यवहार।
+dont {0} hors cache	कैश के बिना {0}
+Par jour	हर दिन
+{0} autres	{0} और
+Afficher les tokens	टोकन दिखाएँ
+La consommation du jour, par session et au total, dans la liste.	आज की खपत, हर सेशन की और कुल, सूची में।
+Guide	गाइड
+Par mois	हर महीने
+Tenues complètes	पूरी पोशाकें
+Tout voir ({0})	सब देखें ({0})
+Toutes les sessions	सभी सेशन
+Tous les modèles	सभी मॉडल
+Claude veut lancer cette commande	Claude यह कमांड चलाना चाहता है
+Claude veut modifier ce fichier	Claude यह फ़ाइल बदलना चाहता है
+Claude veut lire ce fichier	Claude यह फ़ाइल पढ़ना चाहता है
+Claude veut utiliser {0}	Claude {0} इस्तेमाल करना चाहता है
+Annoncer les mises à jour	अपडेट की सूचना दें
+Télécharger la version {0}	वर्शन {0} डाउनलोड करें
+M'appeler à la fin d'une tâche	काम पूरा होने पर मुझे कॉल करें
+Refuser ou fermer la carte	मना करें या कार्ड बंद करें
+Fermer la carte	कार्ड बंद करो
+Raccourcis clavier	कीबोर्ड शॉर्टकट
+Retirer	हटाएँ
+Accessoires et tenues	एक्सेसरी और पोशाकें
+Couleur et style	रंग और स्टाइल
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou आपको कॉल करता है, और आप उठाएँ या नहीं। “तो?” कहें, और Claude बताएगा। 30 सेकंड से लंबे काम के बाद।
+Avec une sonnerie	रिंगटोन के साथ
+Notifications	सूचनाएँ
+Appels	कॉल
+Pour le plaisir	मज़े के लिए
+Vérifier les mises à jour	अपडेट जाँचें

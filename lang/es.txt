@@ -55,7 +55,6 @@ Nez de clown	Nariz de payaso
 Nœud papillon	Pajarita
 Écharpe	Bufanda
 Cape	Capa
-Accessoires	Accesorios
 Tête	Cabeza
 Visage	Cara
 Corps	Cuerpo
@@ -95,7 +94,6 @@ en cours	en curso
 finies	listas
 finie	lista
 A besoin de toi	Te necesita
-Te montre quelque chose	Quiere enseñarte algo
 Vient de finir	Acaba de terminar
 Répondre	Responder
 Écrire	Escribir
@@ -109,15 +107,9 @@ Copier	Copiar
 Voir dans le dossier	Ver en la carpeta
 Suivant	Siguiente
 Précédent	Anterior
- autres sessions au repos	 sesiones más en reposo
- autre session au repos	 sesión más en reposo
-Couleur	Color
 Style	Estilo
-Dessin simple, presque sans animation	Dibujo sencillo, casi sin animación
-Animations 3D	Animaciones 3D
 3D animé	3D animado
 Léger	Ligero
-Terminé	Listo
 T'attend	Te espera
 En cours	En curso
 Finie	Lista
@@ -128,19 +120,15 @@ Parler à Claude	Hablar con Claude
 {0} dort	{0} duerme
 Paramètres	Ajustes
 Paramètres de {0}	Ajustes de {0}
-Personnage	Personaje
 Affichage	Pantalla
 Démarrage	Inicio
-Comportement	Conducta
 Nom	Nombre
-Thème	Tema
 Noir	Oscuro
 Taille	Tamaño
 Petit	Pequeño
 Normal	Normal
 Grand	Grande
 Position	Posición
-Fais-le glisser où tu veux	Arrástralo adonde quieras
 En liberté sur l'écran	Libre por la pantalla
 Sur la barre des tâches	En la barra de tareas
 Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	Si no, se coloca justo encima. En el centro puede tapar iconos.
@@ -163,9 +151,6 @@ Danser avec la musique	Bailar con la música
 Quand il travaille et qu'une appli joue de la musique.	Cuando trabaja y una app pone música.
 Mode Sigma	Modo Sigma
 De temps en temps, pendant qu'il travaille.	De vez en cuando, mientras trabaja.
-Annoncer les tâches finies	Anunciar las tareas terminadas
-Une carte s'ouvre quelques secondes à la fin de chaque tâche.	Se abre una tarjeta unos segundos al terminar cada tarea.
-Tout remettre par défaut	Restablecer todo
 Éteindre Klaybou	Apagar Klaybou
 {0} tokens aujourd'hui, dont {1} écrits par Claude	{0} tokens hoy, {1} escritos por Claude
 Sans compter {0} relus depuis le cache.	Sin contar {0} releídos de la caché.
@@ -184,11 +169,8 @@ Niveau {0} sur {1}	Nivel {0} de {1}
 Débloqué à {0}	Desbloqueado con {0}
 Niveau maximum	Nivel máximo
 {0} à {1}	{0} con {1}
-Clique pour changer de style	Haz clic para ver otro estilo
-Micro pour les appels	Micrófono para llamadas
 Celui de Windows	El de Windows
 Le tien est débranché : celui de Windows prend le relais	El tuyo está desconectado: se usa el de Windows
-Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	Klaybou y la app de Claude te escuchan con este micrófono desde la próxima llamada.
 Que lui demander ?	¿Qué puedo pedirle?
 Pendant un appel, dis par exemple	En una llamada, di por ejemplo
 Dans la liste des sessions	En la lista de sesiones
@@ -212,8 +194,6 @@ Clique sur une session	Haz clic en una sesión
 Elle s'ouvre dans l'app Claude.	Se abre en la app de Claude.
 Le graphique	El gráfico
 Tes tokens, et le Klaybou qui va avec.	Tus tokens y el Klaybou que les corresponde.
-L'engrenage, ou un clic droit	El engranaje, o clic derecho
-Personnage, affichage, démarrage et comportement.	Personaje, pantalla, inicio y comportamiento.
 Voir mes tokens	Ver mis tokens
 Tes tokens	Tus tokens
 tokens depuis le {0}	tokens desde el {0}
@@ -225,16 +205,10 @@ Relus depuis le cache	Releídos de la caché
 Aujourd'hui	Hoy
 7 jours	7 días
 30 jours	30 días
-dont {0} hors cache	{0} sin caché
-Par jour	Por día
 Record : {1} le {0}	Récord: {1} el {0}
 {0} : {1}	{0}: {1}
 Par modèle	Por modelo
-{0} autres	{0} más
 Sessions de cet ordinateur, cache compris.	Sesiones de este ordenador, caché incluida.
-Afficher les tokens	Mostrar los tokens
-La consommation du jour, par session et au total, dans la liste.	El consumo de hoy, por sesión y en total, en la lista.
-Guide	Guía
 Langue	Idioma
 Automatique	Automático
 Équilibriste	Equilibrista
@@ -249,7 +223,6 @@ En orbite	En órbita
 Zen absolu	Zen absoluto
 Depuis le début	Desde el inicio
 Par session	Por sesión
-Par mois	Por mes
 Record : {1} en {0}	Récord: {1} en {0}
 Je lis tes sessions… {0} %	Leyendo tus sesiones… {0} %
 Les sessions effacées ne sont pas dans ce classement.	Las sesiones borradas no están en esta lista.
@@ -268,7 +241,6 @@ Mes tokens Claude Code	Mis tokens de Claude Code
 tokens en {0} jours	tokens en {0} días
 Dos	Espalda
 Main	Mano
-Tenues complètes	Conjuntos completos
 Au hasard	Al azar
 Tout enlever	Quitar todo
 Toque	Gorro de chef
@@ -352,9 +324,6 @@ Cœur de diamant	Corazón de diamante
 Gardien des portails	Guardián de los portales
 Créateur de mondes	Creador de mundos
 Dieu des tokens	Dios de los tokens
-Tout voir ({0})	Ver todo ({0})
-Toutes les sessions	Todas las sesiones
-Tous les modèles	Todos los modelos
 Installer Klaybou	Instalar Klaybou
 Tes sessions Claude Code, sans quitter ton jeu.	Tus sesiones de Claude Code, sin salir de tu juego.
 Installer	Instalar
@@ -364,55 +333,360 @@ Désinstaller	Desinstalar
 Annuler	Cancelar
 Passer	Omitir
 La question n'a pas été passée. Réessaie ou ouvre la session.	La pregunta no se ha omitido. Inténtalo de nuevo o abre la sesión.
-Claude veut lancer cette commande	Claude quiere ejecutar este comando
-Claude veut modifier ce fichier	Claude quiere modificar este archivo
-Claude veut lire ce fichier	Claude quiere leer este archivo
-Claude veut utiliser {0}	Claude quiere usar {0}
 Autoriser une fois	Permitir una vez
 Refuser	Denegar
 Ouvre la session pour répondre à cette demande.	Abre la sesión para responder a esta solicitud.
 L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	La app de Claude no muestra esta solicitud. Abre la sesión para responder.
-Annoncer les mises à jour	Avisar de las actualizaciones
 Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	Una vez al día, pregunta a GitHub si ha salido una nueva versión.
-Télécharger la version {0}	Descargar la versión {0}
 Klaybou {0} est sorti	Ya está aquí Klaybou {0}
 Télécharger	Descargar
 Pas de préférence, choisis pour moi.	Sin preferencia, elige tú por mí.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	¿Actualizar Klaybou con esta versión? Tus ajustes se conservan.
 Mettre à jour	Actualizar
-M'appeler à la fin d'une tâche	Llamarme al terminar una tarea
 Maj	Mayús
 Parler ou raccrocher	Hablar o colgar
 Ouvrir ou replier la liste	Abrir o plegar la lista
-Refuser ou fermer la carte	Rechazar o cerrar la tarjeta
-Fermer la carte	Cerrar la tarjeta
-Raccourcis clavier	Atajos de teclado
-Retirer	Quitar
 Appuie sur une touche…	Pulsa una tecla…
 Choisir une touche	Elegir una tecla
 Une autre application utilise déjà cette touche. Choisis-en une autre.	Otra aplicación ya usa esta tecla. Elige otra.
 Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	También funcionan mientras juegas, y el juego deja de recibirlas: elige teclas que no uses.
 Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	Esta tecla sirve para escribir: añade Ctrl o Alt, o elige una como F9.
 Raccourcis	Atajos
-Accessoires et tenues	Accesorios y conjuntos
-Couleur et style	Color y estilo
-Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou te llama y tú descuelgas o no. Di «¿y bien?» y Claude te lo cuenta. Tras una tarea de más de 30 segundos.
 Il a fini et t'appelle	Ha terminado y te llama
 Décrocher	Descolgar
 Pas maintenant	Ahora no
 Parler	Hablar
 Dis « Alors ? »	Di «¿Y bien?»
+Dis « T'as fait quoi ? »	Di «¿Qué has hecho?»
 Claude te raconte ce qu'il a fait.	Claude te cuenta lo que ha hecho.
-Avec une sonnerie	Con tono de llamada
+Codex te raconte ce qu'il a fait.	Codex te cuenta lo que ha hecho.
 Coupe-la si tu préfères juste voir l'appel dans l'overlay.	Desactívalo si prefieres solo ver la llamada en el overlay.
-Notifications	Notificaciones
-Appels	Llamadas
 Tokens	Tokens
-Pour le plaisir	Por diversión
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Abro la sesión: responde allí. Para responder desde aquí, cierra la app Claude y ábrela con la accesibilidad (ver el README).
-Vérifier les mises à jour	Buscar actualizaciones
 Je vérifie…	Buscando…
 Tu as la dernière version.	Tienes la última versión.
 GitHub ne répond pas. Réessaie plus tard.	GitHub no responde. Inténtalo más tarde.
 {0} lignes inchangées	{0} líneas sin cambios
 partout dans le fichier	en todo el archivo
+Actives seulement quand une carte est à l'écran. Le reste du temps, ton jeu les garde.	Solo funcionan con una tarjeta en pantalla. El resto del tiempo, son de tu juego.
+Affichage, alertes, touches, et ton Klaybou.	Pantalla, avisos, teclas y tu Klaybou.
+Aide	Ayuda
+Alertes	Avisos
+Alertes et appels	Avisos y llamadas
+Annoncer les nouvelles versions	Avisar de nuevas versiones
+Appels vocaux	Llamadas de voz
+Après une tâche de plus de 30 secondes. Tu décroches ou pas, et Claude ou Codex te raconte.	Tras una tarea de más de 30 segundos. Contestas o no, y Claude o Codex te lo cuenta.
+Assistants	Asistentes
+Au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Al precio público de la API de Claude. Con una suscripción, no es lo que pagas.
+Autoriser	Permitir
+Autoriser ou valider	Permitir o confirmar
+Avec la voix de l'app Claude.	Con la voz de la app de Claude.
+Cacher les sessions au repos	Ocultar las sesiones en reposo
+Celles de l'app Claude et du terminal.	Las de la app de Claude y del terminal.
+Choisir une réponse avec 1, 2, 3…	Elegir una respuesta con 1, 2, 3…
+Claude Code	Claude Code
+Coupée	Oculta
+Elle s'ouvre quelques secondes, puis se replie.	Se abre unos segundos y luego se recoge.
+Fonctions	Funciones
+Grande	Grande
+Général	General
+Klaybou quitte la barre, et tu le glisses où tu veux.	Klaybou sale de la barra y lo arrastras adonde quieras.
+La consommation du jour, par session et au total.	El consumo de hoy, por sesión y en total.
+La version {0} est sortie.	Ya salió la versión {0}.
+Lancer cette commande ?	¿Ejecutar este comando?
+Les réglages, ou un clic droit	Los ajustes, o clic derecho
+Lire ce fichier ?	¿Leer este archivo?
+Léger : un dessin simple, presque sans animation.	Ligero: un dibujo sencillo, casi sin animación.
+M'appeler	Llamarme
+Mascotte	Mascota
+Micro	Micrófono
+Mises à jour	Actualizaciones
+Modifier ce fichier ?	¿Modificar este archivo?
+Montrer une carte	Mostrar una tarjeta
+Niveau {0}, {1}	Nivel {0}, {1}
+Où tu veux	Donde quieras
+Pendant un appel	Durante una llamada
+Petite	Pequeña
+Plus tard	Más tarde
+Plus tard, ou fermer la carte	Más tarde, o cerrar la tarjeta
+Quand une IA te demande quelque chose	Cuando una IA te pide algo
+Quand une tâche se termine	Cuando termina una tarea
+Questions et autorisations.	Preguntas y permisos.
+Questions, autorisations et messages.	Preguntas, permisos y mensajes.
+Refuser ou passer	Denegar u omitir
+Retirer la touche	Quitar la tecla
+Réglages	Ajustes
+Réglages par défaut	Ajustes predeterminados
+Répondre depuis Klaybou	Responder desde Klaybou
+Rétablir	Restablecer
+Son caractère	Su carácter
+Sonnerie	Tono de llamada
+Suivre les sessions	Seguir las sesiones
+Tenues	Conjuntos
+Ton Klaybou et tous les réglages, sauf tes touches.	Tu Klaybou y todos los ajustes, salvo tus teclas.
+Tout effacer ?	¿Borrar todo?
+Trophées	Trofeos
+Une touche par choix, affichée sur chaque réponse.	Una tecla por opción, visible en cada respuesta.
+Usage	Uso
+Utiliser {0} ?	¿Usar {0}?
+Version {0}	Versión {0}
+Vérifier	Comprobar
+tokens aujourd'hui	tokens hoy
+À débloquer à {0} tokens	Se desbloquea con {0} tokens
+À tout moment	En cualquier momento
+Éteindre	Apagar
+ au repos	 en reposo
+Afficher les textes	Mostrar los textos
+« T'attend », « en cours » et « finie ». Sans eux, la barre est plus petite.	Sin las palabras junto a los números, la barra es más pequeña.
+Afficher la mascotte	Mostrar la mascota
+Sa taille et sa tenue se choisissent dans « Mascotte ».	Su tamaño y su ropa se eligen en «Mascota».
+Accord donné à Klaybou	Klaybou tiene tu permiso
+Approuve dans Codex	Apruébalo en Codex
+Autoriser et refuser depuis Klaybou	Permitir y denegar desde Klaybou
+Branche Klaybou	Conecta Klaybou
+Brancher et ouvrir Codex	Conectar y abrir Codex
+Codex n'attend plus cette réponse.	Codex ya no espera esta respuesta.
+Codex n'est pas ouvert.	Codex no está abierto.
+Dans les réglages de Codex, ouvre « Hooks », puis « Configuration utilisateur », et approuve la ligne de Klaybou.	En los ajustes de Codex, abre «Hooks», luego la configuración de usuario, y aprueba la línea de Klaybou.
+Dans leur propre colonne, avec leurs tokens.	En su propia columna, con sus tokens.
+Débrancher	Desconectar
+Envoyer des messages	Enviar mensajes
+Envoyer un message à Codex	Enviar un mensaje a Codex
+J'attends ton accord…	Espero tu aprobación…
+Klaybou ajoute une ligne dans les réglages de Codex, puis ouvre Codex.	Klaybou añade una línea a los ajustes de Codex y luego abre Codex.
+Klaybou voit ton accord tout seul. Tu n'auras pas à le refaire aux mises à jour.	Klaybou detecta tu aprobación solo. No tendrás que repetirla con las actualizaciones.
+L'accord sert seulement à autoriser ou refuser depuis l'overlay. Si Klaybou est fermé, Codex te pose ses questions comme avant.	La aprobación solo sirve para permitir o denegar desde el overlay. Si Klaybou está cerrado, Codex te pregunta como antes.
+Le fichier hooks.json de Codex n'a pas pu être modifié. Vérifie qu'il n'est pas abîmé.	No se pudo modificar el archivo hooks.json de Codex. Comprueba que no esté dañado.
+Mes tokens	Mis tokens
+Même si Codex est réglé sur « Approuver à ma place ».	Aunque Codex esté configurado para aprobar por ti.
+Ouvrir Codex	Abrir Codex
+Retire-le quand tu veux : Codex te posera ses questions lui-même.	Quítalo cuando quieras: Codex te preguntará directamente.
+Reviens ici	Vuelve aquí
+Sans cet accord, Klaybou sait déjà	Sin esta aprobación, Klaybou ya puede
+Suivre tes sessions et tes tokens	Seguir tus sesiones y tus tokens
+Une colonne par assistant	Una columna por asistente
+Une étape pour répondre à ses demandes	Un paso para responder a sus peticiones
+Écrire à Codex	Escribir a Codex
+Écrits	Escritos
+Lus	Leídos
+{0} tokens aujourd'hui, dont {1} écrits	{0} tokens hoy, {1} escritos
+Sessions visibles d'un coup	Sesiones visibles a la vez
+Les autres sont juste en dessous, à la molette.	Las demás están justo debajo, con la rueda.
+Étroit	Estrecho
+Large	Ancho
+Tokens dans la liste	Tokens en la lista
+Prix dans la liste	Precios en la lista
+Le prix approximatif de chaque session et de la journée.	El precio aproximado de cada sesión y del día.
+Overlay fermé	Overlay cerrado
+Overlay ouvert	Overlay abierto
+Largeur	Ancho del panel
+Ses fichiers ne se lisent pas.	No se pueden leer sus archivos.
+Son fichier extension.json est mal écrit.	Su archivo extension.json está mal escrito.
+Son dossier doit avoir un nom simple, en minuscules.	Su carpeta necesita un nombre simple, en minúsculas.
+Elle contient un raccourci vers un autre dossier.	Contiene un enlace a otra carpeta.
+Elle contient un fichier interdit : {0}	Contiene un archivo prohibido: {0}
+Elle est trop lourde.	Es demasiado pesada.
+Il lui manque son fichier extension.json.	Falta su archivo extension.json.
+Il lui manque un nom.	Le falta un nombre.
+Il lui manque des animations : {0}	Le faltan animaciones: {0}
+Une image n'a pas le bon format : {0}	Una imagen no tiene el formato correcto: {0}
+« {0} » n'est pas acceptée. {1}	«{0}» no se acepta. {1}
+Extensions	Extensiones
+Mascottes	Mascotas
+Apparence	Apariencia
+Ouvrir le dossier	Abrir la carpeta
+Utiliser	Usar
+Ses couleurs	Sus colores
+Ses accessoires	Sus accesorios
+Se promener	Pasear
+La mascotte marche toute seule sur la barre du bas, s'arrête, puis repart.	La mascota camina sola por la barra de abajo, se para y sigue.
+Son pelage	Su pelaje
+Parler à Codex	Hablar con Codex
+Avec la voix de l'app Codex.	Con la voz de la app Codex.
+Codex n'a pas affiché ce chat.	Codex no mostró este chat.
+Le vocal n'est pas disponible dans ce chat Codex.	La voz no está disponible en este chat de Codex.
+L'appel n'a pas démarré. Réessaie depuis Codex.	La llamada no empezó. Inténtalo desde Codex.
+Je n'ai pas pu raccrocher : fais-le dans Codex.	No pude colgar: hazlo en Codex.
+L'appel n'a pas pu s'ouvrir. Ouvre le chat dans Codex.	No se pudo iniciar la llamada. Abre el chat en Codex.
+Klaybou et l'app que tu appelles t'écoutent avec ce micro, dès le prochain appel.	Klaybou y la app a la que llamas te escuchan con este micrófono desde la próxima llamada.
+Thèmes tout prêts	Temas listos
+Tes couleurs	Tus colores
+Fond	Fondo
+Cases	Casillas
+Textes	Textos
+Couleur principale	Color principal
+Terminé	Terminado
+Arrondi des coins	Esquinas redondeadas
+Transparence	Transparencia
+Ton thème	Tu tema
+Minuit	Medianoche
+Sakura	Sakura
+Océan	Océano
+Forêt	Bosque
+Contraste	Contraste
+Si un texte devenait illisible, Klaybou corrige sa couleur tout seul.	Si un texto deja de leerse, Klaybou corrige su color solo.
+Dis « décroche »	Di «contesta»
+Décrocher à la voix	Contestar con la voz
+Dis « décroche » quand ça sonne. Le micro n'écoute que pendant la sonnerie, et rien ne quitte ton PC.	Di «contesta» cuando suene. El micrófono solo escucha mientras suena, y nada sale de tu PC.
+Certifiée	Certificada
+Faite par Klaybou, et ses fichiers n'ont pas été modifiés.	Hecha por Klaybou, y sus archivos no se han modificado.
+Désinstaller ?	¿Desinstalar?
+{0} Mo	{0} MB
+« {0} » n'a pas pu être désinstallée. Ferme les dossiers ouverts et réessaie.	No se ha podido desinstalar «{0}». Cierra las carpetas abiertas e inténtalo de nuevo.
+À installer	Para instalar
+Lecture du catalogue…	Cargando el catálogo…
+Le catalogue n'est pas joignable pour l'instant.	El catálogo no está disponible ahora mismo.
+Réessayer	Reintentar
+« {0} » n'a pas pu être installée. {1}	No se ha podido instalar «{0}». {1}
+Le téléchargement s'est arrêté.	La descarga se ha detenido.
+Le fichier reçu n'est pas le bon.	El archivo recibido no es el correcto.
+Klaybou n'arrive pas à écrire dans son dossier.	Klaybou no puede escribir en su carpeta.
+Travaille en arrière-plan	Trabaja en segundo plano
+Décors	Decorados
+Décor	Decorado
+Aucun décor	Sin decorado
+Le décor se voit derrière la grande mascotte : liste ouverte, cartes, appels, et mascotte libre.	El decorado se ve detrás de la mascota grande: lista abierta, tarjetas, llamadas y mascota libre.
+Suivre Gemini	Seguir Gemini
+Klaybou te dit quand Gemini répond et quand il a fini.	Klaybou te avisa cuando Gemini responde y cuando termina.
+Klaybou lit seulement si l'app Gemini est en train de répondre. Il ne lit pas tes discussions.	Klaybou solo lee si la app Gemini está respondiendo. No lee tus chats.
+Laisse sa fenêtre ouverte ou réduite : une fois fermée, Klaybou ne peut plus savoir.	Deja su ventana abierta o minimizada: si la cierras, Klaybou ya no puede saberlo.
+Suivre Vibe	Seguir Vibe
+Les sessions de code, dans l'app et dans le terminal.	Las sesiones de código, en la app y en la terminal.
+Klaybou te prévient quand Vibe a fini, te pose une question ou demande une autorisation. Tu lui réponds dans Vibe.	Klaybou te avisa cuando Vibe termina, te hace una pregunta o pide permiso. Le respondes en Vibe.
+Nouvelles versions disponibles	Nuevas versiones disponibles
+Tout mettre à jour	Actualizar todo
+Mise à jour en cours…	Actualizando…
+Version {0}, {1} Mo	Versión {0}, {1} MB
+{0} %	{0} %
+Moins de {0}	Menos del {0}
+à {0}	a las {0}
+demain à {0}	mañana a las {0}
+le {0} à {1}	el {0} a las {1}
+des 5 h	de las 5 h
+de la semaine	de la semana
+du mois	del mes
+{0}, repart {1}	{0}, se renueva {1}
+Limite atteinte, repart {0}	Límite alcanzado, se renueva {0}
+Limite atteinte	Límite alcanzado
+vu {0}	visto {0}
+Presque à la limite	Casi en el límite
+Bientôt la limite	Cerca del límite
+De retour	De vuelta
+Ça repart {0}.	Se renueva {0}.
+{0} de tes 5 heures	{0} de tus 5 horas
+{0} de ta semaine	{0} de tu semana
+{0} de ton mois	{0} de tu mes
+{0} repart {1}	{0} se renueva {1}
+Je te préviens quand c'est bon.	Te aviso cuando vuelva.
+C'est reparti	Ya puedes seguir
+Tu peux relancer tes sessions.	Puedes retomar tus sesiones.
+5 heures	5 horas
+Semaine	Semana
+Mois	Mes
+Repart {0}	Se renueva {0}
+Reparti de zéro	De nuevo a cero
+Date et semaine : page « Limites » de Vibe	La fecha y la semana están en Vibe, página «Límites»
+Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.	Nada que leer por ahora. Abre {0} y deja su ventana abierta.
+Coupé dans les réglages de {0}.	Desactivado en los ajustes de {0}.
+Gemini n'affiche pas sa limite, Klaybou ne peut donc pas la suivre.	Gemini no muestra su límite, así que Klaybou no puede seguirlo.
+Limites	Límites
+Voir les limites	Ver los límites
+Limite d'utilisation	Límite de uso
+Montrer la limite	Mostrar el límite
+Une jauge dans la liste, et dans la barre à partir de 80 %.	Un indicador en la lista, y en la barra a partir del 80 %.
+Me prévenir avant la limite	Avisarme antes del límite
+Une carte à 80 %, une autre à 95 %, et une quand tu es bloqué.	Una tarjeta al 80 %, otra al 95 % y otra cuando te bloquean.
+Une carte à 80 %, une autre à 95 %.	Una tarjeta al 80 %, otra al 95 %.
+Me dire quand ça repart	Avisarme cuando vuelva
+Seulement si tu as été bloqué.	Solo si te habían bloqueado.
+Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte.	Klaybou se lo pregunta a Claude Code. Si no está instalado, lo lee en la app Claude, si su ventana está abierta.
+Klaybou lit ce chiffre dans l'app Vibe : laisse sa fenêtre ouverte.	Klaybou lee este número en la app Vibe: deja su ventana abierta.
+Codex donne ce chiffre à chaque réponse : il date de ta dernière utilisation.	Codex da este número en cada respuesta: es de tu último uso.
+{0} à {1}	{0} a las {1}
+Ma journée avec Claude	Mi día con Claude
+Ma semaine avec Claude	Mi semana con Claude
+Mon mois avec Claude	Mi mes con Claude
+Du {0} au {1}	Del {0} al {1}
+de travail	de trabajo
+demande	petición
+demandes	peticiones
+discussion	chat
+discussions	chats
+heure de pointe	hora punta
+la plus longue tâche	la tarea más larga
+Surtout avec {0}	Sobre todo con {0}
+Fait avec Klaybou	Hecho con Klaybou
+Je lis tes sessions…	Leyendo tus sesiones…
+Le temps de travail additionne tes sessions, même en parallèle. Les tokens comptent le cache.	El tiempo de trabajo suma tus sesiones, incluso en paralelo. Los tokens incluyen la caché.
+Mes stats	Mis estadísticas
+Partager mes stats	Compartir mis estadísticas
+Mon niveau	Mi nivel
+Mode discret	Modo discreto
+Pas de carte, pas de sonnerie. Klaybou reste dans la barre et suit toujours tes sessions.	Sin tarjetas ni timbre. Klaybou se queda en la barra y sigue tus sesiones.
+Couper les alertes	Silenciar alertas
+Réactiver les alertes	Reactivar las alertas
+Ta journée, ta semaine ou ton mois, en une image.	Tu día, tu semana o tu mes, en una imagen.
+Je télécharge la version {0}…	Descargando la versión {0}…
+Je vérifie qu'elle démarre bien ici…	Compruebo que arranca aquí…
+Klaybou redémarre. Tes réglages sont gardés.	Klaybou se reinicia. Tus ajustes se conservan.
+Klaybou n'arrive pas à se remplacer. Télécharge la version sur GitHub.	Klaybou no puede reemplazarse. Descarga la versión en GitHub.
+La nouvelle version ne démarre pas sur ce PC. L'ancienne est gardée.	La nueva versión no arranca en este PC. Se conserva la anterior.
+Plusieurs réponses possibles	Varias respuestas posibles
+Tu as créé une extension ?	¿Has creado una extensión?
+Tu as tous les décors	Tienes todos los decorados
+Tu as toutes les mascottes	Tienes todas las mascotas
+Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	Propón la tuya para el catálogo. Solo imágenes, y se comprueba cada archivo.
+Proposer	Proponer
+Ouvre un formulaire sur GitHub.	Abre un formulario en GitHub.
+Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	Una extensión solo contiene imágenes. Klaybou rechaza todo lo demás, sobre todo los programas.
+« Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	«Certificada» significa que Klaybou ha comprobado cada archivo. Las demás vienen de otra persona.
+Tu as déjà toutes les extensions.	Ya tienes todas las extensiones.
+Accessoires	Accesorios
+Te montre quelque chose	Quiere enseñarte algo
+ autres sessions au repos	 sesiones más en reposo
+ autre session au repos	 sesión más en reposo
+Couleur	Color
+Dessin simple, presque sans animation	Dibujo sencillo, casi sin animación
+Animations 3D	Animaciones 3D
+Personnage	Personaje
+Comportement	Conducta
+Thème	Tema
+Fais-le glisser où tu veux	Arrástralo adonde quieras
+Annoncer les tâches finies	Anunciar las tareas terminadas
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	Se abre una tarjeta unos segundos al terminar cada tarea.
+Tout remettre par défaut	Restablecer todo
+Clique pour changer de style	Haz clic para ver otro estilo
+Micro pour les appels	Micrófono para llamadas
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	Klaybou y la app de Claude te escuchan con este micrófono desde la próxima llamada.
+L'engrenage, ou un clic droit	El engranaje, o clic derecho
+Personnage, affichage, démarrage et comportement.	Personaje, pantalla, inicio y comportamiento.
+dont {0} hors cache	{0} sin caché
+Par jour	Por día
+{0} autres	{0} más
+Afficher les tokens	Mostrar los tokens
+La consommation du jour, par session et au total, dans la liste.	El consumo de hoy, por sesión y en total, en la lista.
+Guide	Guía
+Par mois	Por mes
+Tenues complètes	Conjuntos completos
+Tout voir ({0})	Ver todo ({0})
+Toutes les sessions	Todas las sesiones
+Tous les modèles	Todos los modelos
+Claude veut lancer cette commande	Claude quiere ejecutar este comando
+Claude veut modifier ce fichier	Claude quiere modificar este archivo
+Claude veut lire ce fichier	Claude quiere leer este archivo
+Claude veut utiliser {0}	Claude quiere usar {0}
+Annoncer les mises à jour	Avisar de las actualizaciones
+Télécharger la version {0}	Descargar la versión {0}
+M'appeler à la fin d'une tâche	Llamarme al terminar una tarea
+Refuser ou fermer la carte	Rechazar o cerrar la tarjeta
+Fermer la carte	Cerrar la tarjeta
+Raccourcis clavier	Atajos de teclado
+Retirer	Quitar
+Accessoires et tenues	Accesorios y conjuntos
+Couleur et style	Color y estilo
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou te llama y tú descuelgas o no. Di «¿y bien?» y Claude te lo cuenta. Tras una tarea de más de 30 segundos.
+Avec une sonnerie	Con tono de llamada
+Notifications	Notificaciones
+Appels	Llamadas
+Pour le plaisir	Por diversión
+Vérifier les mises à jour	Buscar actualizaciones

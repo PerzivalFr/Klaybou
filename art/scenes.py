@@ -7,8 +7,10 @@ import bpy
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from claude3d import FLOOR, TAU, Character, arc, ball, blink, box, cone, empty, glow, light, material, ring, setup, smooth
+from standin import STANDINS
 
 FRAMES = 60
+POSTER = 14
 
 
 def metal(name, color, amount=0.55):
@@ -30,7 +32,7 @@ def wave(t, times=1, shift=0.0):
 class Stage:
     def __init__(self, scene):
         self.scene = scene
-        self.hero = Character()
+        self.hero = STANDINS.get(os.environ.get("HERO"), Character)()
         self.gold = metal("coin", (1.0, 0.56, 0.06))
         self.amber = metal("amber", (0.85, 0.36, 0.02))
         self.velvet = material("velvet", (0.50, 0.008, 0.03), 0.7)
@@ -56,6 +58,8 @@ class Stage:
         self.hero.pose(**pose)
         for k, hip in enumerate(self.hero.legs):
             hip.rotation_euler = (math.radians(legs[k]), 0, 0) if legs else hip.rotation_euler
+        if legs:
+            self.hero.step(legs)
 
     def coin(self, location, turn=(0, 0, 0), size=1.0, parent=None):
         if self.model is None:
@@ -105,10 +109,12 @@ class Stage:
             star.rotation_euler = (0, 0.6 * life, math.radians(-16))
 
     def grip(self, side):
-        return empty("grip", (side * 0.34, -0.05, 0), self.hero.arms[0 if side < 0 else 1])
+        paw = empty("paw", (side * 0.34, -0.05, 0), self.hero.arms[0 if side < 0 else 1])
+        paw.rotation_euler = (0, math.radians(side * self.hero.flare[side > 0]), 0)
+        return empty("grip", (0, 0, 0), paw)
 
     def headband(self, mat):
-        box((1.03, 0.65, 0.085), (0, 0, 0.225), 0.03, mat, self.hero.body)
+        self.hero.band(mat)
 
 
 def sprout(s):
@@ -295,8 +301,7 @@ def piggy(s):
         beat = (3 * t + 0.10) % 1
         gulp = smooth(beat / 0.22) * math.exp(-4.5 * max(0, beat - 0.12)) * (1 - smooth((beat - 0.75) / 0.25))
         s.pose(scale=0.98, squash=0.94 - 0.05 * gulp, left=-2 + 16 * gulp, right=-2 + 16 * gulp, smile=True)
-        s.hero.body.scale = (1.42 + 0.05 * gulp, 1.36 + 0.05 * gulp, 1.20)
-        s.hero.body.location.z = 0.56
+        s.hero.fatten(1.42 + 0.05 * gulp, 1.36 + 0.05 * gulp, 1.20)
         for part, side in zip(s.hero.legs, (-1, -1, 1, 1)):
             part.scale = (1.3, 1.3, 1)
         top = s.hero.root.location.z + (0.56 + 0.334 * 1.20) * 0.98 * (0.94 - 0.05 * gulp)
@@ -315,8 +320,7 @@ def strong(s):
     clay = s.hero.arms[0].children[0].active_material
     muscles = []
     for side in (-1, 1):
-        s.hero.arms[0 if side < 0 else 1].children[0].hide_render = True
-        shoulder = empty("arm", (side * 0.50, -0.03, 0.02), s.hero.body)
+        shoulder = empty("arm", (side * 0.50, -0.03, 0.02), s.hero.chest)
         ball((0.36, 0.33, 0.33), (side * 0.03, 0, 0.02), clay, shoulder)
         box((0.42, 0.23, 0.23), (side * 0.22, 0, 0), 0.10, clay, shoulder)
         bicep = ball((0.33, 0.28, 0.30), (side * 0.21, -0.01, 0.10), clay, shoulder)
@@ -331,13 +335,12 @@ def strong(s):
     def frame(i, t):
         flex = 0.5 + 0.5 * wave(t, 2, -0.25)
         s.pose(squash=1.02 + 0.03 * flex, tilt=5 * wave(t), eyes=0.7, lift=0.0)
-        s.hero.body.scale = (1.0 + 0.04 * flex, 1.0, 1.05)
+        s.hero.swell(1.0 + 0.04 * flex, 1.0, 1.05)
         for shoulder, bicep, fore, side in muscles:
             shoulder.rotation_euler = (0, math.radians(-side * (6 + 10 * flex)), 0)
             bicep.scale = tuple(v * (0.92 + 0.36 * flex) for v in (0.33, 0.28, 0.30))
             fore.rotation_euler = (0, math.radians(-side * (4 + 24 * flex)), 0)
-        for arm in s.hero.arms:
-            arm.children[0].hide_render = True
+        s.hero.bare()
     return frame
 
 
@@ -397,8 +400,8 @@ def vault(s):
     s.heap(0, 0.10, 1.12, 0.52, 430, 21)
     s.heap(-0.72, 0.42, 0.46, 0.66, 90, 22)
     s.heap(0.78, 0.40, 0.44, 0.74, 90, 23)
-    chain = [ball((0.085, 0.06, 0.085), (0.34 * math.cos(a), -0.335 - 0.02 * math.sin(math.pi * k / 10), -0.05 + 0.20 * math.sin(a)), s.gold, s.hero.body) for k, a in ((k, math.pi + math.pi * k / 10) for k in range(11))]
-    medal = s.coin((0, -0.375, -0.28), (math.pi / 2, 0, 0), 0.9, s.hero.body)
+    chain = [ball((0.085, 0.06, 0.085), (0.34 * math.cos(a), -0.335 - 0.02 * math.sin(math.pi * k / 10), -0.05 + 0.20 * math.sin(a)), s.gold, s.hero.throat) for k, a in ((k, math.pi + math.pi * k / 10) for k in range(11))]
+    medal = s.coin((0, -0.375, -0.28), (math.pi / 2, 0, 0), 0.9, s.hero.throat)
     s.wear("crown")
     dice = random.Random(9)
     rain = [(s.coin((0, 0, 0), size=0.85), dice.uniform(-1.0, 1.0), dice.uniform(-0.45, 0.5), k / 14, dice.uniform(-2, 2)) for k in range(14)]
@@ -597,7 +600,7 @@ def dragon(s):
         ridge.scale = (0.5, 1, 1)
     wings = []
     for side in (-1, 1):
-        wing = empty("wing", (side * 0.34, 0.30, 0.10), s.hero.body)
+        wing = empty("wing", (side * 0.34, 0.30, 0.10), s.hero.plumes)
         tips = [(1.02, 0.66), (1.12, 0.22), (0.98, -0.20)]
         points = [(0, 0), (0.42, 0.62), tips[0], (0.88, 0.32), tips[1], (0.84, 0.02), tips[2], (0.42, -0.14)]
         mesh = bpy.data.meshes.new("membrane")
@@ -612,6 +615,7 @@ def dragon(s):
             arc([(0, 0, 0), (side * 0.20, -0.01, 0.36), (side * 0.42, -0.02, 0.62), (side * x, -0.01, z)] if z > 0.5 else [(side * 0.42, -0.02, 0.62), (side * 0.60, -0.02, 0.50), (side * (x - 0.15), -0.01, (z + 0.3) / 1.5), (side * x, -0.01, z)], 0.026, hide, wing)
         wings.append((wing, side))
     tones = [glow("breath-red", (1.0, 0.10, 0.01), 0.9), glow("breath", (1.0, 0.32, 0.02), 1.0), glow("breath-core", (1.0, 0.68, 0.14), 1.0)]
+    s.hero.roars = True
     breath = [(ball((0.24, 0.24, 0.24), (0, 0, 0), tones[k % 3], None), k / 12) for k in range(12)]
     s.twinkle([(-0.72, -0.7, -0.24, 0.0, 0.8), (0.62, -0.75, -0.22, 0.5, 0.8), (0.92, 0.0, 0.20, 0.25, 0.7)])
 
@@ -620,9 +624,10 @@ def dragon(s):
         s.pose(legs=[-58, -58, -58, -58], scale=0.88, lift=0.30 + 0.03 * wave(t, 2, -0.2), depth=-0.06, turn=-14, left=16 + 12 * flap, right=16 + 12 * flap, tilt=-2 + 2 * wave(t), eyes=0.72)
         for wing, side in wings:
             wing.rotation_euler = (0, math.radians(-side * (4 + 15 * flap)), math.radians(side * (10 + 8 * flap)))
+        x, y, z = s.hero.maw()
         for flame, phase in breath:
             life = (2 * t + phase) % 1
-            flame.location = (-0.20 - 0.78 * life + 0.05 * math.sin(9 * life + 5 * phase), -0.50 - 0.55 * life, 0.12 + 0.10 * life + 0.05 * math.sin(11 * phase + 6 * life))
+            flame.location = (x - 0.78 * life + 0.05 * math.sin(9 * life + 5 * phase), y - 0.55 * life, z + 0.10 * life + 0.05 * math.sin(11 * phase + 6 * life))
             grow(flame, (0.35 + 1.15 * life) * min(1, 3.2 * (1 - life)))
     return frame
 
@@ -689,7 +694,7 @@ def monument(s):
     box((1.16, 0.80, 0.34), (0.12, 0.10, FLOOR + 0.12), 0.03, marble, None)
     box((1.28, 0.90, 0.09), (0.12, 0.10, FLOOR + 0.32), 0.03, marble, None)
     box((0.56, 0.03, 0.18), (0.12, -0.31, FLOOR + 0.13), 0.012, s.gold, None)
-    giant = Character()
+    giant = type(s.hero)()
     giant.pose(scale=1.06, lift=0.37, slide=0.12, depth=0.10, left=52, right=-26, smile=False)
     for part in giant.worn["crown"]:
         part.hide_render = False
@@ -739,7 +744,7 @@ def pharaoh(s):
     arc([(0, -0.30, 0.32), (0, -0.38, 0.40), (0, -0.31, 0.47), (0, -0.38, 0.55)], 0.032, s.gold, on)
     ball((0.09, 0.10, 0.075), (0, -0.40, 0.55), s.gold, on)
     ball((0.075, 0.05, 0.075), (0, -0.345, 0.37), s.ruby, on)
-    box((0.085, 0.08, 0.21), (0, -0.335, -0.27), 0.025, lapis, on)
+    box((0.085, 0.08, 0.21), (0, -0.335, -0.27), 0.025, lapis, s.hero.visage)
     grip = s.grip(1)
     cone(0.028, 0.028, 0.86, (0.02, -0.12, 0.02), s.gold, grip)
     arc([(0.02, -0.12, 0.44), (0.02, -0.12, 0.60), (0.20, -0.12, 0.62), (0.20, -0.12, 0.46)], 0.03, lapis, grip)
@@ -943,14 +948,13 @@ def lab(s):
     blue = glow("bolt", (0.35, 0.70, 1.0), 2.4)
     table(s)
     on = s.hero.body
-    box((1.05, 0.67, 0.34), (0, 0, -0.17), 0.13, coat, on)
-    box((0.10, 0.03, 0.30), (0, -0.345, -0.17), 0.012, s.dark, on)
+    s.hero.smock(coat, s.dark)
     for k in range(9):
         a = math.radians(-80 + 20 * k)
         tuft = cone(0.11, 0.006, 0.34, (0.40 * math.sin(a), 0.03, 0.36 + 0.10 * math.cos(a)), coat, on)
         tuft.rotation_euler = (0, a * 0.8, 0)
     for x in (-0.23, 0.23):
-        hoop = ring(0.155, 0.035, (1, 1, 1), (x, -0.355, 0.06), s.amber, on)
+        hoop = ring(0.155, 0.035, (1, 1, 1), (x, -0.355, 0.06), s.amber, s.hero.visage)
         hoop.rotation_euler = (math.pi / 2, 0, 0)
     flasks = []
     for x, mat, wide in ((-0.66, green, 0.30), (0.64, violet, 0.26)):
@@ -1079,7 +1083,7 @@ def phoenix(s):
     ember, blaze2, sun = glow("ember", (1.0, 0.14, 0.01), 1.5), glow("flame", (1.0, 0.42, 0.02), 1.8), glow("sunfire", (1.0, 0.82, 0.25), 2.2)
     wings = []
     for side in (-1, 1):
-        wing = empty("wing", (side * 0.34, 0.30, 0.06), s.hero.body)
+        wing = empty("wing", (side * 0.34, 0.30, 0.06), s.hero.plumes)
         for layer, (mat, shrink, near) in enumerate(((ember, 1.0, 0), (blaze2, 0.80, -0.05), (sun, 0.56, -0.10))):
             for k in range(6):
                 lean = 28 + 19 * k
@@ -1093,7 +1097,7 @@ def phoenix(s):
         plume = cone(0.085, 0.008, high, (x, 0, 0.32 + high / 2), mat, on)
         plume.rotation_euler = (0, 0.25 * x / 0.2, 0)
         crest.append((plume, k))
-    beak = cone(0.075, 0.006, 0.15, (0, -0.38, -0.03), s.gold, on)
+    beak = cone(0.075, 0.006, 0.15, (0, -0.38, -0.03), s.gold, s.hero.visage)
     beak.rotation_euler = (math.pi / 2, 0, 0)
     tail = []
     for k in range(5):
@@ -1146,7 +1150,7 @@ def diamond(s):
     on = s.hero.body
     for k, (x, high, mat) in enumerate(((-0.30, 0.22, lilac), (-0.15, 0.32, gem), (0, 0.42, rose), (0.15, 0.32, gem), (0.30, 0.22, lilac))):
         crystal(x, 0, 0.30, 0.075, high, x * 40, mat, on)
-    heart = empty("heart", (0, -0.36, -0.16), on)
+    heart = empty("heart", (0, -0.36, -0.16), s.hero.front)
     for vertices, low, top, height, z in ((8, 0.10, 0.15, 0.06, 0.05), (8, 0.004, 0.15, 0.15, -0.055)):
         bpy.ops.mesh.primitive_cone_add(vertices=vertices, radius1=low if z < 0 else 0.15, radius2=top if z < 0 else 0.10, depth=height)
         o = bpy.context.object
@@ -1318,7 +1322,7 @@ def search(s):
     s.stack(-0.90, 0.02, 4, 2)
     s.stack(0.98, 0.34, 7, 3)
     grip = s.grip(1)
-    glass = empty("magnifier", (-0.13, -0.20, 0.17), grip)
+    glass = empty("magnifier", s.hero.hold, grip)
     cone(0.040, 0.034, 0.30, (0, 0, -0.02), s.wood, glass)
     cone(0.044, 0.044, 0.05, (0, 0, 0.15), s.amber, glass)
     hoop = ring(0.235, 0.036, (1, 1, 1), (0, 0, 0.41), s.gold, glass)
@@ -1355,14 +1359,26 @@ def main():
     layer = jobs.pop(0)[1:] if jobs[0].startswith("+") else None
     name, _, only = jobs[0].partition(":")
     stage = Stage(scene)
-    frame = SCENES[name](stage)
+    frame = SCENES[name.replace("flat-", "")](stage)
+    if name.startswith("flat-"):
+        from guest import flatten
+        flatten(stage.hero, scene)
     if layer:
         stage.hero.isolate(layer)
         scene.cycles.samples = 24
     for i in [int(k) for k in only.split(",")] if only else range(FRAMES):
+        path = os.path.join(out, f"{name}_{i:02}.png")
+        if os.path.exists(path):
+            continue
         frame(30 * i / FRAMES, i / FRAMES)
         stage.shimmer(i / FRAMES)
-        scene.render.filepath = os.path.join(out, f"{name}_{i:02}.png")
+        scene.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+    if "HERO" in os.environ and not only and not name.startswith("flat-"):
+        scene.render.resolution_x = scene.render.resolution_y = 512
+        frame(POSTER / 2, POSTER / FRAMES)
+        stage.shimmer(POSTER / FRAMES)
+        scene.render.filepath = os.path.join(out, "big", f"{name}_00.png")
         bpy.ops.render.render(write_still=True)
 
 

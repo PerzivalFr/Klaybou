@@ -55,7 +55,6 @@ Nez de clown	Hidung badut
 Nœud papillon	Dasi kupu-kupu
 Écharpe	Syal
 Cape	Jubah
-Accessoires	Aksesori
 Tête	Kepala
 Visage	Wajah
 Corps	Badan
@@ -95,7 +94,6 @@ en cours	berjalan
 finies	selesai
 finie	selesai
 A besoin de toi	Butuh kamu
-Te montre quelque chose	Mau menunjukkan sesuatu
 Vient de finir	Baru selesai
 Répondre	Jawab
 Écrire	Tulis
@@ -109,15 +107,9 @@ Copier	Salin
 Voir dans le dossier	Lihat di folder
 Suivant	Berikutnya
 Précédent	Sebelumnya
- autres sessions au repos	 sesi istirahat lainnya
- autre session au repos	 sesi istirahat lainnya
-Couleur	Warna
 Style	Gaya
-Dessin simple, presque sans animation	Gambar sederhana, hampir tanpa animasi
-Animations 3D	Animasi 3D
 3D animé	3D bergerak
 Léger	Ringan
-Terminé	Selesai
 T'attend	Menunggumu
 En cours	Berjalan
 Finie	Selesai
@@ -128,19 +120,15 @@ Parler à Claude	Bicara dengan Claude
 {0} dort	{0} tidur
 Paramètres	Pengaturan
 Paramètres de {0}	Pengaturan {0}
-Personnage	Karakter
 Affichage	Tampilan
 Démarrage	Mulai
-Comportement	Perilaku
 Nom	Nama
-Thème	Tema
 Noir	Gelap
 Taille	Ukuran
 Petit	Kecil
 Normal	Normal
 Grand	Besar
 Position	Posisi
-Fais-le glisser où tu veux	Seret ke mana saja
 En liberté sur l'écran	Bebas di layar
 Sur la barre des tâches	Di bilah tugas
 Sinon, il se pose juste au-dessus. Au milieu, il peut cacher des icônes.	Kalau tidak, ia duduk tepat di atasnya. Di tengah, ia bisa menutupi ikon.
@@ -163,9 +151,6 @@ Danser avec la musique	Menari mengikuti musik
 Quand il travaille et qu'une appli joue de la musique.	Saat bekerja dan ada aplikasi memutar musik.
 Mode Sigma	Mode Sigma
 De temps en temps, pendant qu'il travaille.	Sesekali, saat bekerja.
-Annoncer les tâches finies	Umumkan tugas selesai
-Une carte s'ouvre quelques secondes à la fin de chaque tâche.	Kartu terbuka beberapa detik saat tugas selesai.
-Tout remettre par défaut	Atur ulang semua
 Éteindre Klaybou	Matikan Klaybou
 {0} tokens aujourd'hui, dont {1} écrits par Claude	{0} token hari ini, {1} ditulis Claude
 Sans compter {0} relus depuis le cache.	Tidak termasuk {0} yang dibaca ulang dari cache.
@@ -184,11 +169,8 @@ Niveau {0} sur {1}	Level {0} dari {1}
 Débloqué à {0}	Terbuka di {0}
 Niveau maximum	Level tertinggi
 {0} à {1}	{0} di {1}
-Clique pour changer de style	Klik untuk gaya lain
-Micro pour les appels	Mikrofon untuk panggilan
 Celui de Windows	Bawaan Windows
 Le tien est débranché : celui de Windows prend le relais	Mikrofonmu tidak terpasang: memakai bawaan Windows
-Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	Klaybou dan aplikasi Claude mendengarmu lewat mikrofon ini mulai panggilan berikutnya.
 Que lui demander ?	Bisa minta apa saja?
 Pendant un appel, dis par exemple	Saat menelepon, coba bilang
 Dans la liste des sessions	Di daftar sesi
@@ -212,8 +194,6 @@ Clique sur une session	Klik sebuah sesi
 Elle s'ouvre dans l'app Claude.	Terbuka di aplikasi Claude.
 Le graphique	Grafik
 Tes tokens, et le Klaybou qui va avec.	Tokenmu, dan Klaybou yang cocok.
-L'engrenage, ou un clic droit	Roda gigi, atau klik kanan
-Personnage, affichage, démarrage et comportement.	Karakter, tampilan, mulai, dan perilaku.
 Voir mes tokens	Lihat tokenku
 Tes tokens	Tokenmu
 tokens depuis le {0}	token sejak {0}
@@ -225,16 +205,10 @@ Relus depuis le cache	Dibaca ulang dari cache
 Aujourd'hui	Hari ini
 7 jours	7 hari
 30 jours	30 hari
-dont {0} hors cache	{0} tanpa cache
-Par jour	Per hari
 Record : {1} le {0}	Rekor: {1} pada {0}
 {0} : {1}	{0}: {1}
 Par modèle	Per model
-{0} autres	{0} lainnya
 Sessions de cet ordinateur, cache compris.	Sesi di komputer ini, termasuk cache.
-Afficher les tokens	Tampilkan token
-La consommation du jour, par session et au total, dans la liste.	Pemakaian hari ini, per sesi dan total, di daftar.
-Guide	Panduan
 Langue	Bahasa
 Automatique	Otomatis
 Équilibriste	Ahli keseimbangan
@@ -249,7 +223,6 @@ En orbite	Di orbit
 Zen absolu	Zen sejati
 Depuis le début	Sejak awal
 Par session	Per sesi
-Par mois	Per bulan
 Record : {1} en {0}	Rekor: {1} pada {0}
 Je lis tes sessions… {0} %	Membaca sesimu… {0}%
 Les sessions effacées ne sont pas dans ce classement.	Sesi yang dihapus tidak ada di peringkat ini.
@@ -268,7 +241,6 @@ Mes tokens Claude Code	Token Claude Code-ku
 tokens en {0} jours	token dalam {0} hari
 Dos	Punggung
 Main	Tangan
-Tenues complètes	Kostum lengkap
 Au hasard	Acak
 Tout enlever	Lepas semua
 Toque	Topi koki
@@ -352,9 +324,6 @@ Cœur de diamant	Hati berlian
 Gardien des portails	Penjaga portal
 Créateur de mondes	Pencipta dunia
 Dieu des tokens	Dewa token
-Tout voir ({0})	Lihat semua ({0})
-Toutes les sessions	Semua sesi
-Tous les modèles	Semua model
 Installer Klaybou	Pasang Klaybou
 Tes sessions Claude Code, sans quitter ton jeu.	Sesi Claude Code-mu, tanpa keluar dari game.
 Installer	Pasang
@@ -364,55 +333,360 @@ Désinstaller	Copot
 Annuler	Batal
 Passer	Lewati
 La question n'a pas été passée. Réessaie ou ouvre la session.	Pertanyaan belum dilewati. Coba lagi atau buka sesinya.
-Claude veut lancer cette commande	Claude ingin menjalankan perintah ini
-Claude veut modifier ce fichier	Claude ingin mengubah file ini
-Claude veut lire ce fichier	Claude ingin membaca file ini
-Claude veut utiliser {0}	Claude ingin memakai {0}
 Autoriser une fois	Izinkan sekali
 Refuser	Tolak
 Ouvre la session pour répondre à cette demande.	Buka sesi untuk menjawab permintaan ini.
 L'app Claude ne montre pas cette demande. Ouvre la session pour répondre.	Aplikasi Claude tidak menampilkan permintaan ini. Buka sesi untuk menjawab.
-Annoncer les mises à jour	Umumkan pembaruan
 Une fois par jour, il demande à GitHub si une nouvelle version est sortie.	Sekali sehari, ia bertanya ke GitHub apakah ada versi baru.
-Télécharger la version {0}	Unduh versi {0}
 Klaybou {0} est sorti	Klaybou {0} sudah rilis
 Télécharger	Unduh
 Pas de préférence, choisis pour moi.	Tidak ada preferensi, pilihkan untukku.
 Mettre à jour Klaybou avec cette version ? Tes réglages sont gardés.	Perbarui Klaybou dengan versi ini? Pengaturanmu tetap tersimpan.
 Mettre à jour	Perbarui
-M'appeler à la fin d'une tâche	Telepon aku saat tugas selesai
 Maj	Shift
 Parler ou raccrocher	Bicara atau tutup telepon
 Ouvrir ou replier la liste	Buka atau lipat daftar
-Refuser ou fermer la carte	Tolak atau tutup kartu
-Fermer la carte	Tutup kartu
-Raccourcis clavier	Pintasan keyboard
-Retirer	Hapus
 Appuie sur une touche…	Tekan sebuah tombol…
 Choisir une touche	Pilih tombol
 Une autre application utilise déjà cette touche. Choisis-en une autre.	Aplikasi lain sudah memakai tombol ini. Pilih yang lain.
 Elles marchent aussi en plein jeu, et le jeu ne les reçoit plus : prends des touches qui ne te servent pas.	Tetap berfungsi saat bermain, dan game tidak lagi menerimanya: pilih tombol yang tidak kamu pakai.
 Cette touche sert à écrire : ajoute Ctrl ou Alt, ou prends une touche comme F9.	Tombol ini untuk mengetik: tambahkan Ctrl atau Alt, atau pilih tombol seperti F9.
 Raccourcis	Pintasan
-Accessoires et tenues	Aksesori dan kostum
-Couleur et style	Warna dan gaya
-Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou meneleponmu, dan kamu boleh mengangkat atau tidak. Bilang “gimana?”, lalu Claude bercerita. Setelah tugas lebih dari 30 detik.
 Il a fini et t'appelle	Sudah selesai dan meneleponmu
 Décrocher	Angkat
 Pas maintenant	Nanti saja
 Parler	Bicara
 Dis « Alors ? »	Bilang “Gimana?”
+Dis « T'as fait quoi ? »	Bilang “Tadi ngapain?”
 Claude te raconte ce qu'il a fait.	Claude akan menceritakan apa yang dikerjakannya.
-Avec une sonnerie	Dengan nada dering
+Codex te raconte ce qu'il a fait.	Codex akan menceritakan apa yang dikerjakannya.
 Coupe-la si tu préfères juste voir l'appel dans l'overlay.	Matikan jika kamu hanya ingin melihat panggilan di overlay.
-Notifications	Notifikasi
-Appels	Panggilan
 Tokens	Token
-Pour le plaisir	Sekadar seru-seruan
 J'ouvre la session : réponds-y. Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).	Sesi dibuka: jawab di sana. Untuk menjawab dari sini, tutup aplikasi Claude lalu buka lagi dengan aksesibilitas (lihat README).
-Vérifier les mises à jour	Periksa pembaruan
 Je vérifie…	Memeriksa…
 Tu as la dernière version.	Kamu memakai versi terbaru.
 GitHub ne répond pas. Réessaie plus tard.	GitHub tidak merespons. Coba lagi nanti.
 {0} lignes inchangées	{0} baris tidak berubah
 partout dans le fichier	di seluruh file
+Actives seulement quand une carte est à l'écran. Le reste du temps, ton jeu les garde.	Hanya aktif saat ada kartu di layar. Selebihnya, tombol itu dipakai game-mu.
+Affichage, alertes, touches, et ton Klaybou.	Tampilan, notifikasi, tombol, dan Klaybou-mu.
+Aide	Bantuan
+Alertes	Notifikasi
+Alertes et appels	Notifikasi & panggilan
+Annoncer les nouvelles versions	Beri tahu versi baru
+Appels vocaux	Panggilan suara
+Après une tâche de plus de 30 secondes. Tu décroches ou pas, et Claude ou Codex te raconte.	Setelah tugas lebih dari 30 detik. Angkat atau tidak, dan Claude atau Codex bercerita.
+Assistants	Asisten
+Au prix public de l'API Claude. Avec un abonnement, ce n'est pas ce que tu paies.	Menurut harga publik API Claude. Dengan langganan, bukan ini yang kamu bayar.
+Autoriser	Izinkan
+Autoriser ou valider	Izinkan atau konfirmasi
+Avec la voix de l'app Claude.	Dengan suara dari aplikasi Claude.
+Cacher les sessions au repos	Sembunyikan sesi yang diam
+Celles de l'app Claude et du terminal.	Dari aplikasi Claude dan terminal.
+Choisir une réponse avec 1, 2, 3…	Pilih jawaban dengan 1, 2, 3…
+Claude Code	Claude Code
+Coupée	Mati
+Elle s'ouvre quelques secondes, puis se replie.	Terbuka beberapa detik, lalu menutup lagi.
+Fonctions	Fitur
+Grande	Besar
+Général	Umum
+Klaybou quitte la barre, et tu le glisses où tu veux.	Klaybou keluar dari bilah, dan kamu bisa menyeretnya ke mana saja.
+La consommation du jour, par session et au total.	Pemakaian hari ini, per sesi dan total.
+La version {0} est sortie.	Versi {0} sudah rilis.
+Lancer cette commande ?	Jalankan perintah ini?
+Les réglages, ou un clic droit	Pengaturan, atau klik kanan
+Lire ce fichier ?	Baca file ini?
+Léger : un dessin simple, presque sans animation.	Ringan: gambar sederhana, hampir tanpa animasi.
+M'appeler	Telepon aku
+Mascotte	Maskot
+Micro	Mikrofon
+Mises à jour	Pembaruan
+Modifier ce fichier ?	Ubah file ini?
+Montrer une carte	Tampilkan kartu
+Niveau {0}, {1}	Level {0}, {1}
+Où tu veux	Di mana saja
+Pendant un appel	Saat panggilan
+Petite	Kecil
+Plus tard	Nanti
+Plus tard, ou fermer la carte	Nanti, atau tutup kartu
+Quand une IA te demande quelque chose	Saat AI menanyakan sesuatu
+Quand une tâche se termine	Saat tugas selesai
+Questions et autorisations.	Pertanyaan dan izin.
+Questions, autorisations et messages.	Pertanyaan, izin, dan pesan.
+Refuser ou passer	Tolak atau lewati
+Retirer la touche	Hapus tombol
+Réglages	Pengaturan
+Réglages par défaut	Pengaturan bawaan
+Répondre depuis Klaybou	Jawab dari Klaybou
+Rétablir	Atur ulang
+Son caractère	Sifatnya
+Sonnerie	Nada dering
+Suivre les sessions	Ikuti sesi
+Tenues	Kostum
+Ton Klaybou et tous les réglages, sauf tes touches.	Klaybou-mu dan semua pengaturan, kecuali tombolmu.
+Tout effacer ?	Hapus semua?
+Trophées	Trofi
+Une touche par choix, affichée sur chaque réponse.	Satu tombol per pilihan, tampil di tiap jawaban.
+Usage	Pemakaian
+Utiliser {0} ?	Gunakan {0}?
+Version {0}	Versi {0}
+Vérifier	Periksa
+tokens aujourd'hui	token hari ini
+À débloquer à {0} tokens	Terbuka di {0} token
+À tout moment	Kapan saja
+Éteindre	Matikan
+ au repos	 diam
+Afficher les textes	Tampilkan teks
+« T'attend », « en cours » et « finie ». Sans eux, la barre est plus petite.	Tanpa kata di samping angka, bilah jadi lebih kecil.
+Afficher la mascotte	Tampilkan maskot
+Sa taille et sa tenue se choisissent dans « Mascotte ».	Ukuran dan kostumnya dipilih di "Maskot".
+Accord donné à Klaybou	Klaybou sudah diizinkan
+Approuve dans Codex	Setujui di Codex
+Autoriser et refuser depuis Klaybou	Izinkan dan tolak dari Klaybou
+Branche Klaybou	Hubungkan Klaybou
+Brancher et ouvrir Codex	Hubungkan dan buka Codex
+Codex n'attend plus cette réponse.	Codex tidak lagi menunggu jawaban ini.
+Codex n'est pas ouvert.	Codex tidak terbuka.
+Dans les réglages de Codex, ouvre « Hooks », puis « Configuration utilisateur », et approuve la ligne de Klaybou.	Di pengaturan Codex, buka "Hooks", lalu konfigurasi pengguna, dan setujui baris Klaybou.
+Dans leur propre colonne, avec leurs tokens.	Di kolomnya sendiri, lengkap dengan token.
+Débrancher	Putuskan
+Envoyer des messages	Kirim pesan
+Envoyer un message à Codex	Kirim pesan ke Codex
+J'attends ton accord…	Menunggu persetujuanmu…
+Klaybou ajoute une ligne dans les réglages de Codex, puis ouvre Codex.	Klaybou menambahkan satu baris di pengaturan Codex, lalu membuka Codex.
+Klaybou voit ton accord tout seul. Tu n'auras pas à le refaire aux mises à jour.	Klaybou mengetahui persetujuanmu sendiri. Tidak perlu mengulang saat ada pembaruan.
+L'accord sert seulement à autoriser ou refuser depuis l'overlay. Si Klaybou est fermé, Codex te pose ses questions comme avant.	Persetujuan hanya dipakai untuk mengizinkan atau menolak dari overlay. Jika Klaybou ditutup, Codex bertanya seperti biasa.
+Le fichier hooks.json de Codex n'a pas pu être modifié. Vérifie qu'il n'est pas abîmé.	File hooks.json milik Codex tidak bisa diubah. Periksa apakah filenya rusak.
+Mes tokens	Token saya
+Même si Codex est réglé sur « Approuver à ma place ».	Walau Codex diatur untuk menyetujui atas namamu.
+Ouvrir Codex	Buka Codex
+Retire-le quand tu veux : Codex te posera ses questions lui-même.	Cabut kapan saja: Codex akan bertanya sendiri.
+Reviens ici	Kembali ke sini
+Sans cet accord, Klaybou sait déjà	Tanpa persetujuan ini, Klaybou sudah bisa
+Suivre tes sessions et tes tokens	Mengikuti sesi dan tokenmu
+Une colonne par assistant	Satu kolom per asisten
+Une étape pour répondre à ses demandes	Satu langkah untuk menjawab permintaannya
+Écrire à Codex	Tulis ke Codex
+Écrits	Ditulis
+Lus	Dibaca
+{0} tokens aujourd'hui, dont {1} écrits	{0} token hari ini, {1} ditulis
+Sessions visibles d'un coup	Sesi yang terlihat sekaligus
+Les autres sont juste en dessous, à la molette.	Yang lain ada di bawahnya, cukup gulir.
+Étroit	Sempit
+Large	Lebar
+Tokens dans la liste	Token di daftar
+Prix dans la liste	Harga di daftar
+Le prix approximatif de chaque session et de la journée.	Perkiraan harga tiap sesi dan hari ini.
+Overlay fermé	Overlay tertutup
+Overlay ouvert	Overlay terbuka
+Largeur	Lebar overlay
+Ses fichiers ne se lisent pas.	Filenya tidak bisa dibaca.
+Son fichier extension.json est mal écrit.	File extension.json-nya salah tulis.
+Son dossier doit avoir un nom simple, en minuscules.	Foldernya harus bernama sederhana, huruf kecil semua.
+Elle contient un raccourci vers un autre dossier.	Berisi tautan ke folder lain.
+Elle contient un fichier interdit : {0}	Berisi file terlarang: {0}
+Elle est trop lourde.	Ukurannya terlalu besar.
+Il lui manque son fichier extension.json.	File extension.json-nya tidak ada.
+Il lui manque un nom.	Tidak punya nama.
+Il lui manque des animations : {0}	Ada animasi yang kurang: {0}
+Une image n'a pas le bon format : {0}	Ada gambar dengan format salah: {0}
+« {0} » n'est pas acceptée. {1}	"{0}" tidak diterima. {1}
+Extensions	Ekstensi
+Mascottes	Maskot
+Apparence	Tampilan
+Ouvrir le dossier	Buka folder
+Utiliser	Pakai
+Ses couleurs	Warna aslinya
+Ses accessoires	Aksesorinya
+Se promener	Jalan-jalan
+La mascotte marche toute seule sur la barre du bas, s'arrête, puis repart.	Maskot berjalan sendiri di bilah bawah, berhenti, lalu jalan lagi.
+Son pelage	Bulunya
+Parler à Codex	Bicara dengan Codex
+Avec la voix de l'app Codex.	Dengan suara aplikasi Codex.
+Codex n'a pas affiché ce chat.	Codex tidak menampilkan chat ini.
+Le vocal n'est pas disponible dans ce chat Codex.	Suara tidak tersedia di chat Codex ini.
+L'appel n'a pas démarré. Réessaie depuis Codex.	Panggilan tidak dimulai. Coba lagi dari Codex.
+Je n'ai pas pu raccrocher : fais-le dans Codex.	Aku tidak bisa menutup panggilan: lakukan di Codex.
+L'appel n'a pas pu s'ouvrir. Ouvre le chat dans Codex.	Panggilan tidak bisa dimulai. Buka chat di Codex.
+Klaybou et l'app que tu appelles t'écoutent avec ce micro, dès le prochain appel.	Mulai panggilan berikutnya, Klaybou dan aplikasi yang kamu telepon mendengarmu lewat mikrofon ini.
+Thèmes tout prêts	Tema siap pakai
+Tes couleurs	Warnamu
+Fond	Latar
+Cases	Kotak
+Textes	Teks
+Couleur principale	Warna utama
+Terminé	Selesai
+Arrondi des coins	Sudut membulat
+Transparence	Transparansi
+Ton thème	Temamu
+Minuit	Tengah malam
+Sakura	Sakura
+Océan	Samudra
+Forêt	Hutan
+Contraste	Kontras
+Si un texte devenait illisible, Klaybou corrige sa couleur tout seul.	Kalau teks jadi sulit dibaca, Klaybou memperbaiki warnanya sendiri.
+Dis « décroche »	Bilang “angkat”
+Décrocher à la voix	Angkat dengan suara
+Dis « décroche » quand ça sonne. Le micro n'écoute que pendant la sonnerie, et rien ne quitte ton PC.	Bilang “angkat” saat berdering. Mikrofon hanya mendengar selama berdering, dan tidak ada yang keluar dari PC-mu.
+Certifiée	Tersertifikasi
+Faite par Klaybou, et ses fichiers n'ont pas été modifiés.	Dibuat oleh Klaybou, dan berkasnya tidak diubah.
+Désinstaller ?	Hapus instalan?
+{0} Mo	{0} MB
+« {0} » n'a pas pu être désinstallée. Ferme les dossiers ouverts et réessaie.	“{0}” tidak bisa dihapus. Tutup folder yang terbuka lalu coba lagi.
+À installer	Untuk dipasang
+Lecture du catalogue…	Membaca katalog…
+Le catalogue n'est pas joignable pour l'instant.	Katalog tidak dapat dijangkau saat ini.
+Réessayer	Coba lagi
+« {0} » n'a pas pu être installée. {1}	“{0}” tidak bisa dipasang. {1}
+Le téléchargement s'est arrêté.	Unduhan terhenti.
+Le fichier reçu n'est pas le bon.	Berkas yang diterima bukan yang benar.
+Klaybou n'arrive pas à écrire dans son dossier.	Klaybou tidak bisa menulis ke foldernya.
+Travaille en arrière-plan	Bekerja di latar belakang
+Décors	Latar
+Décor	Latar
+Aucun décor	Tanpa latar
+Le décor se voit derrière la grande mascotte : liste ouverte, cartes, appels, et mascotte libre.	Latar terlihat di belakang maskot besar: daftar terbuka, kartu, panggilan, dan maskot bebas.
+Suivre Gemini	Ikuti Gemini
+Klaybou te dit quand Gemini répond et quand il a fini.	Klaybou memberi tahu saat Gemini menjawab dan saat selesai.
+Klaybou lit seulement si l'app Gemini est en train de répondre. Il ne lit pas tes discussions.	Klaybou hanya membaca apakah aplikasi Gemini sedang menjawab. Obrolanmu tidak dibaca.
+Laisse sa fenêtre ouverte ou réduite : une fois fermée, Klaybou ne peut plus savoir.	Biarkan jendelanya terbuka atau diperkecil: setelah ditutup, Klaybou tidak bisa tahu lagi.
+Suivre Vibe	Ikuti Vibe
+Les sessions de code, dans l'app et dans le terminal.	Sesi kode, di aplikasi dan di terminal.
+Klaybou te prévient quand Vibe a fini, te pose une question ou demande une autorisation. Tu lui réponds dans Vibe.	Klaybou memberi tahu saat Vibe selesai, bertanya, atau meminta izin. Kamu menjawabnya di Vibe.
+Nouvelles versions disponibles	Versi baru tersedia
+Tout mettre à jour	Perbarui semua
+Mise à jour en cours…	Memperbarui…
+Version {0}, {1} Mo	Versi {0}, {1} MB
+{0} %	{0}%
+Moins de {0}	Kurang dari {0}
+à {0}	pukul {0}
+demain à {0}	besok pukul {0}
+le {0} à {1}	{0} pukul {1}
+des 5 h	dari 5 jam
+de la semaine	dari minggu ini
+du mois	dari bulan ini
+{0}, repart {1}	{0}, mulai lagi {1}
+Limite atteinte, repart {0}	Batas tercapai, mulai lagi {0}
+Limite atteinte	Batas tercapai
+vu {0}	terlihat {0}
+Presque à la limite	Hampir mencapai batas
+Bientôt la limite	Mendekati batas
+De retour	Kembali
+Ça repart {0}.	Mulai lagi {0}.
+{0} de tes 5 heures	{0} dari 5 jammu
+{0} de ta semaine	{0} dari minggumu
+{0} de ton mois	{0} dari bulanmu
+{0} repart {1}	{0} mulai lagi {1}
+Je te préviens quand c'est bon.	Nanti kuberi tahu kalau sudah bisa.
+C'est reparti	Sudah bisa lagi
+Tu peux relancer tes sessions.	Kamu bisa melanjutkan sesimu.
+5 heures	5 jam
+Semaine	Minggu
+Mois	Bulan
+Repart {0}	Mulai lagi {0}
+Reparti de zéro	Kembali ke nol
+Date et semaine : page « Limites » de Vibe	Tanggal dan minggu ada di Vibe, halaman "Batas"
+Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.	Belum ada yang bisa dibaca. Buka {0} dan biarkan jendelanya terbuka.
+Coupé dans les réglages de {0}.	Dimatikan di pengaturan {0}.
+Gemini n'affiche pas sa limite, Klaybou ne peut donc pas la suivre.	Gemini tidak menampilkan batasnya, jadi Klaybou tidak bisa memantaunya.
+Limites	Batas
+Voir les limites	Lihat batas
+Limite d'utilisation	Batas pemakaian
+Montrer la limite	Tampilkan batas
+Une jauge dans la liste, et dans la barre à partir de 80 %.	Penunjuk di daftar, dan di bilah mulai 80%.
+Me prévenir avant la limite	Peringatkan sebelum batas
+Une carte à 80 %, une autre à 95 %, et une quand tu es bloqué.	Satu kartu di 80%, satu di 95%, dan satu saat kamu terblokir.
+Une carte à 80 %, une autre à 95 %.	Satu kartu di 80%, satu lagi di 95%.
+Me dire quand ça repart	Beri tahu saat bisa lagi
+Seulement si tu as été bloqué.	Hanya jika kamu sempat terblokir.
+Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte.	Klaybou menanyakannya ke Claude Code. Jika tidak terpasang, ia membacanya di aplikasi Claude, jika jendelanya terbuka.
+Klaybou lit ce chiffre dans l'app Vibe : laisse sa fenêtre ouverte.	Klaybou membaca angka ini di aplikasi Vibe: biarkan jendelanya terbuka.
+Codex donne ce chiffre à chaque réponse : il date de ta dernière utilisation.	Codex memberi angka ini di setiap jawaban: berasal dari pemakaian terakhirmu.
+{0} à {1}	{0} pukul {1}
+Ma journée avec Claude	Hariku bersama Claude
+Ma semaine avec Claude	Mingguku bersama Claude
+Mon mois avec Claude	Bulanku bersama Claude
+Du {0} au {1}	{0} sampai {1}
+de travail	bekerja
+demande	permintaan
+demandes	permintaan
+discussion	obrolan
+discussions	obrolan
+heure de pointe	jam tersibuk
+la plus longue tâche	tugas terlama
+Surtout avec {0}	Terutama dengan {0}
+Fait avec Klaybou	Dibuat dengan Klaybou
+Je lis tes sessions…	Membaca sesimu…
+Le temps de travail additionne tes sessions, même en parallèle. Les tokens comptent le cache.	Waktu kerja menjumlahkan sesimu, termasuk yang paralel. Token mencakup cache.
+Mes stats	Statistikku
+Partager mes stats	Bagikan statistikku
+Mon niveau	Levelku
+Mode discret	Mode senyap
+Pas de carte, pas de sonnerie. Klaybou reste dans la barre et suit toujours tes sessions.	Tanpa kartu, tanpa dering. Klaybou tetap di bilah dan memantau sesimu.
+Couper les alertes	Bisukan peringatan
+Réactiver les alertes	Aktifkan lagi peringatan
+Ta journée, ta semaine ou ton mois, en une image.	Harimu, minggumu, atau bulanmu dalam satu gambar.
+Je télécharge la version {0}…	Mengunduh versi {0}…
+Je vérifie qu'elle démarre bien ici…	Memeriksa apakah bisa berjalan di sini…
+Klaybou redémarre. Tes réglages sont gardés.	Klaybou dimulai ulang. Pengaturanmu tetap tersimpan.
+Klaybou n'arrive pas à se remplacer. Télécharge la version sur GitHub.	Klaybou tidak bisa mengganti dirinya. Unduh versinya di GitHub.
+La nouvelle version ne démarre pas sur ce PC. L'ancienne est gardée.	Versi baru tidak bisa berjalan di PC ini. Versi lama tetap dipakai.
+Plusieurs réponses possibles	Boleh lebih dari satu jawaban
+Tu as créé une extension ?	Membuat ekstensi?
+Tu as tous les décors	Kamu punya semua latar
+Tu as toutes les mascottes	Kamu punya semua maskot
+Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	Ajukan ekstensimu untuk katalog. Hanya gambar, dan setiap berkas diperiksa.
+Proposer	Ajukan
+Ouvre un formulaire sur GitHub.	Membuka formulir di GitHub.
+Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	Ekstensi hanya berisi gambar. Klaybou menolak yang lain, terutama program.
+« Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“Tersertifikasi” berarti Klaybou sudah memeriksa setiap berkas. Yang lain dibuat orang lain.
+Tu as déjà toutes les extensions.	Kamu sudah punya semua ekstensi.
+Accessoires	Aksesori
+Te montre quelque chose	Mau menunjukkan sesuatu
+ autres sessions au repos	 sesi istirahat lainnya
+ autre session au repos	 sesi istirahat lainnya
+Couleur	Warna
+Dessin simple, presque sans animation	Gambar sederhana, hampir tanpa animasi
+Animations 3D	Animasi 3D
+Personnage	Karakter
+Comportement	Perilaku
+Thème	Tema
+Fais-le glisser où tu veux	Seret ke mana saja
+Annoncer les tâches finies	Umumkan tugas selesai
+Une carte s'ouvre quelques secondes à la fin de chaque tâche.	Kartu terbuka beberapa detik saat tugas selesai.
+Tout remettre par défaut	Atur ulang semua
+Clique pour changer de style	Klik untuk gaya lain
+Micro pour les appels	Mikrofon untuk panggilan
+Klaybou et l'app Claude t'écoutent avec ce micro, dès le prochain appel.	Klaybou dan aplikasi Claude mendengarmu lewat mikrofon ini mulai panggilan berikutnya.
+L'engrenage, ou un clic droit	Roda gigi, atau klik kanan
+Personnage, affichage, démarrage et comportement.	Karakter, tampilan, mulai, dan perilaku.
+dont {0} hors cache	{0} tanpa cache
+Par jour	Per hari
+{0} autres	{0} lainnya
+Afficher les tokens	Tampilkan token
+La consommation du jour, par session et au total, dans la liste.	Pemakaian hari ini, per sesi dan total, di daftar.
+Guide	Panduan
+Par mois	Per bulan
+Tenues complètes	Kostum lengkap
+Tout voir ({0})	Lihat semua ({0})
+Toutes les sessions	Semua sesi
+Tous les modèles	Semua model
+Claude veut lancer cette commande	Claude ingin menjalankan perintah ini
+Claude veut modifier ce fichier	Claude ingin mengubah file ini
+Claude veut lire ce fichier	Claude ingin membaca file ini
+Claude veut utiliser {0}	Claude ingin memakai {0}
+Annoncer les mises à jour	Umumkan pembaruan
+Télécharger la version {0}	Unduh versi {0}
+M'appeler à la fin d'une tâche	Telepon aku saat tugas selesai
+Refuser ou fermer la carte	Tolak atau tutup kartu
+Fermer la carte	Tutup kartu
+Raccourcis clavier	Pintasan keyboard
+Retirer	Hapus
+Accessoires et tenues	Aksesori dan kostum
+Couleur et style	Warna dan gaya
+Klaybou t'appelle, et tu décroches ou pas. Dis « alors ? », et Claude te raconte. Après une tâche de plus de 30 secondes.	Klaybou meneleponmu, dan kamu boleh mengangkat atau tidak. Bilang “gimana?”, lalu Claude bercerita. Setelah tugas lebih dari 30 detik.
+Avec une sonnerie	Dengan nada dering
+Notifications	Notifikasi
+Appels	Panggilan
+Pour le plaisir	Sekadar seru-seruan
+Vérifier les mises à jour	Periksa pembaruan

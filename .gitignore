@@ -3,3 +3,6 @@ __pycache__/
 dist/
 bin/
 obj/
+target/
+windows/assets/
+extensions/
