@@ -294,7 +294,7 @@ jobs:
           ls ~/Library/LaunchAgents/io.github.klaybou.plist
           click 139 117 general
           click 877 538 asked
-          click 689 426 uninstalled
+          click 689 411 uninstalled
           sleep 3
           if pgrep -x Klaybou; then exit 1; fi
           for gone in ~/Applications/Klaybou.app ~/Library/LaunchAgents/io.github.klaybou.plist "$data"; do test ! -e "$gone"; done
