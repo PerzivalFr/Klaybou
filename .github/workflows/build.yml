@@ -95,20 +95,44 @@ jobs:
           shot settings "$chats" reglages 'page 0'
           shot tokens "$chats" tokens
           shot free "$chats" 'mettre spot=Free'
-          printf '%s\n' "$chats" 'attendre 22000' 'rapport' > orders.txt
-          timeout 60 klaybou/Klaybou --data "$RUNNER_TEMP/clicks" --script orders.txt & app=$!
+          END
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e shots.sh
+      - name: Real desktops
+        if: always()
+        run: |
+          for one in xfwm4 kwin-x11 mutter hsetroot x11-xkb-utils; do sudo apt-get install -y --no-install-recommends $one > /dev/null || echo "absent $one"; done
+          cat > desktop.sh <<'END'
+          desktop=$1
+          case $desktop in
+            openbox) openbox & sleep 1; picom --backend xrender --no-use-damage & ;;
+            xfwm4) export XDG_CURRENT_DESKTOP=XFCE; xfwm4 --compositor=on & ;;
+            kwin) export XDG_CURRENT_DESKTOP=KDE; kwin_x11 & ;;
+            mutter) export XDG_CURRENT_DESKTOP=GNOME; mutter --x11 & ;;
+          esac
+          sleep 5
+          setxkbmap fr || true
+          hsetroot -solid '#3a5f8a' || true
+          klaybou/Klaybou --check bureau || true
+          klaybou/Klaybou --check bureau-essai | grep -v '^ok' || true
+          data="$RUNNER_TEMP/data-$desktop"; mkdir -p "$data"
+          printf 'name=Klaybou\nlanguage=en\n' > "$data/settings.txt"
+          printf '%s\n' 'chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.' 'attendre 24000' 'mettre spot=Free' 'attendre 4000' > "orders-$desktop.txt"
+          timeout 60 klaybou/Klaybou --data "$data" --script "orders-$desktop.txt" & app=$!
           sleep 4
-          click() { xdotool mousemove $1 $2; sleep 0.4; xdotool click 1; sleep 1.6; import -window root "shots/click-$3.png"; }
+          keep() { import -window root "shots/$desktop-$1.png"; }
+          click() { xdotool mousemove $1 $2; sleep 0.4; xdotool click 1; sleep 1.6; keep $3; }
+          keep 0
           click 1332 24 settings
           click 550 630 mascot
           click 1297 806 name
-          xdotool key ctrl+a; xdotool type --delay 90 'Zoé 42'; sleep 1; import -window root shots/click-typed.png
+          xdotool key ctrl+a; xdotool type --delay 90 'Zoé 42'; sleep 1; keep typed
           click 1308 108 later
+          sleep 11; keep free
           wait $app
-          cat "$RUNNER_TEMP/clicks/settings.txt"
+          echo "$desktop : $(grep ^name= "$data/settings.txt")"
           END
-          mkdir -p "$RUNNER_TEMP/clicks" && cp "$RUNNER_TEMP/data/settings.txt" "$RUNNER_TEMP/clicks/"
-          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e shots.sh
+          mkdir -p shots
+          for desktop in openbox xfwm4 kwin mutter; do echo "== $desktop"; timeout 100 xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" dbus-run-session -- bash desktop.sh $desktop || true; done
       - name: Music playing in a browser
         run: |
           python3 -c "import math,struct,wave; w=wave.open('tone.wav','wb'); w.setparams((1,2,8000,0,'NONE','')); w.writeframes(b''.join(struct.pack('<h',int(6000*math.sin(i/3))) for i in range(8000*90)))"
