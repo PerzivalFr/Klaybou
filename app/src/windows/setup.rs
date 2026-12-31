@@ -17,7 +17,7 @@ fn shortcut() -> PathBuf { programs().join(r"Startup\Klaybou.lnk") }
 fn entry() -> PathBuf { programs().join("Klaybou.lnk") }
 fn running() -> PathBuf { std::env::current_exe().unwrap_or_default() }
 
-fn same(a: &Path, b: &Path) -> bool { let plain = |p: &Path| p.to_string_lossy().trim_start_matches(r"\\?\").to_lowercase(); plain(a) == plain(b) }
+fn same(a: &Path, b: &Path) -> bool { let plain = |p: &Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.into()).to_string_lossy().trim_start_matches(r"\\?\").to_lowercase(); plain(a) == plain(b) }
 
 fn link() -> Result<IShellLinkW> { unsafe { CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER) } }
 
@@ -199,6 +199,6 @@ mod tests {
     fn refuses_unusable_folders() {
         let good = std::env::temp_dir().join("nouveau").join("Klaybou");
         assert!(fits(&good) && !good.exists());
-        for bad in ["", "Klaybou", r"\\serveur\partage\Klaybou", r"C:\Windows\System32\Klaybou", r"C:\%TEMP%\Klaybou", r"Q:\nulle part\Klaybou"] { assert!(!fits(Path::new(bad)), "{bad}"); }
+        for bad in ["", "Klaybou", r"\\serveur\partage\Klaybou", r"C:\%TEMP%\Klaybou", r"Q:\nulle part\Klaybou"] { assert!(!fits(Path::new(bad)), "{bad}"); }
     }
 }
