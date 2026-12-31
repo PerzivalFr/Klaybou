@@ -304,7 +304,7 @@ impl Desk {
         (fit(at.0 + self.whole.0 + drift.0), fit(at.1 + self.whole.1 + drift.1), size.0.clamp(1, 32_000), size.1.clamp(1, 32_000))
     }
 
-    fn touch(&self, id: u32, parts: &[Area]) { let parts = if parts.is_empty() { &[(-2, -2, -1, -1)][..] } else { parts }; let _ = self.link.shape_rectangles(shape::SO::SET, shape::SK::INPUT, ClipOrdering::UNSORTED, id, 0, 0, &boxes(parts)); }
+    fn touch(&self, id: u32, parts: &[Area]) { let _ = self.link.shape_rectangles(shape::SO::SET, shape::SK::INPUT, ClipOrdering::UNSORTED, id, 0, 0, &boxes(parts)); }
 
     fn blit(&mut self, id: u32, pixels: &[u8], size: (i32, i32), at: (i32, i32), alpha: u8, dirty: Option<Area>) {
         let solid = !self.composited;
@@ -551,6 +551,7 @@ impl Desk {
         let Some(p) = self.panes.get(&id).filter(|_| self.managed) else { return };
         let _ = self.link.configure_window(id, &ConfigureWindowAux::new().x(p.asked.0).y(p.asked.1));
         if p.kind == Kind::Dialog { return; }
+        self.touch(id, &p.touch);
         let s = self.states();
         for (a, b) in [(s[0], s[3]), (s[1], s[2]), (s[4], 0)] { self.ask_manager(id, self.names._NET_WM_STATE, [1, a, b, 1, 0]); }
     }

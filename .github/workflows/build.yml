@@ -36,7 +36,7 @@ jobs:
       - run: cargo build --release --locked --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl
         working-directory: app
       - run: python3 app/paquets.py dist linux-x64 linux-arm64
-      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox picom imagemagick x11-xserver-utils fonts-noto-core fonts-noto-cjk qemu-user libice6 libsm6 libfontconfig1
+      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox picom imagemagick xdotool x11-xserver-utils fonts-noto-core fonts-noto-cjk qemu-user libice6 libsm6 libfontconfig1
       - name: The programs start
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
@@ -63,17 +63,20 @@ jobs:
           sudo mv /usr/bin/curl /usr/bin/curl.away
           reach
           sudo mv /usr/bin/curl.away /usr/bin/curl
+      - name: Windows, mouse and keyboard
+        run: |
+          printf '%s\n' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > alone.sh
+          printf '%s\n' 'openbox & sleep 1' 'picom --backend xrender & sleep 1' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > managed.sh
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e alone.sh
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e managed.sh
       - name: Screenshots
+        if: always()
         run: |
           mkdir -p shots "$RUNNER_TEMP/data"
           printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/data/settings.txt"
           cat > shots.sh <<'END'
-          klaybou/Klaybou --check bureau
-          klaybou/Klaybou --check bureau-essai
           openbox & sleep 1
           picom --backend xrender & sleep 1
-          klaybou/Klaybou --check bureau
-          klaybou/Klaybou --check bureau-essai
           xsetroot -solid '#3a5f8a'
           chats='chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.'
           shot() {
@@ -92,7 +95,19 @@ jobs:
           shot settings "$chats" reglages 'page 0'
           shot tokens "$chats" tokens
           shot free "$chats" 'mettre spot=Free'
+          printf '%s\n' "$chats" 'attendre 22000' 'rapport' > orders.txt
+          timeout 60 klaybou/Klaybou --data "$RUNNER_TEMP/clicks" --script orders.txt & app=$!
+          sleep 4
+          click() { xdotool mousemove $1 $2; sleep 0.4; xdotool click 1; sleep 1.6; import -window root "shots/click-$3.png"; }
+          click 1332 24 settings
+          click 550 630 mascot
+          click 1297 806 name
+          xdotool key ctrl+a; xdotool type --delay 90 'Zoé 42'; sleep 1; import -window root shots/click-typed.png
+          click 1308 108 later
+          wait $app
+          cat "$RUNNER_TEMP/clicks/settings.txt"
           END
+          mkdir -p "$RUNNER_TEMP/clicks" && cp "$RUNNER_TEMP/data/settings.txt" "$RUNNER_TEMP/clicks/"
           xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e shots.sh
       - name: Music playing in a browser
         run: |
@@ -194,6 +209,38 @@ jobs:
             shot $chip free "$chats" 'mettre spot=Free'
             printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/data/settings.txt"
           done
+      - name: Mouse and keyboard
+        run: |
+          cat > hand.swift <<'END'
+          import CoreGraphics
+          import Foundation
+          let a = CommandLine.arguments
+          func send(_ e: CGEvent?) { e?.post(tap: .cghidEventTap); usleep(90000) }
+          if a[1] == "click" {
+              let at = CGPoint(x: Double(a[2])!, y: Double(a[3])!)
+              for shift in [6.0, 3.0, 0.0] { send(CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: CGPoint(x: at.x + shift, y: at.y), mouseButton: .left)) }
+              usleep(300000)
+              for kind in [CGEventType.leftMouseDown, .leftMouseUp] { send(CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: at, mouseButton: .left)) }
+          } else {
+              for (code, flags) in [(0, CGEventFlags.maskCommand), (6, []), (31, []), (14, []), (49, []), (21, []), (19, [])] as [(CGKeyCode, CGEventFlags)] {
+                  for down in [true, false] { let e = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: down); e?.flags = flags; send(e) }
+              }
+          }
+          END
+          swiftc hand.swift -o hand
+          mkdir -p "$RUNNER_TEMP/clicks"
+          printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/clicks/settings.txt"
+          printf '%s\n' 'chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.' 'attendre 24000' 'rapport' > orders.txt
+          perl -e 'alarm 60; exec @ARGV' arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" --script orders.txt & app=$!
+          sleep 4
+          click() { ./hand click $1 $2; sleep 1.6; screencapture -x "shots/click-$3.png"; }
+          click 884 54 settings
+          click 102 440 mascot
+          click 860 138 later
+          click 849 653 name
+          ./hand type; sleep 1; screencapture -x shots/click-typed.png
+          wait $app
+          cat "$RUNNER_TEMP/clicks/settings.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-macos, path: dist/*.zip }
       - if: always()
