@@ -4,5 +4,5 @@ dist/
 bin/
 obj/
 target/
-windows/assets/
+app/assets/
 extensions/

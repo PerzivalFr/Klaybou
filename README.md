@@ -22,7 +22,7 @@ See who is working, who is done and who needs you, then answer by voice or text.
 
 > Made by a Claude Code user who wanted to keep an eye on their sessions without leaving their game. Independent project, not made, endorsed or supported by Anthropic, OpenAI, Google or Mistral AI. Product names belong to their owners.
 
-**The Windows version was rewritten for 1.5.** Everything shown here is the Windows version. The macOS and Linux version still has the previous interface and follows Claude Code only: see [what works where](#what-works-where).
+**Klaybou was rewritten for 1.5, on Windows, macOS and Linux.** The pictures here were made on Windows. macOS and Linux have the same interface, without voice calls and messages for now: see [what works where](#what-works-where).
 
 ## Which assistants
 
@@ -150,20 +150,21 @@ An extension is a folder of pictures and one `extension.json` file, never a prog
 
 ## What works where
 
-| | Windows | macOS and Linux |
-|---|---|---|
-| Claude Code sessions, tokens, levels, colors and accessories | Yes | Yes |
-| Opening a session in Claude | Yes | Yes |
-| Seeing Claude's questions and permission requests | Yes | Yes |
-| Answering a question, allowing or denying a request | Yes | Linux: with [accessibility on](#linux). macOS: not yet |
-| Voice calls, microphone choice, messages, shared pictures and code | Yes | Not yet |
-| Codex, Gemini and Vibe | Yes | Not yet |
-| Usage limits, other mascots, backdrops, themes, stats card | Yes | Not yet |
-| Updating from the app | Yes | Not yet |
-| Keyboard shortcuts | Yes | Linux: on KDE, for the list and the card. macOS: not yet |
-| Dancing to music | Yes | Linux: yes, browsers included. macOS: Spotify and Music |
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| Claude Code, Codex and Vibe sessions, tokens, levels and trophies | Yes | Yes | Yes |
+| Mascots, backdrops, themes, accessories, stats card | Yes | Yes | Yes |
+| Opening a session in Claude | Yes | Yes | Yes |
+| Seeing Claude's questions and permission requests | Yes | Yes | Yes |
+| Answering a question, allowing or denying a request | Yes | Not yet | With [accessibility on](#linux) |
+| Usage limits of Claude Code and Codex | Yes | Yes | Yes |
+| Gemini, and the limit of Vibe | Yes | Not yet | Not yet |
+| Voice calls, messages, shared pictures and code, requests from Codex | Yes | Not yet | Not yet |
+| Updating from the app | Yes | Opens the page | Opens the page |
+| Keyboard shortcuts | Yes | Not yet | On KDE, for the list and the card |
+| Dancing to music | Yes | Spotify and Music | Yes, browsers included |
 
-The macOS and Linux version starts and passes its automated tests on real machines, but few people have used it day to day yet: reports are welcome.
+The macOS and Linux version starts and passes its automated tests on real machines, but nobody has used it day to day yet: reports are welcome.
 
 ## Install
 
@@ -210,6 +211,8 @@ Your settings and your customized Klaybou are kept. There is no need to uninstal
 - **macOS**: quit Klaybou, then replace `Klaybou.app` in Applications.
 - **Linux**: run `install.sh` again, then open Klaybou.
 
+On macOS and Linux, Klaybou tells you when a new version is out and opens its page.
+
 ## Good to know
 
 On Windows:
@@ -223,7 +226,7 @@ On Windows:
 
 - If you pick a microphone, Klaybou also sets it for the app you call in the Windows volume mixer. Pick the Windows one to undo it.
 - During a call or while sending, the app's window is moved off screen, then put back.
-- The interface follows your computer's language, or the one you pick: English, French, German, Spanish, Italian, Portuguese, Indonesian, Hindi, Japanese, Korean and Chinese. The texts are in `lang` and `windows/lang`: corrections from native speakers are welcome.
+- The interface follows your computer's language, or the one you pick: English, French, German, Spanish, Italian, Portuguese, Indonesian, Hindi, Japanese, Korean and Chinese. The texts are in `lang` and `app/lang`: corrections from native speakers are welcome.
 - "That's all" and "looks good" work in these eleven languages. Klaybou reads them from the call transcript. While the assistant is busy, that transcript can lag; English and French also use Windows speech recognition, which is instant. In any case, a call ends after 30 seconds of silence.
 - The Codex limit is the one written after its last answer. The Vibe one is read in the Vibe app, so its window must be open. Gemini doesn't show its own.
 - The cost in euros or dollars uses fixed public API prices and a fixed exchange rate, both from December 2026, so that Klaybou never has to look them up online. The all-time figure is an estimate.
@@ -234,15 +237,15 @@ Tested on Windows 11, on one screen at 100% scaling, with the Claude app in Fren
 
 ## Privacy
 
-Klaybou sends your sessions, messages and settings to nobody, and has no account and no statistics. On Windows, here is everything that goes online:
+Klaybou sends your sessions, messages and settings to nobody, and has no account and no statistics. Here is everything that goes online:
 
 - **GitHub, for updates**: once a day, and when you click **Check**, it asks whether a new version is out. You can turn the daily check off in **Settings > General**.
 - **GitHub, for extensions**: the catalogue, when you open the Extensions page, and the ones you install.
 - **Your Claude usage**, if you leave **Show the limit** on: Klaybou starts Claude Code, which asks Anthropic with your own sign-in, as its `/usage` command does. It costs no tokens. Klaybou never sees your password or your sign-in.
 
-GitHub sees your IP address, as any website does. The macOS and Linux version only does the first one.
+GitHub sees your IP address, as any website does. macOS and Linux do the same three things.
 
-It reads the session files these tools keep on your computer (`~/.claude`, `~/.codex`, `~/.vibe`), including the transcript of your voice calls, and asks Windows whether music is playing. During calls, Windows speech recognition listens locally for the phrases above.
+It reads the session files these tools keep on your computer (`~/.claude`, `~/.codex`, `~/.vibe`), including the transcript of your voice calls, and asks your system whether music is playing. During calls, on Windows, its speech recognition listens locally for the phrases above.
 
 Settings, token counts with the titles of your sessions, and a short log are stored in `%LOCALAPPDATA%\Klaybou` on Windows, `~/Library/Application Support/Klaybou` on macOS and `~/.config/klaybou` on Linux. The log holds times and call steps, not what you say or write.
 
@@ -251,17 +254,15 @@ Settings, token counts with the titles of your sessions, and a short log are sto
 <details>
 <summary>Build it yourself</summary>
 
-**Windows**: the program is written in [Rust](https://rustup.rs), in `windows`. The script builds the small Codex hook first, then Klaybou.
+Klaybou is written in [Rust](https://rustup.rs), in `app`.
+
+**Windows**: the script builds the small Codex hook first, then Klaybou.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File windows\build.ps1
+powershell -ExecutionPolicy Bypass -File app\build.ps1
 ```
 
-**macOS and Linux**: C# with .NET 10 and [Avalonia](https://avaloniaui.net), in `cross` and `src`. The packages can be built from any system with the .NET SDK and Python 3. Build the macOS app on a Mac, which is needed to sign it.
-
-```sh
-python cross/package.py dotnet dist
-```
+**macOS and Linux**: build it, then make the package with Python 3. `.github/workflows/build.yml` shows the exact commands for each system.
 
 The mascot is modeled and animated by `art/claude3d.py` and `art/scenes.py` (the token levels) in [Blender](https://www.blender.org) 5, and `art/pack.py` turns the rendered frames into the sheets in `art/sprites`. The other mascots have their own script next to it. You only need them to change the characters.
 
@@ -271,4 +272,4 @@ The mascot is modeled and animated by `art/claude3d.py` and `art/scenes.py` (the
 
 [MIT](LICENSE): use it, change it and share it freely, as long as you keep the license text. It comes without any warranty.
 
-The licenses of the libraries used are in [windows/THIRD-PARTY-NOTICES.txt](windows/THIRD-PARTY-NOTICES.txt) and [cross/THIRD-PARTY-NOTICES.txt](cross/THIRD-PARTY-NOTICES.txt).
+The licenses of the libraries used are in [app/THIRD-PARTY-NOTICES.txt](app/THIRD-PARTY-NOTICES.txt) for Windows, and inside the package for macOS and Linux.

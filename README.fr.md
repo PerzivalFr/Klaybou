@@ -22,7 +22,7 @@ Tu vois qui travaille, qui a fini et qui a besoin de toi, et tu réponds à la v
 
 > Fait par un utilisateur de Claude Code qui voulait suivre ses sessions sans quitter son jeu. Projet indépendant : il n'est ni créé, ni approuvé, ni pris en charge par Anthropic, OpenAI, Google ou Mistral AI. Les noms de produits appartiennent à leurs propriétaires.
 
-**La version Windows a été réécrite pour la 1.5.** Tout ce qui est montré ici, c'est la version Windows. Celle de macOS et de Linux a encore l'ancienne interface et ne suit que Claude Code : voir [ce qui marche, et où](#ce-qui-marche-et-où).
+**Klaybou a été réécrit pour la 1.5, sous Windows, macOS et Linux.** Les images viennent de Windows. macOS et Linux ont la même interface, sans les appels ni les messages pour l'instant : voir [ce qui marche, et où](#ce-qui-marche-et-où).
 
 ## Avec quels assistants
 
@@ -150,20 +150,21 @@ Une extension, c'est un dossier d'images et un fichier `extension.json`, jamais 
 
 ## Ce qui marche, et où
 
-| | Windows | macOS et Linux |
-|---|---|---|
-| Sessions Claude Code, tokens, niveaux, couleurs et accessoires | Oui | Oui |
-| Ouvrir une session dans Claude | Oui | Oui |
-| Voir les questions et les demandes d'autorisation de Claude | Oui | Oui |
-| Répondre à une question, autoriser ou refuser une demande | Oui | Linux : avec [l'accessibilité](#linux). macOS : pas encore |
-| Appels, choix du micro, messages, images et code partagés | Oui | Pas encore |
-| Codex, Gemini et Vibe | Oui | Pas encore |
-| Limites d'utilisation, autres mascottes, décors, thèmes, carte des stats | Oui | Pas encore |
-| Mise à jour depuis l'app | Oui | Pas encore |
-| Raccourcis clavier | Oui | Linux : sous KDE, pour la liste et la carte. macOS : pas encore |
-| Danser avec la musique | Oui | Linux : oui, navigateurs compris. macOS : Spotify et Musique |
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| Sessions Claude Code, Codex et Vibe, tokens, niveaux et trophées | Oui | Oui | Oui |
+| Mascottes, décors, thèmes, accessoires, carte des stats | Oui | Oui | Oui |
+| Ouvrir une session dans Claude | Oui | Oui | Oui |
+| Voir les questions et les demandes d'autorisation de Claude | Oui | Oui | Oui |
+| Répondre à une question, autoriser ou refuser une demande | Oui | Pas encore | Avec [l'accessibilité](#linux) |
+| Limites d'utilisation de Claude Code et de Codex | Oui | Oui | Oui |
+| Gemini, et la limite de Vibe | Oui | Pas encore | Pas encore |
+| Appels, messages, images et code partagés, demandes de Codex | Oui | Pas encore | Pas encore |
+| Mise à jour depuis l'app | Oui | Ouvre la page | Ouvre la page |
+| Raccourcis clavier | Oui | Pas encore | Sous KDE, pour la liste et la carte |
+| Danser avec la musique | Oui | Spotify et Musique | Oui, navigateurs compris |
 
-La version macOS et Linux démarre et passe ses tests automatiques sur de vraies machines, mais peu de monde l'a encore utilisée au quotidien : les retours sont les bienvenus.
+La version macOS et Linux démarre et passe ses tests automatiques sur de vraies machines, mais personne ne l'a encore utilisée au quotidien : les retours sont les bienvenus.
 
 ## Installation
 
@@ -210,6 +211,8 @@ Tes réglages et ton Klaybou personnalisé sont gardés. Pas besoin de désinsta
 - **macOS** : quitte Klaybou, puis remplace `Klaybou.app` dans Applications.
 - **Linux** : relance `install.sh`, puis ouvre Klaybou.
 
+Sous macOS et Linux, Klaybou te dit quand une nouvelle version est sortie et ouvre sa page.
+
 ## Bon à savoir
 
 Sous Windows :
@@ -223,7 +226,7 @@ Sous Windows :
 
 - Si tu choisis un micro, Klaybou le règle aussi pour l'app que tu appelles, dans le mélangeur de volume de Windows. Reprends « Celui de Windows » pour l'annuler.
 - Pendant un appel ou un envoi, la fenêtre de l'app est déplacée hors de l'écran, puis remise à sa place.
-- L'interface suit la langue de ton ordinateur, ou celle que tu choisis : français, anglais, allemand, espagnol, italien, portugais, indonésien, hindi, japonais, coréen ou chinois. Les textes sont dans `lang` et `windows/lang` : les corrections de personnes dont c'est la langue sont les bienvenues.
+- L'interface suit la langue de ton ordinateur, ou celle que tu choisis : français, anglais, allemand, espagnol, italien, portugais, indonésien, hindi, japonais, coréen ou chinois. Les textes sont dans `lang` et `app/lang` : les corrections de personnes dont c'est la langue sont les bienvenues.
 - « C'est bon » et « l'image est bonne » marchent dans ces onze langues. Klaybou les lit dans la transcription de l'appel. Quand l'assistant travaille, elle peut arriver en retard ; le français et l'anglais passent aussi par la reconnaissance vocale de Windows, immédiate. Dans tous les cas, l'appel se coupe après 30 secondes de silence.
 - La limite de Codex est celle écrite après sa dernière réponse. Celle de Vibe est lue dans l'app Vibe, dont la fenêtre doit rester ouverte. Gemini n'affiche pas la sienne.
 - Le coût en euros ou en dollars utilise des prix publics et un taux de change fixes, ceux de décembre 2026, pour que Klaybou n'ait pas à aller les chercher sur internet. Depuis le début, c'est une estimation.
@@ -234,15 +237,15 @@ Testé sur Windows 11, avec un seul écran à 100 % et l'app Claude en français
 
 ## Vie privée
 
-Klaybou n'envoie tes sessions, tes messages et tes réglages à personne, et n'a ni compte ni statistiques. Sous Windows, voici tout ce qui passe par internet :
+Klaybou n'envoie tes sessions, tes messages et tes réglages à personne, et n'a ni compte ni statistiques. Voici tout ce qui passe par internet :
 
 - **GitHub, pour les mises à jour** : une fois par jour, et quand tu cliques sur **Vérifier**, il demande si une nouvelle version est sortie. Tu peux couper la vérification du jour dans **Réglages > Général**.
 - **GitHub, pour les extensions** : le catalogue quand tu ouvres la page Extensions, et celles que tu installes.
 - **Ton usage de Claude**, si tu laisses **Montrer la limite** : Klaybou lance Claude Code, qui le demande à Anthropic avec ta propre connexion, comme sa commande `/usage`. Ça ne coûte aucun token. Klaybou ne voit jamais ton mot de passe ni ta connexion.
 
-GitHub voit ton adresse IP, comme n'importe quel site. La version macOS et Linux ne fait que la première.
+GitHub voit ton adresse IP, comme n'importe quel site. macOS et Linux font les trois mêmes choses.
 
-Il lit les fichiers de session que ces outils gardent sur ton ordinateur (`~/.claude`, `~/.codex`, `~/.vibe`), y compris la transcription de tes appels vocaux, et demande à Windows si de la musique est en cours. Pendant un appel, la reconnaissance vocale de Windows écoute en local les phrases ci-dessus.
+Il lit les fichiers de session que ces outils gardent sur ton ordinateur (`~/.claude`, `~/.codex`, `~/.vibe`), y compris la transcription de tes appels vocaux, et demande à ton système si de la musique est en cours. Pendant un appel, sous Windows, sa reconnaissance vocale écoute en local les phrases ci-dessus.
 
 Les réglages, le compte des tokens avec le titre de tes sessions, et un petit journal sont dans `%LOCALAPPDATA%\Klaybou` sous Windows, `~/Library/Application Support/Klaybou` sous macOS et `~/.config/klaybou` sous Linux. Le journal contient les heures et les étapes des appels, pas ce que tu dis ou écris.
 
@@ -251,17 +254,15 @@ Les réglages, le compte des tokens avec le titre de tes sessions, et un petit j
 <details>
 <summary>Le compiler toi-même</summary>
 
-**Windows** : le programme est écrit en [Rust](https://rustup.rs), dans `windows`. Le script construit d'abord le petit hook pour Codex, puis Klaybou.
+Klaybou est écrit en [Rust](https://rustup.rs), dans `app`.
+
+**Windows** : le script construit d'abord le petit hook pour Codex, puis Klaybou.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File windows\build.ps1
+powershell -ExecutionPolicy Bypass -File app\build.ps1
 ```
 
-**macOS et Linux** : en C#, avec .NET 10 et [Avalonia](https://avaloniaui.net), dans `cross` et `src`. Les paquets se construisent depuis n'importe quel système avec le SDK .NET et Python 3. L'app macOS se construit sur un Mac, nécessaire pour la signer.
-
-```sh
-python cross/package.py dotnet dist
-```
+**macOS et Linux** : construis-le, puis fais le paquet avec Python 3. `.github/workflows/build.yml` montre les commandes exactes pour chaque système.
 
 La mascotte est modelée et animée par `art/claude3d.py` et `art/scenes.py` (les niveaux de tokens) dans [Blender](https://www.blender.org) 5, et `art/pack.py` transforme les images en planches dans `art/sprites`. Les autres mascottes ont chacune leur script à côté. Tu n'en as besoin que pour modifier les personnages.
 
@@ -271,4 +272,4 @@ La mascotte est modelée et animée par `art/claude3d.py` et `art/scenes.py` (le
 
 [MIT](LICENSE) : utilise-le, modifie-le et partage-le librement, tant que tu gardes le texte de la licence. Il est fourni sans aucune garantie.
 
-Les licences des bibliothèques utilisées sont dans [windows/THIRD-PARTY-NOTICES.txt](windows/THIRD-PARTY-NOTICES.txt) et [cross/THIRD-PARTY-NOTICES.txt](cross/THIRD-PARTY-NOTICES.txt).
+Les licences des bibliothèques utilisées sont dans [app/THIRD-PARTY-NOTICES.txt](app/THIRD-PARTY-NOTICES.txt) pour Windows, et dans le paquet pour macOS et Linux.
