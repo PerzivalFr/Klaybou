@@ -324,7 +324,7 @@ fn limit(c: &Context, brand: usize, origin: &str) -> Vec<Node> {
 fn claude(c: &mut Context) -> Vec<Node> {
     let mut all = section(c, None, vec![flag(c, "Suivre les sessions", Some("Celles de l'app Claude et du terminal."), "follows"), flag(c, "Répondre depuis Klaybou", Some(if able::talks() { "Questions, autorisations et messages." } else { "Questions et autorisations." }), "answers"), flag(c, "Appels vocaux", Some("Avec la voix de l'app Claude."), "voice")].into_iter().take(if able::talks() { 3 } else if able::answers() { 2 } else { 1 }).collect());
     if !able::talks() && able::answers() { all.push(note(c, "Pour répondre d'ici, quitte l'app Claude et relance-la avec l'accessibilité (voir le README).")); }
-    all.extend(limit(c, 0, "Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte."));
+    all.extend(limit(c, 0, if able::talks() { "Klaybou le demande à Claude Code. S'il n'est pas installé, il le lit dans l'app Claude, si sa fenêtre est ouverte." } else { "Klaybou le demande à Claude Code, qui doit être installé." }));
     all
 }
 

@@ -641,3 +641,4 @@ Ouvre un formulaire sur GitHub.	Öffnet ein Formular auf GitHub.
 Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	Eine Erweiterung enthält nur Bilder. Klaybou lehnt alles andere ab, vor allem Programme.
 « Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	„Zertifiziert“ heißt: Klaybou hat jede Datei geprüft. Die anderen kommen von jemand anderem.
 Tu as déjà toutes les extensions.	Du hast schon alle Erweiterungen.
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou fragt Claude Code, das installiert sein muss.

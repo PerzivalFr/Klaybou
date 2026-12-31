@@ -641,3 +641,4 @@ Tu as toutes les mascottes	マスコットはすべてそろっています
 Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	カタログに応募できます。画像のみで、すべてのファイルを確認します。
 Proposer	応募する
 Ouvre un formulaire sur GitHub.	GitHub のフォームを開きます。
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou は Claude Code に問い合わせます。Claude Code のインストールが必要です。

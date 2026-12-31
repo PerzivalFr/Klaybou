@@ -641,3 +641,4 @@ Ouvre un formulaire sur GitHub.	GitHub पर एक फ़ॉर्म खो�
 Une extension ne contient que des images. Klaybou refuse tout le reste, et surtout les programmes.	एक्सटेंशन में केवल चित्र होते हैं। Klaybou बाकी सब कुछ ठुकरा देता है, खासकर प्रोग्राम।
 « Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“प्रमाणित” का मतलब है कि Klaybou ने हर फ़ाइल जाँची है। बाकी किसी और ने बनाए हैं।
 Tu as déjà toutes les extensions.	आपके पास पहले से सभी एक्सटेंशन हैं।
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou यह Claude Code से पूछता है, जो इंस्टॉल होना चाहिए।

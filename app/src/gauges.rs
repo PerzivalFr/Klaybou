@@ -116,7 +116,7 @@ fn meter(g: &Gauge, blocked: bool, c: &Context) -> Node {
 
 pub fn board(all: &[Limit], c: &mut Context) -> Node {
     let look = c.look;
-    let present = [true, crate::codex::present(), false, crate::vibe::present()];
+    let present = [true, crate::codex::present(), false, crate::able::talks() && crate::vibe::present()];
     let mut tiles = Vec::new();
     for b in FOLLOWED.into_iter().filter(|b| present[*b] || all.iter().any(|l| l.brand as usize == *b)) {
         let found = all.iter().find(|l| l.brand as usize == b);
@@ -125,7 +125,7 @@ pub fn board(all: &[Limit], c: &mut Context) -> Node {
         let mut inside = vec![El::row(top)];
         match found {
             Some(l) => inside.extend(l.gauges.iter().map(|g| meter(g, l.blocked.is_some_and(|b| b.1 == g.span), c))),
-            None => inside.push(El::text(if c.settings.yes(key(b, "")) { c.say.with("Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.", &[NAMES[b]]) } else { c.say.with("Coupé dans les réglages de {0}.", &[NAMES[b]]) }, Font { wraps: true, ..Font::text(13.5) }, look.muted).margin(0.0, 14.0, 0.0, 0.0)),
+            None => inside.push(El::text(if c.settings.yes(key(b, "")) && b == 0 && !crate::able::talks() { c.say.it("Klaybou le demande à Claude Code, qui doit être installé.").into() } else if c.settings.yes(key(b, "")) { c.say.with("Rien à lire pour l'instant. Ouvre {0} et garde sa fenêtre ouverte.", &[NAMES[b]]) } else { c.say.with("Coupé dans les réglages de {0}.", &[NAMES[b]]) }, Font { wraps: true, ..Font::text(13.5) }, look.muted).margin(0.0, 14.0, 0.0, 0.0)),
         }
         tiles.push(El::column(inside).pad(20.0, 18.0, 20.0, 20.0).bg(look.raised).round(look.corner(14.0)).margin(if tiles.is_empty() { 0.0 } else { 14.0 }, 0.0, 0.0, 0.0).grow());
     }

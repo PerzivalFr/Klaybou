@@ -637,3 +637,4 @@ Tu as toutes les mascottes	You have every mascot
 Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	Submit yours for the catalogue. Pictures only, and every file is checked.
 Proposer	Submit
 Ouvre un formulaire sur GitHub.	Opens a form on GitHub.
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou asks Claude Code, which must be installed.

@@ -1041,6 +1041,7 @@ fn obey(app: &mut App, order: &str, rest: &str) {
             }
             app.render();
         }
+        "poser" => app.act(Act::Fetch(rest.into(), true), i),
         "maj" => app.act(if rest == "chercher" { Act::CheckUpdate } else { Act::GetUpdate }, i),
         "discret" => app.act(Act::Quiet(rest != "non"), None),
         "partage-direct" => app.act(Act::Share, i),

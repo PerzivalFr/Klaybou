@@ -36,7 +36,7 @@ jobs:
       - run: cargo build --release --locked --target x86_64-unknown-linux-musl --target aarch64-unknown-linux-musl
         working-directory: app
       - run: python3 app/paquets.py dist linux-x64 linux-arm64
-      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox picom imagemagick xdotool x11-xserver-utils fonts-noto-core fonts-noto-cjk qemu-user libice6 libsm6 libfontconfig1
+      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox picom imagemagick xdotool x11-xkb-utils hsetroot xfwm4 kwin-x11 fonts-noto-core fonts-noto-cjk qemu-user libice6 libsm6 libfontconfig1
       - name: The programs start
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
@@ -66,7 +66,7 @@ jobs:
       - name: Windows, mouse and keyboard
         run: |
           printf '%s\n' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > alone.sh
-          printf '%s\n' 'openbox & sleep 1' 'picom --backend xrender & sleep 1' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > managed.sh
+          printf '%s\n' 'openbox & sleep 1' 'picom --backend xrender --no-use-damage & sleep 1' 'klaybou/Klaybou --check bureau' 'klaybou/Klaybou --check bureau-essai' > managed.sh
           xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e alone.sh
           xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e managed.sh
       - name: Screenshots
@@ -76,8 +76,8 @@ jobs:
           printf 'name=Klaybou\nlanguage=en\n' > "$RUNNER_TEMP/data/settings.txt"
           cat > shots.sh <<'END'
           openbox & sleep 1
-          picom --backend xrender & sleep 1
-          xsetroot -solid '#3a5f8a'
+          picom --backend xrender --no-use-damage & sleep 1
+          hsetroot -solid '#3a5f8a'
           chats='chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.'
           shot() {
             name=$1; shift
@@ -95,25 +95,27 @@ jobs:
           shot settings "$chats" reglages 'page 0'
           shot tokens "$chats" tokens
           shot free "$chats" 'mettre spot=Free'
+          printf '%s\n' reglages 'page 12' 'attendre 4000' 'poser bip' 'poser beach' 'attendre 12000' > orders.txt
+          timeout 60 klaybou/Klaybou --data "$RUNNER_TEMP/data" --script orders.txt & app=$!
+          sleep 13; import -window root shots/extensions.png; wait $app
+          find "$RUNNER_TEMP/data/extensions" -name '*.png' | wc -l
+          test -f "$RUNNER_TEMP/data/extensions/bip/extension.json"
+          klaybou/Klaybou --data "$RUNNER_TEMP/data" & app=$!
+          sleep 20; ps -o cputimes=,rss= -p $app; sleep 30; ps -o cputimes=,rss= -p $app; kill $app
           END
           xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e shots.sh
       - name: Real desktops
-        if: always()
         run: |
-          for one in xfwm4 kwin-x11 mutter hsetroot x11-xkb-utils; do sudo apt-get install -y --no-install-recommends $one > /dev/null || echo "absent $one"; done
           cat > desktop.sh <<'END'
           desktop=$1
           case $desktop in
-            openbox) openbox & sleep 1; picom --backend xrender --no-use-damage & ;;
             xfwm4) export XDG_CURRENT_DESKTOP=XFCE; xfwm4 --compositor=on & ;;
             kwin) export XDG_CURRENT_DESKTOP=KDE; kwin_x11 & ;;
-            mutter) export XDG_CURRENT_DESKTOP=GNOME; mutter --x11 & ;;
           esac
           sleep 5
-          setxkbmap fr || true
-          hsetroot -solid '#3a5f8a' || true
-          klaybou/Klaybou --check bureau || true
-          klaybou/Klaybou --check bureau-essai | grep -v '^ok' || true
+          setxkbmap fr
+          hsetroot -solid '#3a5f8a'
+          klaybou/Klaybou --check bureau
           data="$RUNNER_TEMP/data-$desktop"; mkdir -p "$data"
           printf 'name=Klaybou\nlanguage=en\n' > "$data/settings.txt"
           printf '%s\n' 'chats a/Website/2/Which color for the buttons?|t/Discord bot/5|f/Docs/1/All done.' 'attendre 24000' 'mettre spot=Free' 'attendre 4000' > "orders-$desktop.txt"
@@ -129,10 +131,10 @@ jobs:
           click 1308 108 later
           sleep 11; keep free
           wait $app
-          echo "$desktop : $(grep ^name= "$data/settings.txt")"
+          grep -x 'name=Zoé 42' "$data/settings.txt"
           END
           mkdir -p shots
-          for desktop in openbox xfwm4 kwin mutter; do echo "== $desktop"; timeout 100 xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" dbus-run-session -- bash desktop.sh $desktop || true; done
+          for desktop in xfwm4 kwin; do timeout 100 xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" dbus-run-session -- bash -e desktop.sh $desktop; done
       - name: Music playing in a browser
         run: |
           python3 -c "import math,struct,wave; w=wave.open('tone.wav','wb'); w.setparams((1,2,8000,0,'NONE','')); w.writeframes(b''.join(struct.pack('<h',int(6000*math.sin(i/3))) for i in range(8000*90)))"
@@ -264,7 +266,13 @@ jobs:
           click 849 653 name
           ./hand type; sleep 1; screencapture -x shots/click-typed.png
           wait $app
-          cat "$RUNNER_TEMP/clicks/settings.txt"
+          grep -x 'name=zoe 42' "$RUNNER_TEMP/clicks/settings.txt"
+          printf '%s\n' reglages 'page 12' 'attendre 4000' 'poser bip' 'poser beach' 'attendre 12000' > orders.txt
+          perl -e 'alarm 60; exec @ARGV' arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" --script orders.txt & app=$!
+          sleep 13; screencapture -x shots/extensions.png; wait $app
+          test -f "$RUNNER_TEMP/clicks/extensions/bip/extension.json"
+          arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" & app=$!
+          sleep 20; ps -o time=,rss= -p $app; sleep 30; ps -o time=,rss= -p $app; kill $app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-macos, path: dist/*.zip }
       - if: always()

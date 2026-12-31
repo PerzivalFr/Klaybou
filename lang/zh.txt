@@ -641,3 +641,4 @@ Tu as toutes les mascottes	你已拥有所有吉祥物
 Propose ta création pour le catalogue. Des images seulement, et chaque fichier est vérifié.	把你的扩展投稿到目录。只能包含图片，每个文件都会检查。
 Proposer	投稿
 Ouvre un formulaire sur GitHub.	在 GitHub 上打开表单。
+Klaybou le demande à Claude Code, qui doit être installé.	Klaybou 会向 Claude Code 查询，需要先安装 Claude Code。
