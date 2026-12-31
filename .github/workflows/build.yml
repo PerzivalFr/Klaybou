@@ -95,9 +95,9 @@ jobs:
           shot settings "$chats" reglages 'page 0'
           shot tokens "$chats" tokens
           shot free "$chats" 'mettre spot=Free'
-          printf '%s\n' reglages 'page 12' 'attendre 4000' 'poser bip' 'poser beach' 'attendre 12000' > orders.txt
+          printf '%s\n' reglages 'page 12' 'attendre 15000' 'poser bip' 'poser beach' 'attendre 15000' > orders.txt
           timeout 60 klaybou/Klaybou --data "$RUNNER_TEMP/data" --catalogue https://github.com/PerzivalFr/Klaybou/releases/download/extensions/ --script orders.txt & app=$!
-          sleep 13; import -window root shots/extensions.png; wait $app
+          sleep 28; import -window root shots/extensions.png; wait $app
           find "$RUNNER_TEMP/data/extensions" -name '*.png' | wc -l
           test -f "$RUNNER_TEMP/data/extensions/bip/extension.json"
           klaybou/Klaybou --data "$RUNNER_TEMP/data" & app=$!
@@ -267,9 +267,9 @@ jobs:
           ./hand type; sleep 1; screencapture -x shots/click-typed.png
           wait $app
           grep -x 'name=zoe 42' "$RUNNER_TEMP/clicks/settings.txt"
-          printf '%s\n' reglages 'page 12' 'attendre 4000' 'poser bip' 'poser beach' 'attendre 12000' > orders.txt
+          printf '%s\n' reglages 'page 12' 'attendre 15000' 'poser bip' 'poser beach' 'attendre 15000' > orders.txt
           perl -e 'alarm 60; exec @ARGV' arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" --catalogue https://github.com/PerzivalFr/Klaybou/releases/download/extensions/ --script orders.txt & app=$!
-          sleep 13; screencapture -x shots/extensions.png; wait $app
+          sleep 28; screencapture -x shots/extensions.png; wait $app
           test -f "$RUNNER_TEMP/clicks/extensions/bip/extension.json"
           arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" & app=$!
           sleep 20; ps -o time=,rss= -p $app; sleep 30; ps -o time=,rss= -p $app; kill $app
