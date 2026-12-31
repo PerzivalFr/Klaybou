@@ -143,8 +143,6 @@ En bas à droite	右下
 Quand le lancer ?	什么时候启动？
 Quand j'allume mon ordinateur	打开电脑时
 Il est là dès que ta session s'ouvre.	登录后马上出现。
-Quand j'ouvre Claude	打开 Claude 时
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	随 Claude 应用出现，退出时消失。
 Seulement quand je l'ouvre	只在我打开时
 Il ne se lance jamais tout seul.	它从不自己启动。
 Danser avec la musique	随音乐跳舞
@@ -325,7 +323,6 @@ Gardien des portails	传送门守护者
 Créateur de mondes	造世者
 Dieu des tokens	词元之神
 Installer Klaybou	安装 Klaybou
-Tes sessions Claude Code, sans quitter ton jeu.	不离开游戏，也能查看 Claude Code 会话。
 Installer	安装
 Juste l'essayer	先试试
 Remplacer	替换
@@ -642,3 +639,15 @@ Propose ta création pour le catalogue. Des images seulement, et chaque fichier 
 Proposer	投稿
 Ouvre un formulaire sur GitHub.	在 GitHub 上打开表单。
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou 会向 Claude Code 查询，需要先安装 Claude Code。
+Tes assistants de code, sans quitter ton jeu.	你的编程助手，无需离开游戏。
+Qui suivre ?	要关注哪些？
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	暂时没有找到。安装后，Klaybou 会自动关注。
+Quand j'ouvre un assistant	打开助手时
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	它随其中任意一个出现，并在你退出它们后消失。
+Où l'installer ?	安装到哪里？
+Changer	更改
+Choisis où installer Klaybou	选择 Klaybou 的安装位置
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	Klaybou 无法安装到此文件夹，请选择其他文件夹。
+Klaybou reste dans la barre, sans personnage.	Klaybou 留在栏中，不显示角色。
+Désinstaller Klaybou	卸载 Klaybou
+Supprime le programme, tes réglages et les mascottes téléchargées.	删除程序、你的设置和已下载的吉祥物。

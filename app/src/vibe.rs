@@ -7,6 +7,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
+pub const PROCESS: &str = "vibe";
 const SHOWN: f64 = 30.0 * 60.0;
 const TAIL: u64 = 4 << 20;
 

@@ -145,6 +145,10 @@ pub fn destroy(window: Window) {
     calm(|mtm| {
         let gone = PANES.with(|p| { let mut p = p.borrow_mut(); p.iter().position(|p| p.id == window).map(|i| p.remove(i)) });
         for held in [&OVER, &PRESSED, &CAPTURED] { if held.get() == window { held.set(0); } }
+        if let Some(p) = &gone {
+            if let Some(under) = p.window.parentWindow() { under.removeChildWindow(&p.window); }
+            for child in p.window.childWindows().into_iter().flatten() { p.window.removeChildWindow(&child); }
+        }
         if let Some(p) = gone { p.window.close(); if p.kind == Kind::Dialog && p.shown.get() { step_aside(mtm); } }
     });
 }
@@ -163,6 +167,10 @@ pub fn present(window: Window, focus: bool) {
         }
         p.raise();
     });
+}
+
+pub fn above(window: Window, parent: Window) {
+    calm(|_| if let (Some(child), Some(under)) = (pane(window), pane(parent)) { unsafe { under.window.addChildWindow_ordered(&child.window, NSWindowOrderingMode::Above); } });
 }
 
 pub fn focus(window: Window) { present(window, true); }

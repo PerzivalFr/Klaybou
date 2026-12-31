@@ -30,7 +30,7 @@ type Dirty = Option<(i32, i32, i32, i32)>;
 macro_rules! context { ($a:expr, $zoom:expr, $newer:expr) => { $crate::act::Context { settings: &$a.settings, look: &$a.look, say: &$a.say, gfx: &$a.gfx, zoom: $zoom, logos: &mut $a.logos, gallery: None, hears: $a.hears, newer: $newer } } }
 pub(crate) use context;
 
-pub enum News { RecapStep(u32), Recaps(Vec<crate::recap::Recap>), Limits(Vec<crate::limits::Limit>, Vec<crate::limits::Notice>), Catalogue(Option<Vec<Offer>>), Step(String, u32), Arrived(String, String, std::result::Result<(), &'static str>), Render, Saved(bool, Option<std::path::PathBuf>), Picked, Items(String, Vec<Arc<crate::feed::Shared>>), Music(bool), Open(bool), Hears(bool), Trust(String), Sessions(Vec<Session>), Today(Today), Percent(u32), Books(Box<Books>), Extensions(Vec<ext::Extension>), Certified(Vec<String>), Picture }
+pub enum News { RecapStep(u32), Recaps(Vec<crate::recap::Recap>), Limits(Vec<crate::limits::Limit>, Vec<crate::limits::Notice>), Catalogue(Option<Vec<Offer>>), Step(String, u32), Arrived(String, String, std::result::Result<(), &'static str>), Render, Saved(bool, Option<std::path::PathBuf>), Picked, Items(String, Vec<Arc<crate::feed::Shared>>), Music(bool), Open(bool), Hears(bool), Trust(String), Sessions(Vec<Session>), Today(Today), Percent(u32), Books(Box<Books>), Extensions(Vec<ext::Extension>), Certified(Vec<String>), Picture, Place(std::path::PathBuf) }
 
 pub struct App {
     pub gfx: Gfx,
@@ -336,24 +336,25 @@ impl App {
         self.asked = Some(kind);
         let hero = if kind == prompt::Asked::Install { 220.0 } else { 120.0 };
         let sprites = Sprites::new(Wardrobe::of(&self.settings), (hero * self.dpi).ceil() as usize);
-        let page = Page::Prompt(prompt::State { kind, launch: "Windows", text: self.say.it(text).into() });
+        let page = Page::Prompt(prompt::State::new(kind, self.say.it(text)));
         let Ok(dialog) = Dialog::new(&self.gfx, window, page, size, at, self.dpi, sprites, self.settings.flat, Gallery::new(|| {})) else { return };
         self.dialogs.push(dialog);
         self.rebuild_one(self.dialogs.len() - 1);
         self.reveal();
         self.paint(0.0);
         desk::present(window, self.shift == 0);
+        if let Some(d) = self.dialogs.iter().rev().find(|d| !matches!(d.page, Page::Prompt(_))) { desk::above(window, d.window); }
     }
 
     fn settle(&mut self, i: usize, yes: bool) {
         let Page::Prompt(p) = &self.dialogs[i].page else { return };
-        let (kind, launch) = (p.kind, p.launch);
+        let (kind, chosen) = (p.kind, p.chosen());
         self.asked = None;
         self.close(i);
         use prompt::Asked::*;
         match (kind, yes) {
-            (Install, true) => { self.settings = self.settings.with(&[("launch", launch.into())]); self.settings.save(); self.put_in_place(); }
-            (Install, false) => { self.settings.save(); self.begin(); }
+            (Install, true) => { self.settings = self.settings.with(&chosen); self.settings.save(); self.put_in_place(); }
+            (Install, false) => { let tried: Vec<_> = chosen.into_iter().filter(|c| c.0 != "launch" && c.0 != "installed").collect(); self.apply(&tried); self.begin(); }
             (Replace | Older, true) => self.put_in_place(),
             (Replace, false) => self.quits = true,
             (Older, false) => self.begin(),
@@ -529,6 +530,7 @@ impl App {
             Act::Propose => browse("https://github.com/PerzivalFr/Klaybou/issues/new?template=extension.yml"),
             Act::Folder => { let place = folder().join("extensions"); let _ = std::fs::create_dir_all(&place); browse(&place.display().to_string()); }
             Act::Remove(id, true) => { self.remove(&id); return; }
+            Act::Uninstall => { self.ask_to_leave(); return; }
             Act::Browse => self.browse_shop(),
             Act::Fetch(id, wanted) => self.fetch(&id, wanted),
             Act::FetchAll => for id in self.extensions.iter().filter(|e| self.shop.newer(e).is_some()).map(|e| e.id.clone()).collect::<Vec<_>>() { self.fetch(&id, true); },
@@ -547,6 +549,12 @@ impl App {
                     (Page::Settings(p), Act::Hook(on)) => { if on { p.refused = !gate::install(); if !p.refused { browse("codex://settings/hooks"); } } else { gate::remove(); p.trust.clear(); } p.linked = gate::installed(); }
                     (_, Act::Focus(id)) => d.focus = id,
                     (Page::Prompt(p), Act::Start(when)) => p.launch = when,
+                    (Page::Prompt(p), Act::Follow(n)) => p.follows[n] = !p.follows[n],
+                    (Page::Prompt(p), Act::ShowMascot(on)) => p.mascot = on,
+                    (Page::Prompt(p), Act::ChoosePlace) => if !win::tested() {
+                        let (tell, bell, from, title, owner) = (self.tell.clone(), self.bell, p.place.clone(), self.say.it("Choisis où installer Klaybou").to_string(), win::handle(d.window));
+                        std::thread::spawn(move || if let Some(place) = setup::choose(owner, &title, &from) { let _ = tell.send(News::Place(place)); ring(bell); });
+                    },
                     (Page::Prompt(_), Act::Reply(yes)) => { self.settle(i, yes); return; }
                     (Page::Tokens(p), Act::Sharing(on)) => { p.sharing = on; p.ceilings = false; p.notice.clear(); p.slot = None; let stats = p.stats; self.preview(i); if on && stats { self.recap(i); } }
                     (Page::Tokens(p), Act::CopyShare) => { let ok = p.preview.as_ref().is_some_and(|x| share::copy(x)); self.notice(if ok { "Copiée. Colle-la où tu veux." } else { "La copie n'a pas marché. Réessaie." }); }
@@ -669,6 +677,7 @@ impl App {
                 if let Page::Tokens(p) = &mut self.dialogs[i].page { if p.slot != slot { p.slot = slot; self.rebuild_one(i); } }
             }
             0x02A3 => { self.dialogs[i].hover(None); self.point(None, (0, 0), 1.0); if let Page::Tokens(p) = &mut self.dialogs[i].page { if p.slot.take().is_some() { self.rebuild_one(i); } } }
+            WM_LBUTTONDOWN if self.asked.is_some() && !matches!(self.dialogs[i].page, Page::Prompt(_)) => if let Some(d) = self.dialogs.iter().find(|d| matches!(d.page, Page::Prompt(_))) { desk::focus(d.window); },
             WM_LBUTTONDOWN => {
                 self.point(None, (0, 0), 1.0);
                 desk::capture(window);
@@ -701,6 +710,8 @@ impl App {
         }
     }
 
+    fn ask_to_leave(&mut self) { if self.asked.is_none() { self.ask_first(prompt::Asked::Uninstall, "Désinstaller Klaybou ? Tes réglages seront supprimés aussi."); } }
+
     fn called(&mut self, message: u32) {
         if message == WM_LBUTTONDBLCLK { self.open(true); return; }
         if message != WM_RBUTTONUP { return; }
@@ -711,7 +722,7 @@ impl App {
             3 => self.guide(),
             4 => self.start_demo(),
             5 => { let on = !self.settings.yes("quiet"); self.act(Act::Quiet(on), None); }
-            7 => if self.asked.is_none() { self.ask_first(prompt::Asked::Uninstall, "Désinstaller Klaybou ? Tes réglages seront supprimés aussi."); },
+            7 => self.ask_to_leave(),
             8 => self.quits = true,
             _ => {}
         }
@@ -819,6 +830,7 @@ impl App {
             match news {
                 News::Saved(stats, file) => { for d in &mut self.dialogs { if let Page::Tokens(p) = &mut d.page { p.making = false; } } self.notice_on(stats, match file { None => "L'enregistrement n'a pas marché. Réessaie.", Some(f) if share::copy_file(&f) => "GIF copié et enregistré dans tes images. Colle-le où tu veux.", _ => "Enregistrée dans tes images." }); rebuild = true; }
                 News::Render => { render = true; rebuild = true; }
+                News::Place(place) => for d in &mut self.dialogs { if let Page::Prompt(p) = &mut d.page { p.refused = !setup::fits(&place); if !p.refused { p.place = place.clone(); } rebuild = true; } },
                 News::Picked => { self.picked_up(); render = true; }
                 News::Items(id, fresh) => { self.show(&id, fresh); render = true; }
                 News::Music(on) => { render |= self.view.music != on; self.view.music = on; }
@@ -916,7 +928,7 @@ pub fn run() -> Result<()> {
             let s = watched.read().unwrap().with(&[]);
             if spoken != s.language { capture = Say::new(&s.language).it("Capture d'écran").into(); spoken = s.language.clone(); }
             if !win::tested() { win::rescue(claude_app::main_window()); win::rescue(codex_app::main_window()); }
-            let _ = told.send(News::Open(s.raw("launch") != "Claude" || claude_app::is_open()));
+            let _ = told.send(News::Open(s.raw("launch") != "Claude" || crate::assistants::one_is_open(&s)));
             if told.send(News::Sessions(reader.read(&s))).is_err() { return; }
             let fresh = fed.lock().unwrap().as_mut().map(|f| { let again = told.clone(); (f.session.clone(), f.poll(&capture, &move || { let _ = again.send(News::Render); ring(bell_at); })) });
             if let Some((id, items)) = fresh.filter(|f| !f.1.is_empty()) { let _ = told.send(News::Items(id, items)); }
@@ -1019,6 +1031,7 @@ fn obey(app: &mut App, order: &str, rest: &str) {
     let told = move |fr: &'static str, en: &'static str| if french { fr } else { en };
     let i = app.dialogs.len().checked_sub(1);
     match order {
+        "dossier" => { let _ = app.tell.send(News::Place(rest.into())); ring(app.bell); }
         "demander" => app.ask_first(match rest { "installer" => prompt::Asked::Install, "remplacer" => prompt::Asked::Replace, _ => prompt::Asked::Uninstall }, "Klaybou est déjà lancé. Le remplacer par cette version ? Tes réglages sont gardés."),
         "partager" => app.act(match rest { "copier" => Act::CopyShare, "garder" => Act::SaveShare, "gif" => Act::MakeGif, _ => Act::Sharing(rest != "non") }, i),
         "ouvrir" => { app.view.expanded = true; app.view.touched = now() + 1e6; app.render(); }

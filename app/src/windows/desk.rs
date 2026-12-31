@@ -76,6 +76,8 @@ pub fn destroy(window: Window) { unsafe { let _ = DestroyWindow(window); } }
 
 pub fn show(window: Window, on: bool) { unsafe { let _ = ShowWindow(window, if on { SW_SHOWNOACTIVATE } else { SW_HIDE }); } }
 
+pub fn above(_window: Window, _parent: Window) {}
+
 pub fn present(window: Window, focus: bool) { unsafe { let _ = ShowWindow(window, if focus { SW_SHOWNORMAL } else { SW_SHOWNOACTIVATE }); if focus { let _ = SetForegroundWindow(window); } } }
 
 pub fn focus(window: Window) { unsafe { let _ = SetForegroundWindow(window); } }

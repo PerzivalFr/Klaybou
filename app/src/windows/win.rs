@@ -84,6 +84,8 @@ pub fn windows() -> Vec<Handle> { let mut all: Vec<Handle> = Vec::new(); unsafe 
 
 pub fn windows_of(pids: &HashSet<u32>, shown: bool) -> Vec<Handle> { if pids.is_empty() { return Vec::new(); } windows().into_iter().filter(|h| pids.contains(&owner(*h)) && visible(*h) == shown).collect() }
 
+pub fn has_window(process: &str) -> bool { !windows_of(&pids(process), true).is_empty() }
+
 pub fn activate(h: Handle) {
     unsafe {
         let _ = SetForegroundWindow(raw(h));

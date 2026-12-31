@@ -124,7 +124,7 @@ impl Settings {
         Settings::from(raw)
     }
 
-    pub fn defaults(&self) -> Settings { Settings::from(self.raw.iter().filter(|(k, _)| k.starts_with("key-") || *k == "launch" || *k == "guided").map(|(k, v)| (k.clone(), v.clone())).chain([("name".to_string(), "Klaybou".to_string())]).collect()) }
+    pub fn defaults(&self) -> Settings { Settings::from(self.raw.iter().filter(|(k, _)| k.starts_with("key-") || *k == "launch" || *k == "guided" || *k == "installed").map(|(k, v)| (k.clone(), v.clone())).chain([("name".to_string(), "Klaybou".to_string())]).collect()) }
 
     pub fn save(&self) {
         let line = |k: &str, v: &str| format!("{k}={}{END}", if v.is_empty() && USUALLY.contains(&k) { "yes" } else { v });

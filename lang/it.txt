@@ -143,8 +143,6 @@ En bas à droite	In basso a destra
 Quand le lancer ?	Quando si avvia?
 Quand j'allume mon ordinateur	Quando accendo il computer
 Il est là dès que ta session s'ouvre.	È lì appena accedi.
-Quand j'ouvre Claude	Quando apro Claude
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Appare con l'app Claude e se ne va quando la chiudi.
 Seulement quand je l'ouvre	Solo quando lo apro io
 Il ne se lance jamais tout seul.	Non parte mai da solo.
 Danser avec la musique	Balla con la musica
@@ -325,7 +323,6 @@ Gardien des portails	Guardiano dei portali
 Créateur de mondes	Creatore di mondi
 Dieu des tokens	Dio dei token
 Installer Klaybou	Installa Klaybou
-Tes sessions Claude Code, sans quitter ton jeu.	Le tue sessioni di Claude Code, senza uscire dal gioco.
 Installer	Installa
 Juste l'essayer	Solo una prova
 Remplacer	Sostituisci
@@ -642,3 +639,15 @@ Une extension ne contient que des images. Klaybou refuse tout le reste, et surto
 « Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	«Certificata» vuol dire che Klaybou ha controllato ogni file. Le altre vengono da qualcun altro.
 Tu as déjà toutes les extensions.	Hai già tutte le estensioni.
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou lo chiede a Claude Code, che deve essere installato.
+Tes assistants de code, sans quitter ton jeu.	I tuoi assistenti di codice, senza lasciare il gioco.
+Qui suivre ?	Quali seguire?
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	Per ora non ne trovo nessuno. Klaybou li seguirà appena ne installi uno.
+Quand j'ouvre un assistant	Quando apro un assistente
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	Appare con uno di loro e sparisce quando li chiudi.
+Où l'installer ?	Dove installarlo?
+Changer	Cambia
+Choisis où installer Klaybou	Scegli dove installare Klaybou
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	Klaybou non può essere installato in questa cartella. Scegline un'altra.
+Klaybou reste dans la barre, sans personnage.	Klaybou resta nella barra, senza personaggio.
+Désinstaller Klaybou	Disinstalla Klaybou
+Supprime le programme, tes réglages et les mascottes téléchargées.	Rimuove il programma, le tue impostazioni e le mascotte scaricate.

@@ -72,6 +72,10 @@ pub enum Act {
     MakeGif,
     Reply(bool),
     Start(&'static str),
+    Follow(usize),
+    ShowMascot(bool),
+    ChoosePlace,
+    Uninstall,
 }
 
 pub fn set(key: &'static str, value: impl Into<String>) -> Act { Act::Set(vec![(key, value.into())]) }

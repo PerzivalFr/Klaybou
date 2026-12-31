@@ -2,7 +2,7 @@ use crate::settings::{folder, user};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-const OWN: [&str; 13] = ["settings.txt", "settings.bak", "settings.txt.new", "overlay.log", "overlay.old.log", "sessions.dat", "sessions.dat.tmp", "codex.dat", "codex.dat.tmp", "carnet.json", "limites.json", "limites.json.new", "running"];
+const OWN: [&str; 14] = ["klaybou.lock", "settings.txt", "settings.bak", "settings.txt.new", "overlay.log", "overlay.old.log", "sessions.dat", "sessions.dat.tmp", "codex.dat", "codex.dat.tmp", "carnet.json", "limites.json", "limites.json.new", "running"];
 
 fn running() -> Option<PathBuf> {
     let program = std::env::current_exe().ok()?;
@@ -60,6 +60,9 @@ pub fn follow_launch(launch: String) {
     std::thread::spawn(move || { let _one = ONE.lock(); let _ = follow(!launch.is_empty() && launch != "Never"); });
 }
 
+pub fn usual() -> PathBuf { PathBuf::new() }
+pub fn fits(_place: &Path) -> bool { false }
+pub fn choose(_owner: crate::win::Handle, _title: &str, _from: &Path) -> Option<PathBuf> { None }
 pub fn has_older_copy() -> bool { false }
 pub fn is_installed() -> bool { true }
 pub fn install() -> std::result::Result<(), String> { Ok(()) }
@@ -82,6 +85,7 @@ fn remove_program(program: &Path) {
 pub fn uninstall(_mic: bool) {
     if crate::win::aside() { return; }
     crate::gate::remove();
+    crate::ext::leave();
     let data = folder();
     remove([startup(), data.join(crate::audio::CHIME)]);
     remove(OWN.map(|f| data.join(f)));

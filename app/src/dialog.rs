@@ -54,7 +54,7 @@ impl Dialog {
     pub fn build(&mut self, c: &mut Context) {
         let r = self.inner();
         let mut c = Context { settings: c.settings, look: c.look, say: c.say, gfx: c.gfx, zoom: c.zoom, logos: c.logos, gallery: Some(&mut self.gallery), hears: c.hears, newer: c.newer };
-        self.tree = match &self.page { Page::Settings(s) => pages::build(s, &mut c), Page::Tokens(s) => tokens::build(s, &mut c, r.w, r.h), Page::Prompt(s) => prompt::build(s, &c) };
+        self.tree = match &self.page { Page::Settings(s) => pages::build(s, &mut c), Page::Tokens(s) => tokens::build(s, &mut c, r.w, r.h), Page::Prompt(s) => prompt::build(s, &mut c) };
         if matches!(self.page, Page::Prompt(_)) {
             let (w, h) = self.tree.measure(c.gfx, 900.0);
             let size = (w + 2.0 * MARGIN, h + 2.0 * MARGIN);

@@ -21,6 +21,11 @@ jobs:
         shell: bash
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-windows, path: Klaybou.exe }
+      - name: Installing, replacing 1.4.4 and uninstalling
+        run: powershell -ExecutionPolicy Bypass -File .github/try-install.ps1 "$PWD\Klaybou.exe" "$PWD\shots"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: shots-windows, path: shots/*.png, if-no-files-found: ignore }
 
   linux:
     runs-on: ubuntu-latest
@@ -173,8 +178,18 @@ jobs:
           cat ~/.config/klaybou/settings.txt
           for kept in name=Bob color=#12AB9F hat=santa face=moustache hand=mug launch=Windows guided=yes updates=yes; do grep -qx "$kept" ~/.config/klaybou/settings.txt; done
           grep -qx "Exec=\"$HOME/.local/bin/klaybou\"" ~/.config/autostart/klaybou.desktop
+          sed -i 's/^guided=.*/guided=no/; s/^language=.*//' ~/.config/klaybou/settings.txt; echo language=en >> ~/.config/klaybou/settings.txt
+          openbox & sleep 1
+          ~/.local/bin/klaybou & sleep 6
+          click() { xdotool mousemove $1 $2; sleep 0.4; xdotool click 1; sleep 2; import -window root "shots/uninstall-$3.png"; }
+          click 587 270 general
+          click 1325 691 asked
+          click 1137 583 done
+          sleep 2
+          if pgrep -x klaybou; then exit 1; fi
+          for gone in ~/.local/bin/klaybou ~/.config/autostart/klaybou.desktop ~/.local/share/applications/klaybou.desktop ~/.config/klaybou; do test ! -e $gone; done
           END
-          xvfb-run -a dbus-run-session -- bash -e update.sh
+          xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- bash -e update.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-linux, path: dist/*.tar.gz }
       - if: always()
@@ -273,6 +288,16 @@ jobs:
           test -f "$RUNNER_TEMP/clicks/extensions/bip/extension.json"
           arm64/Klaybou.app/Contents/MacOS/Klaybou --data "$RUNNER_TEMP/clicks" & app=$!
           sleep 20; ps -o time=,rss= -p $app; sleep 30; ps -o time=,rss= -p $app; kill $app
+          data="$HOME/Library/Application Support/Klaybou"; mkdir -p ~/Applications "$data"; ditto arm64/Klaybou.app ~/Applications/Klaybou.app
+          printf 'name=Klaybou\nlanguage=en\nlaunch=Windows\nguided=no\n' > "$data/settings.txt"
+          ~/Applications/Klaybou.app/Contents/MacOS/Klaybou & sleep 6
+          ls ~/Library/LaunchAgents/io.github.klaybou.plist
+          click 139 117 general
+          click 877 538 asked
+          click 689 411 uninstalled
+          sleep 3
+          if pgrep -x Klaybou; then exit 1; fi
+          for gone in ~/Applications/Klaybou.app ~/Library/LaunchAgents/io.github.klaybou.plist "$data"; do test ! -e "$gone"; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: Klaybou-macos, path: dist/*.zip }
       - if: always()

@@ -143,8 +143,6 @@ En bas à droite	Kanan bawah
 Quand le lancer ?	Kapan dijalankan?
 Quand j'allume mon ordinateur	Saat komputer dinyalakan
 Il est là dès que ta session s'ouvre.	Ia muncul begitu kamu masuk.
-Quand j'ouvre Claude	Saat Claude dibuka
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Ia muncul bersama aplikasi Claude dan pergi saat kamu menutupnya.
 Seulement quand je l'ouvre	Hanya saat kubuka
 Il ne se lance jamais tout seul.	Ia tidak pernah berjalan sendiri.
 Danser avec la musique	Menari mengikuti musik
@@ -325,7 +323,6 @@ Gardien des portails	Penjaga portal
 Créateur de mondes	Pencipta dunia
 Dieu des tokens	Dewa token
 Installer Klaybou	Pasang Klaybou
-Tes sessions Claude Code, sans quitter ton jeu.	Sesi Claude Code-mu, tanpa keluar dari game.
 Installer	Pasang
 Juste l'essayer	Coba dulu
 Remplacer	Ganti
@@ -642,3 +639,15 @@ Une extension ne contient que des images. Klaybou refuse tout le reste, et surto
 « Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“Tersertifikasi” berarti Klaybou sudah memeriksa setiap berkas. Yang lain dibuat orang lain.
 Tu as déjà toutes les extensions.	Kamu sudah punya semua ekstensi.
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou menanyakannya ke Claude Code, yang harus terpasang.
+Tes assistants de code, sans quitter ton jeu.	Asisten kodemu, tanpa meninggalkan game.
+Qui suivre ?	Mana yang diikuti?
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	Belum ada yang ditemukan. Klaybou akan mengikutinya begitu kamu memasang satu.
+Quand j'ouvre un assistant	Saat aku membuka asisten
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	Muncul bersama salah satunya dan hilang saat kamu menutupnya.
+Où l'installer ?	Dipasang di mana?
+Changer	Ubah
+Choisis où installer Klaybou	Pilih tempat memasang Klaybou
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	Klaybou tidak bisa dipasang di folder ini. Pilih yang lain.
+Klaybou reste dans la barre, sans personnage.	Klaybou tetap di bilah, tanpa karakter.
+Désinstaller Klaybou	Hapus Klaybou
+Supprime le programme, tes réglages et les mascottes téléchargées.	Menghapus program, pengaturanmu, dan maskot yang diunduh.

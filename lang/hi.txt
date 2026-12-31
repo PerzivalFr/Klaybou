@@ -143,8 +143,6 @@ En bas à droite	नीचे दाएँ
 Quand le lancer ?	इसे कब शुरू करें?
 Quand j'allume mon ordinateur	जब मैं कंप्यूटर चालू करूँ
 Il est là dès que ta session s'ouvre.	लॉग इन करते ही यह मौजूद रहेगा।
-Quand j'ouvre Claude	जब मैं Claude खोलूँ
-Il apparaît avec l'app Claude et disparaît quand tu la quittes.	Claude ऐप के साथ आता है और उसे बंद करने पर चला जाता है।
 Seulement quand je l'ouvre	सिर्फ़ जब मैं इसे खोलूँ
 Il ne se lance jamais tout seul.	यह कभी अपने आप शुरू नहीं होता।
 Danser avec la musique	संगीत पर नाचे
@@ -325,7 +323,6 @@ Gardien des portails	पोर्टल का रखवाला
 Créateur de mondes	दुनियाओं का रचयिता
 Dieu des tokens	टोकन का देवता
 Installer Klaybou	Klaybou इंस्टॉल करें
-Tes sessions Claude Code, sans quitter ton jeu.	आपके Claude Code सेशन, गेम छोड़े बिना।
 Installer	इंस्टॉल करें
 Juste l'essayer	बस आज़माएँ
 Remplacer	बदलें
@@ -642,3 +639,15 @@ Une extension ne contient que des images. Klaybou refuse tout le reste, et surto
 « Certifiée » veut dire que Klaybou a vérifié chaque fichier. Les autres viennent de quelqu'un d'autre.	“प्रमाणित” का मतलब है कि Klaybou ने हर फ़ाइल जाँची है। बाकी किसी और ने बनाए हैं।
 Tu as déjà toutes les extensions.	आपके पास पहले से सभी एक्सटेंशन हैं।
 Klaybou le demande à Claude Code, qui doit être installé.	Klaybou यह Claude Code से पूछता है, जो इंस्टॉल होना चाहिए।
+Tes assistants de code, sans quitter ton jeu.	आपके कोडिंग असिस्टेंट, गेम छोड़े बिना।
+Qui suivre ?	किन्हें फ़ॉलो करना है?
+Aucun pour l'instant. Klaybou suivra ceux que tu installeras.	अभी कोई नहीं मिला। जैसे ही आप कोई इंस्टॉल करेंगे, Klaybou उसे फ़ॉलो करेगा।
+Quand j'ouvre un assistant	जब मैं कोई असिस्टेंट खोलूँ
+Il apparaît avec l'un d'eux et disparaît quand tu les quittes.	यह उनमें से किसी के साथ दिखता है और उन्हें बंद करने पर चला जाता है।
+Où l'installer ?	कहाँ इंस्टॉल करें?
+Changer	बदलें
+Choisis où installer Klaybou	चुनें कि Klaybou कहाँ इंस्टॉल हो
+Klaybou ne peut pas s'installer dans ce dossier. Choisis-en un autre.	Klaybou इस फ़ोल्डर में इंस्टॉल नहीं हो सकता। कोई और चुनें।
+Klaybou reste dans la barre, sans personnage.	Klaybou बिना किरदार के बार में रहता है।
+Désinstaller Klaybou	Klaybou अनइंस्टॉल करें
+Supprime le programme, tes réglages et les mascottes téléchargées.	प्रोग्राम, आपकी सेटिंग्स और डाउनलोड किए गए मैस्कॉट हटाता है।
