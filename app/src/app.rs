@@ -343,6 +343,7 @@ impl App {
         self.reveal();
         self.paint(0.0);
         desk::present(window, self.shift == 0);
+        if let Some(d) = self.dialogs.iter().rev().find(|d| !matches!(d.page, Page::Prompt(_))) { desk::above(window, d.window); }
     }
 
     fn settle(&mut self, i: usize, yes: bool) {

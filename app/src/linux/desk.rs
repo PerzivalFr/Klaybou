@@ -605,6 +605,8 @@ pub fn present(window: Window, focus: bool) {
     });
 }
 
+pub fn above(_window: Window, _parent: Window) {}
+
 pub fn focus(window: Window) { on(|d| { d.show(window as u32, true); d.activate(window as u32, false); }); }
 
 pub fn keyboard(window: Window) { on(|d| d.keyboard(window as u32)); }
