@@ -304,7 +304,7 @@ impl Desk {
         (fit(at.0 + self.whole.0 + drift.0), fit(at.1 + self.whole.1 + drift.1), size.0.clamp(1, 32_000), size.1.clamp(1, 32_000))
     }
 
-    fn touch(&self, id: u32, parts: &[Area]) { let _ = self.link.shape_rectangles(shape::SO::SET, shape::SK::INPUT, ClipOrdering::UNSORTED, id, 0, 0, &boxes(parts)); }
+    fn touch(&self, id: u32, parts: &[Area]) { let parts = if parts.is_empty() { &[(-2, -2, -1, -1)][..] } else { parts }; let _ = self.link.shape_rectangles(shape::SO::SET, shape::SK::INPUT, ClipOrdering::UNSORTED, id, 0, 0, &boxes(parts)); }
 
     fn blit(&mut self, id: u32, pixels: &[u8], size: (i32, i32), at: (i32, i32), alpha: u8, dirty: Option<Area>) {
         let solid = !self.composited;
